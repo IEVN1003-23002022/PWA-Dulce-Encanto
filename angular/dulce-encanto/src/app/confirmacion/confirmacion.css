@@ -1,0 +1,119 @@
+/* PANTALLA DE CONFIRMACIÓN */
+.pagina-confirmacion {
+  min-height: 75vh;
+  padding: 60px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #F3CADE, #EBE1F6, #E4EAFF);
+}
+.contenedor-confirmacion {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 650px;
+  padding: 40px;
+  background-color: #fff;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, .1);
+}
+.icono-confirmacion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 25px;
+  background-color: #E4EAFF;
+  border-radius: 50%;
+}
+.icono-confirmacion span { color: #628fa5; font-size: 43px; font-weight: 700; }
+.contenedor-confirmacion h1 { margin: 0 0 15px; color: #634d47; font-size: 30px; font-weight: 700; }
+.descripcion-confirmacion { color: #725f59; font-size: 14px; line-height: 1.8; }
+.titulo-seccion-confirmacion {
+  margin: 0 0 12px;
+  color: #634d47;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: left;
+}
+.datos-confirmacion, .datos-cliente {
+  margin-top: 25px;
+  padding: 22px;
+  border-radius: 12px;
+  text-align: left;
+}
+.datos-confirmacion { background-color: #EBE1F6; }
+.datos-cliente { background-color: #f5f8ff; border: 1px solid #e0e7f5; }
+.descripcion-datos-cliente { margin: 0 0 8px; color: #725f59; font-size: 12px; line-height: 1.7; }
+.datos-cliente .fila-confirmacion { border-bottom-color: #dce4ef; }
+.fila-confirmacion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid #d7c6e6;
+}
+.fila-confirmacion:last-child { border-bottom: none; }
+.fila-confirmacion span { flex-shrink: 0; color: #725f59; font-size: 13px; }
+.fila-confirmacion strong {
+  min-width: 0;
+  color: #634d47;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.fila-confirmacion .estado-pendiente { color: #a07846; }
+.fila-confirmacion .estado-confirmado { color: #39754b; }
+.fila-confirmacion .importe-descuento { color: #39754b; }
+.mensaje-cliente { margin: 15px 0 0; color: #725f59; font-size: 13px; line-height: 1.7; }
+.aviso-confirmacion, .aviso-consulta {
+  margin: 25px 0;
+  padding: 15px;
+  background: #E4EAFF;
+  border-radius: 10px;
+  color: #634d47;
+  font-size: 13px;
+  line-height: 1.8;
+  text-align: left;
+}
+.aviso-abastecimiento, .aviso-disponible {
+  margin: 15px 0;
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.aviso-abastecimiento { background: #fff0d9; color: #805821; }
+.aviso-abastecimiento p { margin: 6px 0 0; }
+.aviso-disponible { background: #e0f4e4; color: #39754b; font-weight: 600; }
+.fila-confirmacion.fecha-destacada strong { color: #8b581f; }
+.btn-regresar-inicio {
+  box-sizing: border-box;
+  display: inline-block;
+  width: 100%;
+  padding: 15px 20px;
+  background: #BD9E7D;
+  color: #fff;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color .2s ease;
+}
+.btn-regresar-inicio:hover { background: #a88665; color: #fff; }
+.acciones-confirmacion { display: flex; flex-direction: column; gap: 16px; }
+.enlace-inicio { color: #634d47; font-size: 14px; text-decoration: none; }
+.enlace-inicio:hover { text-decoration: underline; }
+@media (max-width: 480px) {
+  .pagina-confirmacion { padding: 30px 15px; }
+  .contenedor-confirmacion { padding: 28px 22px; }
+  .contenedor-confirmacion h1 { font-size: 25px; }
+  .datos-confirmacion, .datos-cliente { padding: 18px; }
+  .fila-confirmacion { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .fila-confirmacion strong { text-align: left; }
+  .titulo-seccion-confirmacion { font-size: 17px; }
+}

@@ -1,0 +1,321 @@
+
+/* PÁGINA ADMINISTRATIVA */
+
+.pagina-admin {
+  min-height: 80vh;
+  padding: 50px 20px;
+
+  background: linear-gradient(
+    135deg,
+    #E4EAFF 0%,
+    #EBE1F6 55%,
+    #F3CADE 100%
+  );
+}
+
+.contenedor-admin {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ENCABEZADO */
+
+.encabezado-admin {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+
+  margin-bottom: 30px;
+}
+
+.etiqueta-admin {
+  color: #a07c61;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.encabezado-admin h1 {
+  margin: 10px 0;
+
+  color: #634d47;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.encabezado-admin p {
+  color: #725f59;
+  font-size: 15px;
+}
+
+/* IDENTIFICACIÓN */
+
+.identificacion-admin {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  padding: 17px 25px;
+
+  background: #ffffff;
+  border-radius: 14px;
+
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+.identificacion-admin span {
+  color: #8b7770;
+  font-size: 12px;
+}
+
+.identificacion-admin strong {
+  color: #634d47;
+  font-size: 15px;
+}
+
+/* BIENVENIDA */
+
+.bienvenida-admin {
+  margin-bottom: 40px;
+  padding: 30px 35px;
+
+  background: #ffffff;
+  border-radius: 18px;
+
+  box-shadow: 0 7px 25px rgba(0, 0, 0, 0.07);
+}
+
+.bienvenida-admin h2 {
+  margin: 0 0 12px;
+
+  color: #634d47;
+  font-size: 24px;
+}
+
+.bienvenida-admin p {
+  color: #725f59;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.aviso-desarrollo {
+  margin-top: 18px;
+  padding: 14px 18px;
+
+  background: #E4EAFF;
+  border-radius: 10px;
+}
+
+/* TÍTULO DE SECCIÓN */
+
+.titulo-seccion {
+  margin-bottom: 25px;
+}
+
+.titulo-seccion h2 {
+  margin: 0 0 10px;
+
+  color: #634d47;
+  font-size: 24px;
+}
+
+.titulo-seccion p {
+  color: #725f59;
+  font-size: 14px;
+}
+
+/* CUADRÍCULA */
+
+.cuadricula-modulos {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 22px;
+}
+
+/* TARJETAS */
+
+.tarjeta-modulo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  padding: 28px;
+
+  background: #ffffff;
+  border-radius: 18px;
+
+  box-shadow: 0 7px 25px rgba(0, 0, 0, 0.06);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.tarjeta-modulo:hover {
+  transform: translateY(-4px);
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.icono-modulo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 62px;
+  height: 62px;
+
+  margin-bottom: 20px;
+
+  background: #EBE1F6;
+  border-radius: 14px;
+
+  font-size: 29px;
+}
+
+.tarjeta-modulo h3 {
+  margin: 0 0 12px;
+
+  color: #634d47;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.tarjeta-modulo p {
+  flex: 1;
+
+  margin: 0 0 23px;
+
+  color: #725f59;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* ESTADO DE LOS MÓDULOS */
+
+.estado-modulo {
+  display: inline-block;
+
+  padding: 8px 13px;
+
+  background: #E4EAFF;
+  border-radius: 20px;
+
+  color: #557e94;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* NAVEGACIÓN */
+
+.pie-admin {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.btn-volver {
+  display: inline-block;
+
+  padding: 14px 28px;
+
+  background: #BD9E7D;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: background-color 0.2s ease;
+}
+
+.btn-volver:hover {
+  background: #a88665;
+  color: #ffffff;
+}
+
+/* ACCESO RESTRINGIDO */
+
+.mensaje-acceso {
+  width: 100%;
+  max-width: 550px;
+
+  margin: 45px auto;
+  padding: 55px 35px;
+
+  background: #ffffff;
+  border-radius: 18px;
+
+  text-align: center;
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.icono-acceso {
+  margin-bottom: 22px;
+  font-size: 48px;
+}
+
+.mensaje-acceso h1 {
+  margin-bottom: 15px;
+
+  color: #634d47;
+  font-size: 28px;
+}
+
+.mensaje-acceso p {
+  margin-bottom: 28px;
+
+  color: #725f59;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 950px) {
+
+  .cuadricula-modulos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .encabezado-admin {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .pagina-admin {
+    padding: 30px 15px;
+  }
+
+  .encabezado-admin h1 {
+    font-size: 27px;
+  }
+
+  .cuadricula-modulos {
+    grid-template-columns: 1fr;
+  }
+
+  .bienvenida-admin {
+    padding: 25px 22px;
+  }
+
+  .tarjeta-modulo {
+    padding: 25px;
+  }
+
+  .mensaje-acceso {
+    padding: 40px 23px;
+  }
+
+}

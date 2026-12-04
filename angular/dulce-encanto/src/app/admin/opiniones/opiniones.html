@@ -1,0 +1,441 @@
+
+<main class="pagina-opiniones">
+
+  @if (sesionService.cargandoSesion()) {
+
+    <section class="mensaje-opiniones">
+      <h1>Comprobando sesión...</h1>
+      <p>Estamos verificando tus permisos.</p>
+    </section>
+
+  } @else if (!esAdministrador()) {
+
+    <section class="mensaje-opiniones">
+
+      <h1>Acceso restringido</h1>
+
+      <p>
+        Esta sección está disponible únicamente
+        para administradores de Dulce Encanto.
+      </p>
+
+      <a routerLink="/" class="btn-principal">
+        Volver al inicio
+      </a>
+
+    </section>
+
+  } @else {
+
+    <div class="contenedor-opiniones">
+
+      <!-- ENCABEZADO -->
+
+      <header class="encabezado-opiniones">
+
+        <div>
+
+          <a routerLink="/admin" class="enlace-volver">
+            ← Volver al panel
+          </a>
+
+          <h1>Gestión de opiniones</h1>
+
+          <p>
+            Consulta las calificaciones de los clientes
+            y administra la visibilidad de sus comentarios.
+          </p>
+
+        </div>
+
+        <button
+          type="button"
+          class="btn-actualizar"
+          [disabled]="cargando() || guardando() !== null"
+          (click)="cargarOpiniones()">
+          Actualizar opiniones
+        </button>
+
+      </header>
+
+      <!-- MENSAJES -->
+
+      @if (mensaje()) {
+        <div class="aviso-exito">
+          {{ mensaje() }}
+        </div>
+      }
+
+      @if (error()) {
+        <div class="aviso-error">
+          {{ error() }}
+        </div>
+      }
+
+      @if (cargando()) {
+
+        <section class="mensaje-opiniones">
+          <h2>Cargando opiniones...</h2>
+          <p>Consultando los registros de MySQL.</p>
+        </section>
+
+      } @else if (!error()) {
+
+        <!-- RESUMEN -->
+
+        <section class="resumen-opiniones">
+
+          <div class="tarjeta-resumen">
+            <span>Opiniones registradas</span>
+            <strong>{{ opiniones().length }}</strong>
+          </div>
+
+          <div class="tarjeta-resumen">
+            <span>Opiniones visibles</span>
+            <strong>{{ totalVisibles() }}</strong>
+          </div>
+
+          <div class="tarjeta-resumen">
+            <span>Opiniones ocultas</span>
+            <strong>{{ totalOcultas() }}</strong>
+          </div>
+
+          <div class="tarjeta-resumen">
+            <span>Calificación promedio</span>
+            <strong>
+              {{ promedioCalificacion() }} ★
+            </strong>
+          </div>
+
+        </section>
+
+        <!-- LISTADO Y FILTROS -->
+
+        <section class="seccion-opiniones">
+
+          <div class="titulo-seccion">
+
+            <h2>Opiniones de los clientes</h2>
+
+            <p>
+              Busca por cliente, pedido o comentario,
+              y filtra las opiniones registradas.
+            </p>
+
+          </div>
+
+          <div class="filtros-opiniones">
+
+            <div class="grupo-filtro filtro-busqueda">
+
+              <label for="buscarOpinion">
+                Buscar opinión
+              </label>
+
+              <input
+                id="buscarOpinion"
+                type="text"
+                placeholder="Cliente, pedido o comentario..."
+                [ngModel]="busqueda()"
+                (ngModelChange)="actualizarBusqueda($event)">
+
+            </div>
+
+            <div class="grupo-filtro">
+
+              <label for="filtroCalificacion">
+                Calificación
+              </label>
+
+              <select
+                id="filtroCalificacion"
+                [ngModel]="filtroCalificacion()"
+                (ngModelChange)="actualizarCalificacion($event)">
+
+                <option [ngValue]="0">
+                  Todas
+                </option>
+
+                <option [ngValue]="5">
+                  5 estrellas
+                </option>
+
+                <option [ngValue]="4">
+                  4 estrellas
+                </option>
+
+                <option [ngValue]="3">
+                  3 estrellas
+                </option>
+
+                <option [ngValue]="2">
+                  2 estrellas
+                </option>
+
+                <option [ngValue]="1">
+                  1 estrella
+                </option>
+
+              </select>
+
+            </div>
+
+            <div class="grupo-filtro">
+
+              <label for="filtroEstado">
+                Visibilidad
+              </label>
+
+              <select
+                id="filtroEstado"
+                [ngModel]="filtroEstado()"
+                (ngModelChange)="actualizarEstado($event)">
+
+                <option value="todas">
+                  Todas
+                </option>
+
+                <option value="visible">
+                  Visibles
+                </option>
+
+                <option value="oculta">
+                  Ocultas
+                </option>
+
+              </select>
+
+            </div>
+
+          </div>
+
+          <div class="barra-resultados">
+
+            <span>
+              {{ opinionesFiltradas().length }}
+              opinión(es) encontrada(s)
+            </span>
+
+            <div class="selector-registros">
+
+              <label for="registrosPorPagina">
+                Mostrar
+              </label>
+
+              <select
+                id="registrosPorPagina"
+                [ngModel]="registrosPorPagina()"
+                (ngModelChange)="actualizarRegistros($event)">
+
+                <option [ngValue]="5">5</option>
+                <option [ngValue]="10">10</option>
+                <option [ngValue]="25">25</option>
+
+              </select>
+
+              <span>por página</span>
+
+            </div>
+
+          </div>
+
+          <!-- OPINIONES -->
+
+          @if (opiniones().length === 0) {
+
+            <div class="mensaje-vacio">
+
+              <h3>Todavía no hay opiniones</h3>
+
+              <p>
+                Cuando los clientes publiquen sus
+                calificaciones y comentarios,
+                aparecerán en esta sección.
+              </p>
+
+            </div>
+
+          } @else if (opinionesFiltradas().length === 0) {
+
+            <div class="mensaje-vacio">
+
+              <h3>No encontramos coincidencias</h3>
+
+              <p>
+                Prueba con otro nombre,
+                calificación o estado.
+              </p>
+
+            </div>
+
+          } @else {
+
+            <div class="lista-opiniones">
+
+              @for (
+                opinion of opinionesPagina();
+                track opinion.id_opinion
+              ) {
+
+                <article class="tarjeta-opinion">
+
+                  <div class="cabecera-opinion">
+
+                    <div>
+
+                      <span class="etiqueta-opinion">
+                        OPINIÓN #{{ opinion.id_opinion }}
+                      </span>
+
+                      <h3>{{ opinion.nombre_cliente }}</h3>
+
+                      <p class="correo-cliente">
+                        {{ opinion.correo_cliente }}
+                      </p>
+
+                    </div>
+
+                    <span
+                      class="estado-opinion"
+                      [class.estado-visible]="opinion.estado === 'visible'"
+                      [class.estado-oculta]="opinion.estado === 'oculta'">
+
+                      @if (opinion.estado === 'visible') {
+                        Visible
+                      } @else {
+                        Oculta
+                      }
+
+                    </span>
+
+                  </div>
+
+                  <div class="contenido-opinion">
+
+                    <div class="estrellas-opinion">
+
+                      <span aria-hidden="true">
+                        {{ estrellas(opinion.calificacion) }}
+                      </span>
+
+                      <strong>
+                        {{ opinion.calificacion }}/5
+                      </strong>
+
+                    </div>
+
+                    <p class="comentario-opinion">
+                      {{ opinion.comentario || 'Sin comentario escrito.' }}
+                    </p>
+
+                    <div class="informacion-opinion">
+
+                      <div>
+                        <span>Pedido relacionado</span>
+                        <strong>
+                          @if (opinion.id_pedido !== null) {
+                            #{{ opinion.id_pedido }}
+                          } @else {
+                            Sin pedido asociado
+                          }
+                        </strong>
+                      </div>
+
+                      <div>
+                        <span>Fecha de opinión</span>
+                        <strong>
+                          {{ opinion.fecha_opinion || 'No disponible' }}
+                        </strong>
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                  <div class="acciones-opinion">
+
+                    @if (opinion.estado === 'visible') {
+
+                      <button
+                        type="button"
+                        class="btn-ocultar"
+                        [disabled]="guardando() !== null"
+                        (click)="cambiarEstado(opinion)">
+
+                        @if (guardando() === opinion.id_opinion) {
+                          Guardando...
+                        } @else {
+                          Ocultar opinión
+                        }
+
+                      </button>
+
+                    } @else {
+
+                      <button
+                        type="button"
+                        class="btn-mostrar"
+                        [disabled]="guardando() !== null"
+                        (click)="cambiarEstado(opinion)">
+
+                        @if (guardando() === opinion.id_opinion) {
+                          Guardando...
+                        } @else {
+                          Mostrar opinión
+                        }
+
+                      </button>
+
+                    }
+
+                  </div>
+
+                </article>
+
+              }
+
+            </div>
+
+            <!-- PAGINACIÓN -->
+
+            <div class="paginacion-opiniones">
+
+              <button
+                type="button"
+                class="btn-pagina"
+                [disabled]="paginaActual() <= 1"
+                (click)="paginaAnterior()">
+                Anterior
+              </button>
+
+              <span>
+                Página {{ paginaActual() }}
+                de {{ totalPaginas() }}
+              </span>
+
+              <button
+                type="button"
+                class="btn-pagina"
+                [disabled]="paginaActual() >= totalPaginas()"
+                (click)="paginaSiguiente()">
+                Siguiente
+              </button>
+
+            </div>
+
+          }
+
+        </section>
+
+        <p class="nota-opiniones">
+          Las opiniones pertenecen a la simulación
+          académica de Dulce Encanto.
+        </p>
+
+      }
+
+    </div>
+
+  }
+
+</main>

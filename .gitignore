@@ -1,0 +1,20 @@
+
+# Entorno virtual de Python
+.venv/
+venv/
+
+# Contraseñas y configuración privada
+.env
+.env.*
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+
+# Dependencias de Angular
+node_modules/
+dist/
+.angular/
+
+# Archivos del editor
+.vscode/

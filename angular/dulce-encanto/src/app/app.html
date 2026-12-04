@@ -1,0 +1,123 @@
+
+<div class="pagina">
+
+  <!-- ENCABEZADO PRINCIPAL -->
+  <header class="encabezado">
+
+    <div class="logo">
+
+      <img
+        src="/imagenes/logo.png"
+        alt="Logotipo de Dulce Encanto"
+      >
+
+      <span>Dulce Encanto</span>
+
+    </div>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <nav class="menu">
+
+      <a routerLink="/">
+        Inicio
+      </a>
+
+      <a routerLink="/" fragment="catalogo">
+        Catálogo
+      </a>
+
+      <a routerLink="/" fragment="nosotros">
+        Nosotros
+      </a>
+
+      <a routerLink="/" fragment="contacto">
+        Contacto
+      </a>
+
+    </nav>
+
+    <!-- BOTONES DEL ENCABEZADO -->
+    <div class="acciones">
+
+      <a
+        routerLink="/carrito"
+        class="btn-carrito"
+      >
+        Mi carrito ({{ carritoService.cantidad() }})
+      </a>
+
+      <!-- CUANDO HAY SESIÓN INICIADA -->
+      @if (sesionService.usuarioActual(); as usuario) {
+
+        @if (usuario.rol === 'administrador') {
+
+          <!-- SOLO PARA ADMINISTRADORES -->
+          <a
+            routerLink="/admin"
+            class="btn-carrito"
+          >
+            Panel administrativo
+          </a>
+
+        } @else {
+
+          <!-- SOLO PARA CLIENTES -->
+          <a
+            routerLink="/mis-pedidos"
+            class="btn-carrito"
+          >
+            Mis pedidos
+          </a>
+
+        }
+
+        <span class="nombre-usuario">
+          Hola, {{ usuario.nombre }}
+        </span>
+
+        <button
+          type="button"
+          class="btn-login"
+          (click)="cerrarSesion()"
+        >
+          Cerrar sesión
+        </button>
+
+      } @else if (sesionService.cargandoSesion()) {
+
+        <span class="nombre-usuario">
+          Comprobando sesión...
+        </span>
+
+      } @else {
+
+        <!-- CUANDO NO HAY SESIÓN -->
+        <a
+          routerLink="/login"
+          class="btn-login"
+        >
+          Iniciar sesión
+        </a>
+
+      }
+
+    </div>
+
+  </header>
+
+  <!-- PANTALLA ACTUAL -->
+  <router-outlet></router-outlet>
+
+  <!-- PIE DE PÁGINA -->
+  <footer id="contacto">
+
+    <p>Dulce Encanto | León, Guanajuato</p>
+
+    <p>
+      Pedidos para recoger directamente
+      en nuestro establecimiento.
+    </p>
+
+  </footer>
+
+</div>

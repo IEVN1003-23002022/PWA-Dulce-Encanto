@@ -1,0 +1,120 @@
+/* PANTALLA DE PEDIDOS */
+.pagina-pedido { min-height: 70vh; padding: 60px 7%; background-color: #EBE1F6; }
+.contenedor-pedido { max-width: 1100px; margin: 0 auto; }
+.contenedor-pedido > h1 { margin: 0 0 12px; color: #634d47; font-size: 34px; font-weight: 700; }
+.descripcion-pedido { margin: 0 0 35px; color: #725f59; font-size: 14px; line-height: 1.8; }
+.distribucion-pedido { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 28px; align-items: start; }
+.tarjeta-pedido { padding: 30px; background-color: #fff; border-radius: 17px; box-shadow: 0 5px 20px rgba(0,0,0,.06); }
+.tarjeta-pedido h2 { margin: 0 0 20px; color: #634d47; font-size: 23px; font-weight: 700; }
+.tarjeta-pedido > p { color: #725f59; font-size: 14px; line-height: 1.8; }
+.campo-pedido { display: flex; flex-direction: column; gap: 10px; margin-top: 25px; min-width: 0; }
+.campo-pedido label { color: #634d47; font-size: 14px; font-weight: 600; }
+.campo-pedido input { box-sizing: border-box; width: 100%; min-height: 45px; padding: 12px 14px; background-color: #fff; color: #634d47; border: 1px solid #d7c6e6; border-radius: 10px; font-family: inherit; font-size: 14px; transition: border-color .2s ease; }
+.campo-pedido input:focus { outline: 2px solid #97C1D5; border-color: transparent; }
+.tarjeta-pedido .aviso-pedido { margin-top: 25px; padding: 16px; background-color: #EBE1F6; color: #634d47; border-radius: 10px; font-size: 13px; line-height: 1.8; }
+.btn-confirmar-pedido { display: block; width: 100%; margin-top: 25px; padding: 15px; background-color: #BD9E7D; color: #fff; border: none; border-radius: 10px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color .2s ease; }
+.btn-confirmar-pedido:hover:not(:disabled) { background-color: #a88665; }
+.btn-confirmar-pedido:disabled { cursor: not-allowed; opacity: .65; }
+.enlace-regresar { display: block; margin-top: 22px; color: #634d47; font-size: 14px; font-weight: 600; text-align: center; text-decoration: none; }
+.enlace-regresar:hover { text-decoration: underline; }
+.mensaje-pedido { margin-top: 20px; padding: 15px; background-color: #E4EAFF; color: #405865; border-radius: 10px; font-size: 13px; line-height: 1.7; }
+.mensaje-error { background-color: #FCE0E3; color: #8a3541; }
+.resumen-final { background-color: #fff; }
+.producto-resumen { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 18px 0; border-bottom: 1px solid #EBE1F6; }
+.producto-resumen strong { display: block; color: #634d47; font-size: 13px; font-weight: 600; line-height: 1.6; }
+.producto-resumen p { margin: 8px 0 0; color: #82716a; font-size: 12px; }
+.producto-resumen span { color: #634d47; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.desglose-pedido { display: flex; flex-direction: column; gap: 14px; margin-top: 24px; padding-bottom: 14px; border-bottom: 1px solid #EBE1F6; }
+.linea-resumen { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; color: #725f59; font-size: 13px; }
+.linea-resumen strong { flex-shrink: 0; color: #634d47; font-size: 14px; }
+.promocion-aplicada { display: flex; flex-direction: column; gap: 5px; padding: 12px 14px; border-radius: 10px; background-color: #F9E5EE; color: #634d47; }
+.nombre-promocion { font-size: 13px; font-weight: 700; }
+.detalle-promocion { font-size: 12px; color: #725f59; }
+.descuento-resumen, .descuento-resumen strong { color: #39754b; }
+.mensaje-promocion-pedido { margin: 0; color: #725f59; font-size: 12px; line-height: 1.6; }
+.mensaje-promocion-error { color: #8a3541; }
+.aviso-promocion-pendiente { margin: 20px 0 0; padding: 14px; border-radius: 10px; background-color: #fff0d9; color: #805d32; font-size: 12px; line-height: 1.7; }
+.total-final { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-top: 25px; padding-top: 8px; color: #634d47; font-size: 19px; }
+.total-final strong { font-size: 21px; font-weight: 700; }
+.pedido-vacio { padding: 50px 25px; background-color: #fff; border-radius: 17px; text-align: center; }
+.pedido-vacio h2 { color: #634d47; font-size: 24px; }
+.pedido-vacio p { color: #725f59; font-size: 14px; }
+.btn-volver-tienda { display: inline-block; margin-top: 20px; padding: 14px 22px; background-color: #BD9E7D; color: #fff; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; }
+.btn-volver-tienda:hover { background-color: #a88665; }
+/* NUEVA INTERFAZ DE PAGO SIMULADO */
+.separador-seccion { height: 1px; background: #eee1ee; margin: 30px 0; }
+.control-porcentaje { display: flex; align-items: center; gap: 16px; }
+.control-porcentaje input[type='range'] { flex: 1; padding: 0; min-height: 28px; border: 0; accent-color: #BD9E7D; cursor: pointer; }
+.control-porcentaje strong { min-width: 55px; color: #634d47; font-size: 20px; text-align: right; }
+.extremos-porcentaje { display: flex; justify-content: space-between; color: #82716a; font-size: 12px; }
+.resumen-anticipo { display: flex; flex-direction: column; gap: 12px; padding: 18px; margin-top: 22px; border-radius: 12px; background: #f5f8ff; }
+.aviso-tarjeta-prueba { background: #edf7f1; color: #386147; border-radius: 12px; padding: 18px; margin-top: 25px; font-size: 13px; line-height: 1.6; }
+.aviso-tarjeta-prueba strong { font-size: 14px; }
+.aviso-tarjeta-prueba p { margin: 8px 0 0; }
+.aviso-tarjeta-prueba code { color: #386147; font-weight: 700; overflow-wrap: anywhere; }
+.fila-campos-tarjeta { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+.aviso-integracion { background: #fff0d9; color: #805d32 !important; padding: 15px; border-radius: 10px; font-size: 13px !important; line-height: 1.7; margin-top: 24px; }
+.resumen-pago-lateral { margin-top: 20px; padding: 16px; background: #f5f8ff; border-radius: 12px; display: flex; flex-direction: column; gap: 12px; }
+@media (max-width: 768px) { .pagina-pedido { padding: 40px 5%; } .distribucion-pedido { grid-template-columns: 1fr; } .contenedor-pedido > h1 { font-size: 28px; } .tarjeta-pedido { padding: 23px; } .producto-resumen { gap: 12px; } }
+@media (max-width: 420px) { .total-final { font-size: 16px; } .total-final strong { font-size: 18px; } .fila-campos-tarjeta { grid-template-columns: 1fr; gap: 0; } }
+
+/* Modalidades: venta inmediata o elaboración anticipada */
+.opciones-modalidad { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 22px 0 15px; }
+.opcion-modalidad { display: flex; gap: 10px; align-items: flex-start; padding: 16px; border: 1px solid #e1d3e9; border-radius: 12px; background: #faf7fc; cursor: pointer; color: #634d47; }
+.opcion-modalidad input { accent-color: #9471a4; margin-top: 3px; flex-shrink: 0; }
+.opcion-modalidad span { display: flex; flex-direction: column; gap: 7px; }
+.opcion-modalidad strong { font-size: 13px; }
+.opcion-modalidad small { color: #725f59; line-height: 1.5; font-size: 12px; }
+.opcion-elegida { border-color: #9471a4; background: #eee6f7; box-shadow: 0 0 0 1px #9471a4; }
+.opcion-desactivada { opacity: .6; cursor: not-allowed; }
+.mensaje-modalidad { font-size: 12px; color: #725f59; line-height: 1.7; padding: 12px; background: #f5f8ff; border-radius: 9px; }
+.subtitulo-recoleccion { margin-top: 26px !important; }
+.mensaje-pago-completo { padding: 14px; background: #e9f5ed; color: #39754b !important; border-radius: 10px; }
+.nota-stock-resumen { color: #39754b !important; }
+@media(max-width: 650px) { .opciones-modalidad { grid-template-columns: 1fr; } }
+
+/* Horarios de recolección: selector fijo en intervalos de 30 minutos. */
+.campo-pedido select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 45px;
+  padding: 12px 14px;
+  background: #fff;
+  color: #634d47;
+  border: 1px solid #d7c6e6;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+}
+.campo-pedido select:focus {
+  outline: 2px solid #97C1D5;
+  border-color: transparent;
+}
+.ayuda-horario-pedido { color: #725f59; font-size: 12px; line-height: 1.6; }
+
+
+/* Selector compacto y visible de hora, sin listas desplegables largas. */
+.selector-hora-visual {
+  padding: 17px 18px;
+  border: 1px solid #e1d4e9;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #faf6fc 0%, #f2f7ff 100%);
+}
+.selector-hora-inactivo { opacity: .8; }
+.hora-valor-seleccionado { display: flex; align-items: center; gap: 12px; margin-bottom: 13px; }
+.hora-icono { display: grid; place-items: center; width: 43px; height: 43px; flex: 0 0 43px; border-radius: 12px; background: #ebe1f6; color: #735c88; font-size: 28px; }
+.hora-valor-seleccionado div { display: flex; flex-direction: column; gap: 3px; }
+.hora-valor-seleccionado strong { color: #634d47; font-size: 25px; line-height: 1.2; }
+.hora-valor-seleccionado small { font-size: 11px; color: #826d7d; }
+.hora-control-deslizante { display: flex; gap: 12px; align-items: center; }
+.hora-control-deslizante input[type='range'] { flex: 1; width: 100%; min-width: 0; padding: 0; min-height: 35px; accent-color: #9f83b2; cursor: pointer; border: 0; background: transparent; outline: none; }
+.hora-control-deslizante input[type='range']:focus-visible { outline: 2px solid #97c1d5; outline-offset: 3px; }
+.btn-paso-hora { flex: 0 0 40px; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid #ded1e7; border-radius: 11px; background: #fff; color: #634d47; font-family: inherit; font-size: 23px; cursor: pointer; }
+.btn-paso-hora:hover:not(:disabled) { background: #ebe1f6; }
+.btn-paso-hora:disabled { cursor: not-allowed; opacity: .45; }
+.hora-extremos { display: flex; justify-content: space-between; padding: 0 52px; color: #806e78; font-size: 11px; }
+.hora-accesos-directos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
+.hora-sugerida { border: 1px solid #e0d3e9; background: #fff; color: #725f59; border-radius: 999px; padding: 8px 11px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.hora-sugerida:hover:not(:disabled), .hora-sugerida-activa { background: #ebe1f6; color: #634d47; border-color: #bda5cb; }
+.hora-sugerida:disabled { opacity: .4; cursor: not-allowed; }
+@media (max-width: 480px) { .selector-hora-visual { padding: 14px; } .hora-valor-seleccionado strong { font-size: 22px; } .hora-control-deslizante { gap: 7px; } .hora-extremos { padding: 0 44px; } .hora-sugerida { font-size: 11px; } }

@@ -1,0 +1,173 @@
+
+<main class="pagina-clientes">
+
+  @if (sesionService.cargandoSesion()) {
+
+    <section class="mensaje-clientes">
+      <h1>Comprobando sesión...</h1>
+      <p>Estamos verificando tus permisos.</p>
+    </section>
+
+  } @else if (!esAdministrador()) {
+
+    <section class="mensaje-clientes">
+
+      <h1>Acceso restringido</h1>
+
+      <p>
+        Esta sección está disponible únicamente
+        para los administradores de Dulce Encanto.
+      </p>
+
+      <a routerLink="/" class="btn-principal">
+        Volver al inicio
+      </a>
+
+    </section>
+
+  } @else {
+
+    <section class="contenedor-clientes">
+
+      <div class="encabezado-clientes">
+
+        <div>
+          <a routerLink="/admin" class="enlace-volver">
+            ← Volver al panel
+          </a>
+
+          <h1>Gestión de clientes</h1>
+
+          <p>
+            Consulta los clientes registrados y
+            su actividad en Dulce Encanto.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="btn-actualizar"
+          [disabled]="cargando()"
+          (click)="cargarClientes()">
+          Actualizar lista
+        </button>
+
+      </div>
+
+      @if (error()) {
+
+        <div class="aviso-error">
+          {{ error() }}
+        </div>
+
+      }
+
+      @if (cargando()) {
+
+        <div class="mensaje-clientes">
+          <h2>Cargando clientes...</h2>
+          <p>Consultando la base de datos.</p>
+        </div>
+
+      } @else if (!error()) {
+
+        <div class="resumen-clientes">
+
+          <div class="tarjeta-resumen">
+            <span>Clientes registrados</span>
+            <strong>{{ clientes().length }}</strong>
+          </div>
+
+          <div class="tarjeta-resumen">
+            <span>Pedidos realizados</span>
+            <strong>{{ totalPedidos() }}</strong>
+          </div>
+
+        </div>
+
+        @if (clientes().length === 0) {
+
+          <div class="mensaje-clientes">
+            <h2>No hay clientes registrados</h2>
+            <p>Los clientes aparecerán aquí cuando creen una cuenta.</p>
+          </div>
+
+        } @else {
+
+          <div class="tabla-contenedor">
+
+            <table class="tabla-clientes">
+
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Cliente</th>
+                  <th>Correo</th>
+                  <th>Teléfono</th>
+                  <th>Registro</th>
+                  <th>Pedidos</th>
+                  <th>Total de pedidos</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                @for (cliente of clientes(); track cliente.id_usuario) {
+
+                  <tr>
+
+                    <td>
+                      #{{ cliente.id_usuario }}
+                    </td>
+
+                    <td class="nombre-cliente">
+                      {{ cliente.nombre }}
+                    </td>
+
+                    <td>
+                      {{ cliente.correo }}
+                    </td>
+
+                    <td>
+                      {{ cliente.telefono || 'No registrado' }}
+                    </td>
+
+                    <td>
+                      {{ cliente.fecha_registro }}
+                    </td>
+
+                    <td>
+                      <span class="contador-pedidos">
+                        {{ cliente.cantidad_pedidos }}
+                      </span>
+                    </td>
+
+                    <td class="total-compras">
+                      {{ formatoMoneda(cliente.total_compras) }}
+                    </td>
+
+                  </tr>
+
+                }
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        }
+
+        <p class="nota-clientes">
+          Los importes corresponden a pedidos registrados
+          en el sistema de prueba de Dulce Encanto,
+          no a pagos reales recibidos.
+        </p>
+
+      }
+
+    </section>
+
+  }
+
+</main>

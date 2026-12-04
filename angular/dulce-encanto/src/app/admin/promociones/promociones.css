@@ -1,0 +1,590 @@
+
+/* PÁGINA GENERAL */
+
+.pagina-promociones {
+  min-height: 80vh;
+  padding: 50px 20px;
+  background: linear-gradient(
+    135deg,
+    #E4EAFF 0%,
+    #EBE1F6 55%,
+    #F3CADE 100%
+  );
+}
+
+.contenedor-promociones {
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+/* ENCABEZADO */
+
+.encabezado-promociones {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.enlace-volver {
+  color: #866b54;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.encabezado-promociones h1 {
+  margin: 14px 0 10px;
+  color: #634d47;
+  font-size: 32px;
+}
+
+.encabezado-promociones p {
+  color: #725f59;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.acciones-encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* BOTONES */
+
+.btn-principal,
+.btn-actualizar,
+.btn-editar,
+.btn-cancelar,
+.btn-activar,
+.btn-desactivar,
+.btn-pagina {
+  display: inline-block;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-principal {
+  background: #BD9E7D;
+  color: white;
+}
+
+.btn-principal:hover {
+  background: #a88665;
+}
+
+.btn-actualizar,
+.btn-editar {
+  background: #ffffff;
+  color: #634d47;
+  border: 1px solid #dbc8d8;
+}
+
+.btn-actualizar:hover,
+.btn-editar:hover {
+  background: #faf5fc;
+}
+
+.btn-cancelar {
+  background: #eeeeee;
+  color: #555555;
+}
+
+.btn-activar {
+  background: #e0f4e4;
+  color: #39754b;
+}
+
+.btn-desactivar {
+  background: #ffe2e2;
+  color: #b04747;
+}
+
+.btn-pagina {
+  background: #E4EAFF;
+  color: #557e94;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* INDICADORES */
+
+.resumen-promociones {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.tarjeta-resumen {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.05);
+}
+
+.tarjeta-resumen span {
+  color: #725f59;
+  font-size: 13px;
+}
+
+.tarjeta-resumen strong {
+  color: #634d47;
+  font-size: 29px;
+}
+
+/* SECCIONES */
+
+.seccion-promociones,
+.panel-formulario {
+  padding: 28px;
+  background: white;
+  border-radius: 17px;
+  box-shadow: 0 7px 25px rgba(0, 0, 0, 0.06);
+}
+
+.panel-formulario {
+  margin-bottom: 30px;
+}
+
+.titulo-seccion {
+  margin-bottom: 24px;
+}
+
+.titulo-seccion h2,
+.encabezado-formulario h2 {
+  margin: 0 0 10px;
+  color: #634d47;
+  font-size: 22px;
+}
+
+.titulo-seccion p,
+.encabezado-formulario p {
+  margin: 0;
+  color: #725f59;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* FORMULARIO */
+
+.encabezado-formulario {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.btn-cerrar {
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: #f3edf4;
+  color: #634d47;
+  cursor: pointer;
+}
+
+.cuadricula-formulario {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.grupo-formulario,
+.grupo-filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.grupo-formulario label,
+.grupo-filtro label {
+  color: #634d47;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.grupo-formulario input,
+.grupo-formulario textarea,
+.grupo-formulario select,
+.grupo-filtro input,
+.grupo-filtro select,
+.selector-registros select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dfd3e8;
+  border-radius: 10px;
+  background: white;
+  color: #634d47;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.grupo-formulario input:focus,
+.grupo-formulario textarea:focus,
+.grupo-formulario select:focus,
+.grupo-filtro input:focus,
+.grupo-filtro select:focus {
+  border-color: #97C1D5;
+  box-shadow: 0 0 0 3px rgba(151,193,213,0.18);
+}
+
+.grupo-formulario textarea {
+  resize: vertical;
+}
+
+.campo-ancho {
+  grid-column: 1 / -1;
+}
+
+.aviso-formulario {
+  margin: 23px 0 0;
+  padding: 15px;
+  background: #E4EAFF;
+  border-radius: 10px;
+  color: #725f59;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.acciones-formulario {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+/* FILTROS */
+
+.filtros-promociones {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.barra-resultados {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+  color: #725f59;
+  font-size: 13px;
+}
+
+.selector-registros {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.selector-registros select {
+  width: 75px;
+  padding: 8px;
+}
+
+/* TARJETAS DE PROMOCIONES */
+
+.lista-promociones {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tarjeta-promocion {
+  overflow: hidden;
+  border: 1px solid #eee4eb;
+  border-radius: 16px;
+  background: white;
+}
+
+.cabecera-promocion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  padding: 25px;
+  background: #EBE1F6;
+}
+
+.etiqueta-promocion {
+  color: #9d795f;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.cabecera-promocion h3 {
+  margin: 8px 0;
+  color: #634d47;
+  font-size: 20px;
+}
+
+.cabecera-promocion p {
+  margin: 0;
+  color: #725f59;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.descuento-promocion {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-shrink: 0;
+  color: #875b74;
+  font-size: 26px;
+  font-weight: 800;
+  text-align: right;
+}
+
+.descuento-promocion small {
+  color: #866b79;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.contenido-promocion {
+  padding: 25px;
+}
+
+.estados-promocion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.estado-promocion,
+.vigencia-promocion {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: #E4EAFF;
+  color: #557e94;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.estado-activa,
+.vigencia-actual {
+  background: #e0f4e4;
+  color: #39754b;
+}
+
+.estado-inactiva,
+.vigencia-vencida {
+  background: #ffe2e2;
+  color: #b04747;
+}
+
+.vigencia-proxima {
+  background: #fff0d9;
+  color: #a07846;
+}
+
+.datos-promocion {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.datos-promocion div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.datos-promocion span {
+  color: #8b7770;
+  font-size: 12px;
+}
+
+.datos-promocion strong {
+  color: #634d47;
+  font-size: 14px;
+}
+
+.acciones-promocion {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 18px 25px;
+  border-top: 1px solid #f0e8ed;
+}
+
+/* PAGINACIÓN */
+
+.paginacion-promociones {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 25px;
+  color: #725f59;
+  font-size: 13px;
+}
+
+/* MENSAJES */
+
+.mensaje-promociones,
+.mensaje-vacio {
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 45px 25px;
+  background: white;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.05);
+}
+
+.mensaje-promociones h1,
+.mensaje-promociones h2,
+.mensaje-vacio h3 {
+  color: #634d47;
+}
+
+.mensaje-promociones p,
+.mensaje-vacio p {
+  color: #725f59;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.aviso-error,
+.aviso-exito {
+  margin-bottom: 20px;
+  padding: 15px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.aviso-error {
+  background: #ffe0e0;
+  color: #a63b3b;
+}
+
+.aviso-exito {
+  background: #e0f4e4;
+  color: #39754b;
+}
+
+.nota-promociones {
+  margin-top: 23px;
+  color: #725f59;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 900px) {
+
+  .resumen-promociones {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filtros-promociones {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filtro-busqueda {
+    grid-column: 1 / -1;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .pagina-promociones {
+    padding: 35px 15px;
+  }
+
+  .encabezado-promociones {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .encabezado-promociones h1 {
+    font-size: 27px;
+  }
+
+  .acciones-encabezado {
+    width: 100%;
+  }
+
+  .acciones-encabezado button {
+    width: 100%;
+  }
+
+  .resumen-promociones,
+  .filtros-promociones,
+  .cuadricula-formulario,
+  .datos-promocion {
+    grid-template-columns: 1fr;
+  }
+
+  .campo-ancho,
+  .filtro-busqueda {
+    grid-column: auto;
+  }
+
+  .seccion-promociones,
+  .panel-formulario {
+    padding: 22px 17px;
+  }
+
+  .cabecera-promocion {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 21px;
+  }
+
+  .descuento-promocion {
+    text-align: left;
+  }
+
+  .contenido-promocion {
+    padding: 21px;
+  }
+
+  .acciones-formulario,
+  .acciones-promocion {
+    flex-direction: column;
+  }
+
+  .acciones-formulario button,
+  .acciones-promocion button {
+    width: 100%;
+  }
+
+  .barra-resultados {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .paginacion-promociones {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}

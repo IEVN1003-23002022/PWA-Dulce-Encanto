@@ -1,0 +1,188 @@
+
+/* PANTALLA DE REGISTRO */
+
+.pagina-registro {
+  min-height: 75vh;
+  padding: 60px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #F3CADE, #EBE1F6, #E4EAFF);
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.contenedor-registro {
+  width: 100%;
+  max-width: 480px;
+  padding: 35px;
+
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.1);
+}
+
+/* TÍTULO Y DESCRIPCIÓN */
+
+.registro-encabezado {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.registro-encabezado h1 {
+  margin: 0 0 12px;
+  color: #634d47;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.registro-encabezado p {
+  margin: 0;
+  color: #82716a;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* FORMULARIO */
+
+.formulario-registro {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.campo-registro {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campo-registro label {
+  color: #634d47;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.campo-registro input {
+  width: 100%;
+  padding: 13px 14px;
+
+  background-color: #ffffff;
+  color: #634d47;
+
+  border: 1px solid #d7c6e6;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  transition: border-color 0.2s ease;
+}
+
+.campo-registro input::placeholder {
+  color: #a99da5;
+}
+
+.campo-registro input:focus {
+  outline: 2px solid #97C1D5;
+  border-color: transparent;
+}
+
+/* BOTÓN CREAR CUENTA */
+
+.btn-registrarse {
+  width: 100%;
+  margin-top: 10px;
+  padding: 14px;
+
+  background-color: #BD9E7D;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-registrarse:hover:not(:disabled) {
+  background-color: #a88665;
+}
+
+.btn-registrarse:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* MENSAJES */
+
+.mensaje-registro {
+  padding: 13px;
+  margin: 0;
+
+  background-color: #E4EAFF;
+  color: #405865;
+
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.mensaje-error {
+  background-color: #FCE0E3;
+  color: #8a3541;
+}
+
+/* ENLACES INFERIORES */
+
+.registro-pie {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.registro-pie p {
+  margin-bottom: 15px;
+  color: #725f59;
+  font-size: 13px;
+}
+
+.registro-pie p a {
+  color: #b7809a;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.registro-pie p a:hover {
+  text-decoration: underline;
+}
+
+.enlace-inicio {
+  color: #634d47;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.enlace-inicio:hover {
+  text-decoration: underline;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 480px) {
+  .pagina-registro {
+    padding: 30px 15px;
+  }
+
+  .contenedor-registro {
+    padding: 25px 20px;
+  }
+
+  .registro-encabezado h1 {
+    font-size: 24px;
+  }
+}

@@ -1,0 +1,136 @@
+
+<main class="pagina-admin">
+
+  @if (sesionService.cargandoSesion()) {
+
+    <section class="mensaje-acceso">
+      <h1>Comprobando acceso...</h1>
+      <p>Estamos verificando tu sesión.</p>
+    </section>
+
+  } @else if (!esAdministrador()) {
+
+    <section class="mensaje-acceso">
+
+      <div class="icono-acceso">🔒</div>
+
+      <h1>Acceso restringido</h1>
+
+      <p>
+        Esta sección está disponible únicamente
+        para los administradores de Dulce Encanto.
+      </p>
+
+      <a routerLink="/" class="btn-volver">
+        Volver al inicio
+      </a>
+
+    </section>
+
+  } @else {
+
+    <section class="contenedor-admin">
+
+      <!-- ENCABEZADO -->
+
+      <div class="encabezado-admin">
+
+        <div>
+          <span class="etiqueta-admin">
+            ADMINISTRACIÓN
+          </span>
+
+          <h1>Panel administrativo</h1>
+
+          <p>
+            Bienvenido al área de administración
+            de Dulce Encanto.
+          </p>
+        </div>
+
+        <div class="identificacion-admin">
+          <span>Administrador</span>
+
+          <strong>
+            {{ sesionService.usuarioActual()?.nombre }}
+          </strong>
+        </div>
+
+      </div>
+
+      <!-- PRESENTACIÓN DEL PANEL -->
+
+      <section class="bienvenida-admin">
+
+        <h2>Gestión de Dulce Encanto</h2>
+
+        <p>
+          Desde este panel podrás supervisar
+          los pedidos, clientes, inventario
+          y demás actividades de la pastelería.
+        </p>
+
+      </section>
+
+      <!-- MÓDULOS ADMINISTRATIVOS -->
+
+      <section class="seccion-modulos">
+
+        <div class="titulo-seccion">
+          <h2>Módulos administrativos</h2>
+
+          <p>
+            Selecciona el área que deseas administrar
+            cuando esté disponible.
+          </p>
+        </div>
+
+        <div class="cuadricula-modulos">
+
+          @for (modulo of modulos; track modulo.nombre) {
+
+            <article class="tarjeta-modulo">
+
+              <div class="icono-modulo">
+                {{ modulo.icono }}
+              </div>
+
+              <h3>{{ modulo.nombre }}</h3>
+
+              <p>{{ modulo.descripcion }}</p>
+
+              
+@if (modulo.ruta) {
+  <a [routerLink]="modulo.ruta" class="estado-modulo">
+    Abrir módulo
+  </a>
+} @else {
+  <span class="estado-modulo">
+    Próximamente
+  </span>
+}
+
+
+            </article>
+
+          }
+
+        </div>
+
+      </section>
+
+      <!-- NAVEGACIÓN -->
+
+      <div class="pie-admin">
+
+        <a routerLink="/" class="btn-volver">
+          Volver al catálogo
+        </a>
+
+      </div>
+
+    </section>
+
+  }
+
+</main>

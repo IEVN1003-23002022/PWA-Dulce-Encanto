@@ -1,0 +1,135 @@
+/* PÁGINA GENERAL */
+.pagina-produccion { min-height: 85vh; padding: 48px 20px; background: linear-gradient(135deg,#E4EAFF 0%,#EBE1F6 55%,#F3CADE 100%); }
+.contenedor-produccion { max-width: 1200px; margin: 0 auto; }
+/* ENCABEZADO */
+.encabezado-produccion { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 30px; }
+.enlace-volver { color: #856b55; text-decoration: none; font-size: 13px; }
+.encabezado-produccion h1 { margin: 14px 0 10px; color: #634d47; font-size: 32px; }
+.encabezado-produccion p { color: #725f59; font-size: 14px; line-height: 1.7; }
+/* BOTONES */
+.btn-principal,.btn-actualizar,.btn-finalizar,.btn-detalles { border: none; border-radius: 10px; padding: 12px 20px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: .2s ease; }
+.btn-principal { display: inline-block; background: #BD9E7D; color: white; text-decoration: none; }
+.btn-principal:hover { background: #a88767; }
+.btn-actualizar { background: white; color: #634d47; border: 1px solid #d9c9bb; }
+.btn-actualizar:hover { background: #faf6f3; }
+.btn-finalizar { background: #97C1D5; color: #294f60; }
+.btn-finalizar:hover { background: #80b1c9; }
+.btn-detalles { margin-top: 18px; background: #EBE1F6; color: #735c88; width: 100%; }
+.btn-detalles:hover { background: #dfd0f0; }
+.btn-pequeno { padding: 10px 14px; }
+button:disabled { opacity: .55; cursor: not-allowed; }
+/* RESUMEN */
+.resumen-produccion { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; margin-bottom: 40px; }
+.tarjeta-resumen { display: flex; flex-direction: column; gap: 12px; padding: 24px; background: #fff; border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,.05); }
+.tarjeta-resumen span { color: #725f59; font-size: 13px; }
+.tarjeta-resumen strong { color: #634d47; font-size: 29px; }
+/* SECCIONES */
+.seccion-produccion { margin-bottom: 40px; }
+.titulo-seccion { margin-bottom: 20px; }
+.titulo-seccion h2 { margin: 0 0 9px; color: #634d47; font-size: 23px; }
+.titulo-seccion p { margin: 0; color: #725f59; font-size: 14px; line-height: 1.7; }
+/* RECETAS */
+.cuadricula-recetas { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
+.tarjeta-receta { min-width: 0; padding: 25px; background: #fff; border-radius: 17px; box-shadow: 0 6px 22px rgba(0,0,0,.05); }
+.cabecera-receta { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; flex-wrap: wrap; }
+.etiqueta { color: #a08165; font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+.cabecera-receta h3,.cabecera-produccion h3 { margin: 9px 0; color: #634d47; font-size: 19px; }
+.cabecera-receta p,.cabecera-produccion p { margin: 0; color: #725f59; font-size: 13px; line-height: 1.6; }
+.indicador-stock { padding: 8px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.stock-disponible { color: #39754b; background: #e0f4e4; }
+.stock-insuficiente { color: #a84343; background: #ffe1e1; }
+/* NUEVO: FOTOGRAFÍA DEL PASTEL EN CADA RECETA */
+.foto-receta-contenedor { width: 100%; height: 210px; overflow: hidden; margin-bottom: 20px; border-radius: 13px; background: #f8f4fb; }
+.foto-receta { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+/* DETALLES DE RECETAS */
+.detalles-receta { margin-top: 22px; border-top: 1px solid #eee5eb; padding-top: 20px; }
+.detalles-receta h4 { margin: 0 0 15px; color: #634d47; font-size: 15px; }
+.fila-ingrediente { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f0eced; }
+.fila-ingrediente strong { display: block; color: #634d47; font-size: 13px; }
+.fila-ingrediente small { display: block; margin-top: 5px; color: #846f66; font-size: 12px; }
+.existencia-ingrediente { color: #39754b; font-size: 12px; text-align: right; }
+.cantidad-insuficiente { color: #b04747; font-weight: 700; }
+.instrucciones-receta { margin-top: 20px; padding: 15px; background: #f8f4fb; border-radius: 10px; }
+.instrucciones-receta p { color: #725f59; font-size: 13px; white-space: pre-line; line-height: 1.7; }
+/* TABLA DE PEDIDOS */
+.contenedor-tabla { overflow-x: auto; background: #fff; border-radius: 17px; box-shadow: 0 6px 22px rgba(0,0,0,.05); }
+.tabla-produccion { width: 100%; border-collapse: collapse; min-width: 650px; }
+.tabla-produccion th { padding: 17px; background: #EBE1F6; color: #634d47; font-size: 13px; text-align: left; }
+.tabla-produccion td { padding: 17px; color: #725f59; border-bottom: 1px solid #f1e9ed; font-size: 13px; }
+.tabla-produccion tbody tr:last-child td { border-bottom: none; }
+/* PRODUCCIONES REGISTRADAS */
+.lista-producciones { display: flex; flex-direction: column; gap: 20px; }
+.tarjeta-produccion { overflow: hidden; background: #fff; border-radius: 17px; box-shadow: 0 6px 22px rgba(0,0,0,.05); }
+.cabecera-produccion { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 28px; background: #EBE1F6; }
+.estado-produccion { flex-shrink: 0; padding: 9px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+.estado-pendiente { background: #fff0d5; color: #956b29; }
+.estado-preparacion { background: #e0edff; color: #486eaa; }
+.estado-terminado { background: #e0f4e4; color: #39754b; }
+.datos-produccion { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; padding: 26px 28px; }
+.datos-produccion div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.datos-produccion span { color: #8b7770; font-size: 12px; }
+.datos-produccion strong { color: #634d47; font-size: 13px; overflow-wrap: anywhere; }
+.acciones-produccion { display: flex; justify-content: flex-end; padding: 18px 28px; border-top: 1px solid #f0e8eb; }
+.texto-finalizado { color: #39754b; font-size: 13px; font-weight: 700; }
+/* MENSAJES */
+.mensaje-produccion,.mensaje-vacio { padding: 40px 25px; background: #fff; border-radius: 16px; text-align: center; box-shadow: 0 6px 22px rgba(0,0,0,.05); }
+.mensaje-produccion { max-width: 650px; margin: 30px auto; }
+.mensaje-produccion h1,.mensaje-produccion h2 { color: #634d47; }
+.mensaje-produccion p,.mensaje-vacio { color: #725f59; font-size: 14px; line-height: 1.7; }
+.aviso-error,.aviso-exito { margin-bottom: 22px; padding: 15px 20px; border-radius: 10px; font-size: 14px; }
+.aviso-error { background: #ffe0e0; color: #a63b3b; }
+.aviso-exito { background: #e0f4e4; color: #39754b; }
+.nota-final { color: #725f59; font-size: 12px; line-height: 1.7; text-align: center; }
+/* RESPONSIVO */
+@media (max-width: 950px) { .resumen-produccion,.datos-produccion { grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 700px) {
+  .encabezado-produccion { flex-direction: column; align-items: flex-start; }
+  .cuadricula-recetas { grid-template-columns: 1fr; }
+  .cabecera-produccion { flex-direction: column; align-items: flex-start; }
+  .acciones-produccion { justify-content: stretch; }
+  .acciones-produccion button { width: 100%; }
+}
+@media (max-width: 480px) {
+  .pagina-produccion { padding: 32px 14px; }
+  .encabezado-produccion h1 { font-size: 27px; }
+  .resumen-produccion,.datos-produccion { grid-template-columns: 1fr; }
+  .tarjeta-receta,.cabecera-produccion,.datos-produccion { padding: 20px; }
+  .fila-ingrediente { align-items: flex-start; flex-direction: column; }
+  .existencia-ingrediente { text-align: left; }
+  .foto-receta-contenedor { height: 185px; }
+}
+
+
+/* EDICIÓN DE INGREDIENTES EN RECETAS */
+.acciones-receta { margin-top: 20px; }
+.btn-editar-receta, .btn-agregar-ingrediente, .btn-eliminar-ingrediente {
+  border: 0; border-radius: 9px; padding: 10px 14px;
+  font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.btn-editar-receta { width: 100%; background: #E4EAFF; color: #405865; }
+.btn-agregar-ingrediente { background: #BD9E7D; color: #fff; }
+.btn-eliminar-ingrediente { flex-shrink: 0; background: #ffe2e2; color: #a63b3b; }
+.editor-ingredientes { margin-top: 16px; border: 1px solid #eee5eb; border-radius: 12px; padding: 16px; background: #fdfbff; }
+.editor-ingredientes h4 { margin: 0 0 10px; color: #634d47; }
+.nota-edicion { font-size: 12px; line-height: 1.6; color: #725f59; }
+.fila-editor-ingrediente { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #eee5eb; color: #634d47; font-size: 12px; }
+.fila-editor-ingrediente span { overflow-wrap: anywhere; min-width: 0; }
+.formulario-ingrediente { display: flex; flex-direction: column; gap: 9px; margin-top: 17px; }
+.formulario-ingrediente label { color: #634d47; font-size: 12px; font-weight: 700; }
+.formulario-ingrediente select, .formulario-ingrediente input { box-sizing: border-box; width: 100%; min-width: 0; padding: 11px 12px; font: inherit; font-size: 13px; color: #634d47; background: #fff; border: 1px solid #d7c6e6; border-radius: 9px; }
+.formulario-ingrediente select:focus, .formulario-ingrediente input:focus { outline: 2px solid #97C1D5; }
+.editor-ingredientes button:disabled { opacity: .55; cursor: not-allowed; }
+@media (max-width: 480px) { .fila-editor-ingrediente { flex-wrap: wrap; } }
+
+/* Preparación de pasteles listos para venta inmediata */
+.stock-listo-resumen { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; margin-bottom: 18px; }
+.stock-listo-tarjeta { display: flex; flex-direction: column; gap: 8px; background: white; border-radius: 15px; padding: 22px; box-shadow: 0 6px 20px rgba(0,0,0,.05); }
+.stock-listo-tarjeta span { color: #725f59; font-size: 13px; }
+.stock-listo-tarjeta strong { color: #39754b; font-size: 28px; }
+.stock-listo-formulario { display: flex; align-items: end; flex-wrap: wrap; gap: 18px; padding: 22px; background: #fff; border-radius: 15px; margin-bottom: 10px; }
+.stock-campo { display: flex; flex-direction: column; gap: 8px; flex: 1 1 200px; }
+.stock-campo label { font-size: 13px; color: #634d47; font-weight: 700; }
+.stock-campo select,.stock-campo input { width: 100%; box-sizing: border-box; padding: 12px 13px; border: 1px solid #d7c6e6; border-radius: 9px; background: white; font: inherit; color: #634d47; }
+.stock-listo-formulario .btn-principal { min-height: 44px; }
+.stock-nota { color: #725f59; font-size: 12px; line-height: 1.7; margin: 0 0 20px; }
+@media(max-width:650px) { .stock-listo-resumen { grid-template-columns: 1fr; } .stock-listo-formulario { flex-direction: column; align-items: stretch; } }

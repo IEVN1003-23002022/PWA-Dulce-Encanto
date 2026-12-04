@@ -1,0 +1,816 @@
+<main class="pagina-produccion">
+
+  @if (sesionService.cargandoSesion()) {
+
+    <section class="mensaje-produccion">
+
+      <h1>Comprobando sesión...</h1>
+
+      <p>Verificando los permisos de administrador.</p>
+
+    </section>
+
+  } @else if (!esAdministrador()) {
+
+    <section class="mensaje-produccion">
+
+      <h1>Acceso restringido</h1>
+
+      <p>
+
+        Este módulo está disponible únicamente para
+
+        administradores de Dulce Encanto.
+
+      </p>
+
+      <a routerLink="/" class="btn-principal">
+
+        Volver al inicio
+
+      </a>
+
+    </section>
+
+  } @else {
+
+    <div class="contenedor-produccion">
+
+      <!-- ENCABEZADO -->
+
+      <header class="encabezado-produccion">
+
+        <div>
+
+          <a routerLink="/admin" class="enlace-volver">
+
+            ← Volver al panel
+
+          </a>
+
+          <h1>Gestión de producción</h1>
+
+          <p>
+
+            Consulta recetas, organiza la elaboración de
+
+            pasteles y supervisa el proceso de producción.
+
+          </p>
+
+        </div>
+
+        <button
+
+          type="button"
+
+          class="btn-actualizar"
+
+          [disabled]="cargando() || procesando()"
+
+          (click)="cargarDatos()">
+
+          Actualizar información
+
+        </button>
+
+      </header>
+
+      <!-- MENSAJES -->
+
+      @if (mensajeExito()) {
+
+        <div class="aviso-exito">
+
+          {{ mensajeExito() }}
+
+        </div>
+
+      }
+
+      @if (error()) {
+
+        <div class="aviso-error">
+
+          {{ error() }}
+
+        </div>
+
+      }
+
+      @if (cargando()) {
+
+        <section class="mensaje-produccion">
+
+          <h2>Cargando información...</h2>
+
+          <p>Consultando las recetas y producciones.</p>
+
+        </section>
+
+      } @else if (!error()) {
+
+        <!-- RESUMEN -->
+
+        <section class="resumen-produccion">
+
+          <div class="tarjeta-resumen">
+
+            <span>Recetas registradas</span>
+
+            <strong>{{ recetas().length }}</strong>
+
+          </div>
+
+          <div class="tarjeta-resumen">
+
+            <span>Producciones pendientes</span>
+
+            <strong>{{ totalPendientes() }}</strong>
+
+          </div>
+
+          <div class="tarjeta-resumen">
+
+            <span>En preparación</span>
+
+            <strong>{{ totalEnPreparacion() }}</strong>
+
+          </div>
+
+          <div class="tarjeta-resumen">
+
+            <span>Terminadas</span>
+
+            <strong>{{ totalTerminadas() }}</strong>
+
+          </div>
+
+        </section>
+
+        <!-- RECETAS -->
+
+        <section class="seccion-produccion">
+
+          <div class="titulo-seccion">
+
+            <h2>Recetas de nuestros pasteles</h2>
+
+            <p>
+
+              Revisa los ingredientes necesarios para
+
+              preparar cada pastel.
+
+            </p>
+
+          </div>
+
+          @if (recetas().length === 0) {
+
+            <div class="mensaje-vacio">
+
+              No hay recetas registradas.
+
+            </div>
+
+          } @else {
+
+            <div class="cuadricula-recetas">
+
+              @for (
+
+                receta of recetas();
+
+                track receta.id_receta
+
+              ) {
+
+                <article class="tarjeta-receta">
+
+                    <!-- Fotografía del pastel tomada del catálogo de productos -->
+                    @if (imagenReceta(receta); as foto) {
+                      <div class="foto-receta-contenedor">
+                        <img
+                          class="foto-receta"
+                          [src]="foto"
+                          [alt]="'Fotografía de ' + receta.nombre"
+                          loading="lazy"
+                        >
+                      </div>
+                    }
+
+
+                  <div class="cabecera-receta">
+
+                    <div>
+
+                      <span class="etiqueta">
+
+                        RECETA #{{ receta.id_receta }}
+
+                      </span>
+
+                      <h3>{{ receta.nombre }}</h3>
+
+                      <p>
+
+                        Rendimiento:
+
+                        {{ receta.rendimiento }}
+
+                        pastel(es)
+
+                      </p>
+
+                    </div>
+
+                    <span
+
+                      class="indicador-stock"
+
+                      [class.stock-disponible]="ingredientesSuficientes(receta)"
+
+                      [class.stock-insuficiente]="!ingredientesSuficientes(receta)">
+
+                      @if (ingredientesSuficientes(receta)) {
+
+                        Insumos disponibles
+
+                      } @else {
+
+                        Revisar existencias
+
+                      }
+
+                    </span>
+
+                  </div>
+
+                  <button
+
+                    type="button"
+
+                    class="btn-detalles"
+
+                    (click)="alternarReceta(receta.id_receta)">
+
+                    @if (recetaAbierta() === receta.id_receta) {
+
+                      Ocultar ingredientes
+
+                    } @else {
+
+                      Ver ingredientes
+
+                    }
+
+                  </button>
+
+                  @if (recetaAbierta() === receta.id_receta) {
+
+                    <div class="detalles-receta">
+
+                      <h4>Ingredientes por receta</h4>
+
+                      @for (
+
+                        ingrediente of receta.ingredientes;
+
+                        track ingrediente.id_inventario
+
+                      ) {
+
+                        <div class="fila-ingrediente">
+
+                          <div>
+
+                            <strong>
+
+                              {{ ingrediente.nombre }}
+
+                            </strong>
+
+                            <small>
+
+                              Requiere:
+
+                              {{ ingrediente.cantidad_necesaria }}
+
+                              {{ ingrediente.unidad_medida }}
+
+                            </small>
+
+                          </div>
+
+                          <div class="existencia-ingrediente"
+
+                            [class.cantidad-insuficiente]="
+
+                              ingrediente.cantidad_actual <
+
+                              ingrediente.cantidad_necesaria
+
+                            ">
+
+                            Disponible:
+
+                            {{ ingrediente.cantidad_actual }}
+
+                            {{ ingrediente.unidad_medida }}
+
+                          </div>
+
+                        </div>
+
+                      }
+
+                      <div class="acciones-receta">
+                        <button type="button" class="btn-editar-receta"
+                          [disabled]="guardandoIngrediente() || procesando()"
+                          (click)="alternarEdicion(receta)">
+                          {{ editandoReceta() === receta.id_receta ? 'Cerrar edición' : 'Modificar ingredientes' }}
+                        </button>
+                      </div>
+
+                      @if (editandoReceta() === receta.id_receta) {
+                        <div class="editor-ingredientes">
+                          <h4>Editar ingredientes</h4>
+                          <p class="nota-edicion">Los cambios afectan las próximas preparaciones y las producciones pendientes. No se modifica el stock del inventario.</p>
+                          @for (ingrediente of receta.ingredientes; track ingrediente.id_inventario) {
+                            <div class="fila-editor-ingrediente">
+                              <span>{{ ingrediente.nombre }} · {{ ingrediente.cantidad_necesaria }} {{ ingrediente.unidad_medida }}</span>
+                              <button type="button" class="btn-eliminar-ingrediente"
+                                [disabled]="guardandoIngrediente() || receta.ingredientes.length <= 1"
+                                (click)="eliminarIngrediente(receta, ingrediente)"
+                                [attr.aria-label]="'Eliminar ' + ingrediente.nombre + ' de ' + receta.nombre">
+                                Eliminar
+                              </button>
+                            </div>
+                          }
+                          <div class="formulario-ingrediente">
+                            <label [for]="'nuevoIngrediente-' + receta.id_receta">Agregar ingrediente del inventario</label>
+                            <select [id]="'nuevoIngrediente-' + receta.id_receta"
+                              [(ngModel)]="ingredienteNuevo" [disabled]="guardandoIngrediente()">
+                              <option [ngValue]="null">Selecciona un ingrediente</option>
+                              @for (disponible of ingredientesParaAgregar(receta); track disponible.id_inventario) {
+                                <option [ngValue]="disponible.id_inventario">
+                                  {{ disponible.nombre }} ({{ disponible.unidad_medida }})
+                                </option>
+                              }
+                            </select>
+                            <label [for]="'cantidadIngrediente-' + receta.id_receta">Cantidad necesaria por receta</label>
+                            <input [id]="'cantidadIngrediente-' + receta.id_receta"
+                              type="number" min="0.001" max="999999.999" step="0.001"
+                              placeholder="Ej. 250" [(ngModel)]="cantidadNueva"
+                              [disabled]="guardandoIngrediente()">
+                            <button type="button" class="btn-agregar-ingrediente"
+                              [disabled]="guardandoIngrediente() || ingredienteNuevo === null || cantidadNueva === null"
+                              (click)="agregarIngrediente(receta)">
+                              {{ guardandoIngrediente() ? 'Guardando...' : 'Agregar ingrediente' }}
+                            </button>
+                            @if (ingredientesParaAgregar(receta).length === 0) {
+                              <p class="nota-edicion">Todos los ingredientes del inventario ya están incluidos en esta receta.</p>
+                            }
+                          </div>
+                        </div>
+                      }
+
+                      @if (receta.instrucciones) {
+
+                        <div class="instrucciones-receta">
+
+                          <h4>Instrucciones</h4>
+
+                          <p>{{ receta.instrucciones }}</p>
+
+                        </div>
+
+                      }
+
+                    </div>
+
+                  }
+
+                </article>
+
+              }
+
+            </div>
+
+          }
+
+        </section>
+
+        <!-- NUEVA PRODUCCIÓN PARA VENTA INMEDIATA -->
+        <section class="seccion-produccion" aria-labelledby="titulo-stock-listo">
+          <div class="titulo-seccion">
+            <h2 id="titulo-stock-listo">Preparar pasteles para venta inmediata</h2>
+            <p>Exclusivo para chocolate y vainilla con fresas. Al iniciar se descuentan ingredientes; al terminar se agregan pasteles listos al catálogo.</p>
+          </div>
+          <div class="stock-listo-resumen">
+            <div class="stock-listo-tarjeta"><span>Chocolate listo para venta</span><strong>{{ stockActual(1) }}</strong></div>
+            <div class="stock-listo-tarjeta"><span>Vainilla con fresas lista para venta</span><strong>{{ stockActual(2) }}</strong></div>
+          </div>
+          <div class="stock-listo-formulario">
+            <div class="stock-campo">
+              <label for="productoLote">Pastel que vas a preparar</label>
+              <select id="productoLote" name="productoLote" [(ngModel)]="productoNuevoLote" [disabled]="procesandoLote()">
+                <option [ngValue]="1">Chocolate</option>
+                <option [ngValue]="2">Vainilla con fresas</option>
+              </select>
+            </div>
+            <div class="stock-campo">
+              <label for="cantidadLote">Cantidad de pasteles</label>
+              <input id="cantidadLote" name="cantidadLote" type="number" min="1" max="50" step="1" [(ngModel)]="cantidadNuevoLote" [disabled]="procesandoLote()">
+            </div>
+            <button class="btn-principal" type="button" (click)="crearLoteListo()" [disabled]="procesandoLote()">Registrar preparación</button>
+          </div>
+          <p class="stock-nota">Registrar una preparación no descuenta ingredientes ni incrementa existencias. Debes iniciar el lote y después terminarlo.</p>
+          @if (lotesListos().length === 0) {
+            <div class="mensaje-vacio">Todavía no se han registrado preparaciones para el mostrador.</div>
+          } @else {
+            <div class="contenedor-tabla">
+              <table class="tabla-produccion">
+                <thead><tr><th>Lote</th><th>Pastel</th><th>Cantidad</th><th>Estado</th><th>Acción</th></tr></thead>
+                <tbody>
+                  @for (lote of lotesListos(); track lote.id_lote) {
+                    <tr>
+                      <td>#{{ lote.id_lote }}</td>
+                      <td>{{ lote.producto }}</td>
+                      <td>{{ lote.cantidad }}</td>
+                      <td>
+                        @switch (lote.estado) {
+                          @case ('pendiente') { Pendiente }
+                          @case ('en_preparacion') { En preparación }
+                          @case ('terminado') { Terminado }
+                        }
+                      </td>
+                      <td>
+                        @if (lote.estado === 'pendiente') {
+                          <button type="button" class="btn-principal btn-pequeno" [disabled]="procesandoLote()" (click)="cambiarEstadoLote(lote, 'en_preparacion')">Iniciar y descontar ingredientes</button>
+                        } @else if (lote.estado === 'en_preparacion') {
+                          <button type="button" class="btn-finalizar btn-pequeno" [disabled]="procesandoLote()" (click)="cambiarEstadoLote(lote, 'terminado')">Terminar y agregar al stock</button>
+                        } @else {
+                          <span class="texto-finalizado">Agregado al stock</span>
+                        }
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </section>
+
+        <!-- PEDIDOS DISPONIBLES -->
+
+        <section class="seccion-produccion">
+
+          <div class="titulo-seccion">
+
+            <h2>Pedidos disponibles para producción</h2>
+
+            <p>
+
+              Pedidos confirmados que todavía no tienen
+
+              una producción registrada.
+
+            </p>
+
+          </div>
+
+          @if (pedidosDisponibles().length === 0) {
+
+            <div class="mensaje-vacio">
+
+              No hay pedidos pendientes de registrar
+
+              en producción.
+
+            </div>
+
+          } @else {
+
+            <div class="contenedor-tabla">
+
+              <table class="tabla-produccion">
+
+                <thead>
+
+                  <tr>
+
+                    <th>Pedido</th>
+
+                    <th>Cliente</th>
+
+                    <th>Pastel</th>
+
+                    <th>Cantidad</th>
+
+                    <th>Acción</th>
+
+                  </tr>
+
+                </thead>
+
+                <tbody>
+
+                  @for (
+
+                    pedido of pedidosDisponibles();
+
+                    track pedido.id_detalle
+
+                  ) {
+
+                    <tr>
+
+                      <td>#{{ pedido.id_pedido }}</td>
+
+                      <td>{{ pedido.cliente }}</td>
+
+                      <td>{{ pedido.producto }}</td>
+
+                      <td>{{ pedido.cantidad }}</td>
+
+                      <td>
+
+                        <button
+
+                          type="button"
+
+                          class="btn-principal btn-pequeno"
+
+                          [disabled]="procesando()"
+
+                          (click)="registrarProduccion(pedido)">
+
+                          Registrar producción
+
+                        </button>
+
+                      </td>
+
+                    </tr>
+
+                  }
+
+                </tbody>
+
+              </table>
+
+            </div>
+
+          }
+
+        </section>
+
+        <!-- HISTORIAL -->
+
+        <section class="seccion-produccion">
+
+          <div class="titulo-seccion">
+
+            <h2>Producciones registradas</h2>
+
+            <p>
+
+              Consulta el estado de elaboración y
+
+              actualiza el avance de cada producción.
+
+            </p>
+
+          </div>
+
+          @if (producciones().length === 0) {
+
+            <div class="mensaje-vacio">
+
+              Todavía no hay producciones registradas.
+
+            </div>
+
+          } @else {
+
+            <div class="lista-producciones">
+
+              @for (
+
+                produccion of producciones();
+
+                track produccion.id_produccion
+
+              ) {
+
+                <article class="tarjeta-produccion">
+
+                  <div class="cabecera-produccion">
+
+                    <div>
+
+                      <span class="etiqueta">
+
+                        PRODUCCIÓN #{{ produccion.id_produccion }}
+
+                      </span>
+
+                      <h3>{{ produccion.receta }}</h3>
+
+                      <p>
+
+                        Pedido #{{ produccion.id_pedido }}
+
+                        · {{ produccion.cliente }}
+
+                      </p>
+
+                    </div>
+
+                    <span
+
+                      class="estado-produccion"
+
+                      [class.estado-pendiente]="produccion.estado === 'pendiente'"
+
+                      [class.estado-preparacion]="produccion.estado === 'en_preparacion'"
+
+                      [class.estado-terminado]="produccion.estado === 'terminado'">
+
+                      @switch (produccion.estado) {
+
+                        @case ('pendiente') {
+
+                          Pendiente
+
+                        }
+
+                        @case ('en_preparacion') {
+
+                          En preparación
+
+                        }
+
+                        @case ('terminado') {
+
+                          Terminado
+
+                        }
+
+                      }
+
+                    </span>
+
+                  </div>
+
+                  <div class="datos-produccion">
+
+                    <div>
+
+                      <span>Cantidad</span>
+
+                      <strong>
+
+                        {{ produccion.cantidad }} pastel(es)
+
+                      </strong>
+
+                    </div>
+
+                    <div>
+
+                      <span>Inventario</span>
+
+                      <strong>
+
+                        @if (produccion.inventario_descontado === 1) {
+
+                          Ingredientes descontados
+
+                        } @else {
+
+                          Sin descontar
+
+                        }
+
+                      </strong>
+
+                    </div>
+
+                    <div>
+
+                      <span>Fecha de inicio</span>
+
+                      <strong>
+
+                        {{ produccion.fecha_inicio || 'No registrada' }}
+
+                      </strong>
+
+                    </div>
+
+                    <div>
+
+                      <span>Finalización</span>
+
+                      <strong>
+
+                        {{ produccion.fecha_finalizacion || 'Pendiente' }}
+
+                      </strong>
+
+                    </div>
+
+                  </div>
+
+                  <div class="acciones-produccion">
+
+                    @if (produccion.estado === 'pendiente') {
+
+                      <button
+
+                        type="button"
+
+                        class="btn-principal"
+
+                        [disabled]="procesando()"
+
+                        (click)="cambiarEstado(
+
+                          produccion,
+
+                          'en_preparacion'
+
+                        )">
+
+                        Iniciar preparación
+
+                      </button>
+
+                    } @else if (
+
+                      produccion.estado === 'en_preparacion'
+
+                    ) {
+
+                      <button
+
+                        type="button"
+
+                        class="btn-finalizar"
+
+                        [disabled]="procesando()"
+
+                        (click)="cambiarEstado(
+
+                          produccion,
+
+                          'terminado'
+
+                        )">
+
+                        Marcar como terminado
+
+                      </button>
+
+                    } @else {
+
+                      <span class="texto-finalizado">
+
+                        Producción finalizada
+
+                      </span>
+
+                    }
+
+                  </div>
+
+                </article>
+
+              }
+
+            </div>
+
+          }
+
+        </section>
+
+        <p class="nota-final">
+
+          El inventario se descontará al iniciar la
+
+          preparación únicamente si aún no se ha descontado.
+
+          Finalizar una producción no descontará ingredientes nuevamente.
+
+        </p>
+
+      }
+
+    </div>
+
+  }
+
+</main>

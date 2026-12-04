@@ -1,0 +1,296 @@
+/* PÁGINA MIS PEDIDOS */
+.pagina-mis-pedidos {
+  min-height: 75vh;
+  padding: 55px 20px;
+  background: linear-gradient(135deg, #E4EAFF 0%, #EBE1F6 50%, #F3CADE 100%);
+}
+.contenedor-mis-pedidos { width: 100%; max-width: 1000px; margin: 0 auto; }
+
+/* ENCABEZADO */
+.encabezado-pedidos { margin-bottom: 35px; text-align: center; }
+.encabezado-pedidos h1 { margin: 0 0 12px; color: #634d47; font-size: 34px; font-weight: 700; }
+.encabezado-pedidos p { color: #725f59; font-size: 15px; line-height: 1.7; }
+
+/* MENSAJES */
+.mensaje-pedidos {
+  padding: 60px 25px; background: #ffffff; border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07); text-align: center;
+}
+.icono-mensaje {
+  display: flex; align-items: center; justify-content: center;
+  width: 75px; height: 75px; margin: 0 auto 20px;
+  background: #EBE1F6; border-radius: 50%; color: #BD9E7D;
+  font-size: 35px; font-weight: 700;
+}
+.mensaje-pedidos h2 { margin-bottom: 12px; color: #634d47; font-size: 24px; }
+.mensaje-pedidos p { margin-bottom: 25px; color: #725f59; font-size: 14px; line-height: 1.7; }
+
+/* RESUMEN */
+.resumen-historial { margin-bottom: 22px; color: #634d47; font-size: 14px; font-weight: 600; }
+.lista-pedidos { display: flex; flex-direction: column; gap: 25px; }
+.tarjeta-pedido {
+  overflow: hidden; background: #ffffff; border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+}
+
+/* CABECERA */
+.cabecera-tarjeta {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 20px; padding: 25px 30px; background: #EBE1F6;
+}
+.etiqueta-pedido { color: #725f59; font-size: 12px; }
+.cabecera-tarjeta h2 { margin: 5px 0; color: #634d47; font-size: 22px; }
+.fecha-registro { margin: 0; color: #725f59; font-size: 12px; }
+
+/* ESTADOS */
+.estado-pedido {
+  display: inline-block; flex-shrink: 0; padding: 9px 15px;
+  border-radius: 30px; background: #E4EAFF; color: #557e94;
+  font-size: 12px; font-weight: 700;
+}
+.estado-pendiente { background: #fff0d9; color: #a07846; }
+.estado-confirmado { background: #e0f4e4; color: #39754b; }
+.estado-cancelado { background: #ffe2e2; color: #b04747; }
+
+/* CONTENIDO */
+.contenido-tarjeta { padding: 28px 30px; }
+.contenido-tarjeta h3 { margin: 0 0 20px; color: #634d47; font-size: 17px; }
+.productos-pedido { display: flex; flex-direction: column; }
+.fila-producto {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 15px; padding: 15px 0; border-bottom: 1px solid #f0e9ed;
+}
+.info-producto { display: flex; flex-direction: column; gap: 5px; }
+.nombre-producto { color: #634d47; font-size: 14px; font-weight: 600; }
+.cantidad-producto { color: #8b7770; font-size: 12px; }
+.fila-producto strong { color: #634d47; font-size: 14px; }
+.informacion-entrega {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 15px; margin-top: 25px; padding: 18px;
+  background: #E4EAFF; border-radius: 10px;
+}
+.informacion-entrega span { color: #725f59; font-size: 13px; }
+.informacion-entrega strong { color: #634d47; font-size: 14px; }
+.observaciones-pedido { margin-top: 20px; color: #725f59; font-size: 13px; line-height: 1.7; }
+.observaciones-pedido p { margin: 7px 0 0; }
+.pie-tarjeta {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 15px; padding: 22px 30px; background: #f8f3fa;
+}
+.pie-tarjeta span { color: #725f59; font-size: 15px; font-weight: 600; }
+.pie-tarjeta strong { color: #634d47; font-size: 22px; font-weight: 700; }
+
+/* BOTONES */
+.acciones-pedidos { margin-top: 30px; text-align: center; }
+.btn-principal, .btn-secundario {
+  display: inline-block; padding: 14px 28px; border: none; border-radius: 10px;
+  font-size: 14px; font-weight: 600; text-decoration: none;
+  cursor: pointer; transition: background-color 0.2s ease;
+}
+.btn-principal { background: #BD9E7D; color: #ffffff; }
+.btn-principal:hover { background: #a88665; color: #ffffff; }
+.btn-secundario { margin-bottom: 15px; background: #EBE1F6; color: #634d47; }
+.btn-secundario:hover { background: #dfcfef; }
+.enlace-pedidos { display: block; color: #634d47; font-size: 13px; text-decoration: underline; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* OPINIONES */
+.seccion-opinion-pedido { padding: 25px 30px; border-top: 1px solid #eee5ee; background: #fffdfa; }
+.seccion-opinion-pedido h3 { margin: 0 0 10px; color: #634d47; font-size: 18px; }
+.seccion-opinion-pedido > p { color: #725f59; font-size: 13px; line-height: 1.7; }
+.calificacion-publicada { display: flex; align-items: center; gap: 12px; margin: 15px 0; }
+.calificacion-publicada span { color: #c99535; font-size: 26px; letter-spacing: 2px; }
+.calificacion-publicada strong { color: #634d47; font-size: 14px; }
+.texto-opinion { margin: 12px 0; white-space: pre-line; overflow-wrap: anywhere; }
+.nota-opinion { font-size: 12px !important; color: #8b7770 !important; }
+.formulario-opinion { display: flex; flex-direction: column; gap: 12px; margin-top: 15px; }
+.formulario-opinion label { color: #634d47; font-size: 14px; font-weight: 600; }
+.selector-estrellas { display: flex; gap: 4px; margin: 0 0 10px; }
+.btn-estrella {
+  padding: 2px 4px; border: none; background: transparent; color: #d4c8bb;
+  font-size: 34px; cursor: pointer; line-height: 1.2;
+}
+.btn-estrella.seleccionada { color: #d6a33a; }
+.btn-estrella:focus-visible { outline: 2px solid #628fa5; border-radius: 6px; }
+.formulario-opinion textarea {
+  box-sizing: border-box; width: 100%; padding: 14px; border: 1px solid #dfd3e8;
+  border-radius: 10px; color: #634d47; background: white; font: inherit;
+  font-size: 14px; resize: vertical;
+}
+.formulario-opinion textarea:focus { outline: 2px solid #97C1D5; outline-offset: 1px; }
+.formulario-opinion small { color: #8b7770; font-size: 12px; text-align: right; }
+.acciones-opinion { display: flex; gap: 12px; justify-content: flex-end; margin-top: 8px; }
+.acciones-opinion .btn-secundario { margin-bottom: 0; }
+.aviso-error, .aviso-exito {
+  padding: 14px 18px; margin-bottom: 18px; border-radius: 10px;
+  font-size: 13px; line-height: 1.6;
+}
+.aviso-error { background: #ffe0e0; color: #a63b3b; }
+.aviso-exito { background: #e0f4e4; color: #39754b; }
+
+/* RESPONSIVO */
+@media (max-width: 600px) {
+  .pagina-mis-pedidos { padding: 35px 15px; }
+  .encabezado-pedidos h1 { font-size: 28px; }
+  .cabecera-tarjeta { flex-direction: column; align-items: flex-start; padding: 22px; }
+  .contenido-tarjeta { padding: 22px; }
+  .pie-tarjeta { padding: 20px 22px; }
+  .informacion-entrega { flex-direction: column; align-items: flex-start; }
+  .pie-tarjeta strong { font-size: 19px; }
+  .seccion-opinion-pedido { padding: 22px; }
+  .acciones-opinion { flex-direction: column; }
+  .acciones-opinion button { width: 100%; }
+}
+
+/* DATOS DEL CLIENTE */
+.seccion-datos-cliente {
+  margin-bottom: 28px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #f0e9ed;
+}
+.cuadricula-datos-cliente {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px 24px;
+}
+.dato-cliente { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.dato-cliente span { color: #8b7770; font-size: 12px; }
+.dato-cliente strong { color: #634d47; font-size: 14px; overflow-wrap: anywhere; }
+
+/* DESGLOSE DE PROMOCIONES Y TOTAL */
+.resumen-compra-pedido { padding: 23px 30px 0; border-top: 1px solid #f0e9ed; }
+.resumen-compra-pedido h3 { margin: 0 0 16px; color: #634d47; font-size: 17px; }
+.promocion-aplicada {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 16px 18px;
+  margin-bottom: 17px;
+  background: #f8e6ef;
+  color: #634d47;
+  border-radius: 11px;
+}
+.promocion-aplicada span { color: #725f59; font-size: 12px; }
+.promocion-aplicada strong { font-size: 14px; }
+.promocion-aplicada small { color: #866b79; font-size: 12px; }
+.fila-importe { display: flex; justify-content: space-between; gap: 15px; padding: 9px 0; font-size: 14px; color: #725f59; }
+.fila-importe strong { color: #634d47; }
+.fila-descuento, .fila-descuento strong { color: #39754b; }
+.resumen-compra-pedido .pie-tarjeta { margin: 13px -30px 0; }
+@media (max-width: 600px) {
+  .cuadricula-datos-cliente { grid-template-columns: 1fr; }
+  .resumen-compra-pedido { padding: 22px 22px 0; }
+  .resumen-compra-pedido .pie-tarjeta { margin: 12px -22px 0; }
+}
+
+/* PAGOS SIMULADOS DEL PEDIDO */
+.seccion-pagos-pedido { padding: 26px 30px; border-top: 1px solid #eee5ee; background: #fff; }
+.cabecera-pagos-pedido { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cabecera-pagos-pedido h3 { margin: 0; color: #634d47; font-size: 18px; }
+.etiqueta-pago { padding: 7px 13px; border-radius: 20px; background: #e4eaff; color: #557e94; font-size: 12px; font-weight: 700; }
+.etiqueta-pago.pago-liquidado { background: #e0f4e4; color: #39754b; }
+.etiqueta-pago.pago-parcial { background: #fff0d9; color: #a07846; }
+.leyenda-pagos { color: #8b7770; font-size: 12px; margin: 12px 0 17px; }
+.datos-pagos-pedido { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.datos-pagos-pedido div { display: flex; flex-direction: column; gap: 5px; }
+.datos-pagos-pedido span { color: #8b7770; font-size: 12px; }
+.datos-pagos-pedido strong { color: #634d47; font-size: 17px; }
+.barra-pagos { height: 10px; margin-top: 20px; border-radius: 999px; overflow: hidden; background: #e8e5ee; }
+.progreso-pagos { height: 100%; border-radius: 999px; background: #83b497; transition: width 0.25s ease; }
+.seccion-pagos-pedido h4 { margin: 22px 0 10px; font-size: 15px; color: #634d47; }
+.sin-movimientos { font-size: 13px; color: #725f59; }
+.lista-movimientos-pago { display: flex; flex-direction: column; }
+.movimiento-pago { display: flex; justify-content: space-between; gap: 12px; padding: 15px 0; border-bottom: 1px solid #f0e9ed; }
+.detalle-movimiento, .importe-movimiento { display: flex; flex-direction: column; gap: 6px; }
+.detalle-movimiento strong, .importe-movimiento strong { color: #634d47; font-size: 13px; }
+.detalle-movimiento span { color: #8b7770; font-size: 12px; overflow-wrap: anywhere; }
+.importe-movimiento { text-align: right; align-items: flex-end; }
+.estado-movimiento { width: fit-content; padding: 5px 9px; border-radius: 10px; background: #fff0d9; color: #a07846; font-size: 11px; font-weight: 700; }
+.estado-movimiento.mov-confirmado { background: #e0f4e4; color: #39754b; }
+.estado-movimiento.mov-rechazado { background: #ffe2e2; color: #b04747; }
+@media (max-width: 600px) {
+  .seccion-pagos-pedido { padding: 22px; }
+  .datos-pagos-pedido { grid-template-columns: 1fr; }
+  .movimiento-pago { flex-direction: column; }
+  .importe-movimiento { text-align: left; align-items: flex-start; }
+}
+
+/* CONFIRMACIÓN AUTOMÁTICA Y ESTIMACIÓN DE ABASTECIMIENTO */
+.abastecimiento-pedido {
+  margin-top: 22px;
+  padding: 19px 21px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  text-align: left;
+}
+.abastecimiento-pedido h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+.abastecimiento-pedido p {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.abastecimiento-disponible {
+  background: #e9f6ee;
+  border-color: #bee2ca;
+  color: #356b46;
+}
+.abastecimiento-disponible h3 { color: #356b46; }
+.abastecimiento-faltantes {
+  background: #fff4e5;
+  border-color: #e9d0a6;
+  color: #835c2a;
+}
+.abastecimiento-faltantes h3 { color: #835c2a; }
+.fila-abastecimiento {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 9px 0;
+  border-top: 1px solid rgba(100, 80, 60, .12);
+  font-size: 13px;
+}
+.fila-abastecimiento strong {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.fecha-estimada strong { font-size: 15px; }
+.abastecimiento-pedido .nota-abastecimiento {
+  margin: 12px 0 0;
+  font-size: 12px;
+}
+@media (max-width: 600px) {
+  .abastecimiento-pedido { padding: 17px; }
+  .fila-abastecimiento { flex-direction: column; gap: 4px; }
+  .fila-abastecimiento strong { text-align: left; }
+}
+
+
+/* LIQUIDACIÓN SIMULADA DESDE MIS PEDIDOS */
+.panel-liquidacion { margin: 22px 0 20px; padding: 20px; border: 1px solid #ddd4ea; border-radius: 13px; background: #faf7fd; }
+.encabezado-liquidacion { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.encabezado-liquidacion h4, .formulario-liquidacion h4 { margin: 0 0 9px; color: #634d47; font-size: 17px; }
+.encabezado-liquidacion p, .formulario-liquidacion p { margin: 0 0 10px; color: #725f59; font-size: 13px; line-height: 1.65; }
+.encabezado-liquidacion strong { display: block; color: #634d47; font-size: 14px; }
+.encabezado-liquidacion .btn-principal { flex-shrink: 0; }
+.formulario-liquidacion .aviso-tarjeta-prueba { padding: 13px 15px; background: #fff3df; border-radius: 9px; color: #805d32; line-height: 1.75; }
+.campos-liquidacion { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; margin: 18px 0; }
+.campo-liquidacion { display: flex; flex-direction: column; gap: 7px; }
+.campo-liquidacion.campo-ancho { grid-column: 1 / -1; }
+.campo-liquidacion label { font-size: 13px; color: #634d47; font-weight: 600; }
+.campo-liquidacion input { width: 100%; box-sizing: border-box; border: 1px solid #d7c6e6; border-radius: 9px; padding: 12px; background: #fff; color: #634d47; font: inherit; font-size: 14px; }
+.campo-liquidacion input:focus { outline: 2px solid #97C1D5; border-color: transparent; }
+.acciones-liquidacion { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.acciones-liquidacion button:disabled, .encabezado-liquidacion button:disabled { opacity: .55; cursor: not-allowed; }
+.nota-liquidacion-pendiente, .nota-liquidacion-completa { font-size: 13px; line-height: 1.6; margin: 18px 0; padding: 14px; border-radius: 10px; }
+.nota-liquidacion-pendiente { background: #fff2dc; color: #805d32; }
+.nota-liquidacion-completa { background: #e6f5e9; color: #39754b; }
+@media (max-width: 600px) {
+  .panel-liquidacion { padding: 15px; }
+  .campos-liquidacion { grid-template-columns: 1fr; }
+  .acciones-liquidacion { flex-direction: column; }
+  .acciones-liquidacion button, .encabezado-liquidacion .btn-principal { width: 100%; }
+}

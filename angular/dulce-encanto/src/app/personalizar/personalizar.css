@@ -1,0 +1,40 @@
+.pagina-personalizar{min-height:75vh;padding:46px 6% 85px;background:linear-gradient(135deg,#f3cade 0%,#ebe1f6 48%,#e4eaff 100%);color:#634d47}
+.contenedor-personalizar{max-width:1150px;margin:auto}
+.volver-catalogo{display:inline-block;margin-bottom:22px;color:#795c92;font-size:13px;font-weight:700;text-decoration:none}
+.volver-catalogo:hover{text-decoration:underline}
+.hero-personalizar{display:grid;grid-template-columns:1.35fr .8fr;align-items:center;gap:32px;background:#fff;border-radius:24px;padding:28px 33px;margin-bottom:25px;box-shadow:0 8px 28px #49385314;overflow:hidden}
+.hero-texto h1{font-size:clamp(28px,3.5vw,43px);line-height:1.15;margin:12px 0 18px;color:#634d47}
+.hero-texto p{color:#725f59;font-size:15px;line-height:1.8;max-width:620px}
+.etiqueta-personalizar{color:#99704f;font-size:11px;font-weight:800;letter-spacing:1.6px}
+.pildoras-personalizar{display:flex;flex-wrap:wrap;gap:8px;margin-top:19px}
+.pildoras-personalizar span{padding:8px 11px;border-radius:30px;background:#f9e5ee;color:#815d74;font-size:11px;font-weight:700}
+.hero-imagen{width:100%;max-height:260px;aspect-ratio:4/3;object-fit:cover;border-radius:17px}
+.distribucion-personalizar{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,.9fr);gap:24px;align-items:start}
+.tarjeta-formulario,.tarjeta-proceso{background:#fff;border-radius:20px;padding:30px;box-shadow:0 8px 25px #49385312}
+.titulo-formulario{display:flex;align-items:center;gap:15px;margin-bottom:25px}
+.numero-paso{display:grid;place-items:center;background:#ebe1f6;color:#795c92;border-radius:13px;width:48px;height:48px;font-weight:800;font-size:17px;flex-shrink:0}
+.titulo-formulario h2,.tarjeta-proceso h2{font-size:22px;margin:0 0 7px}
+.titulo-formulario p{margin:0;font-size:13px;color:#725f59}
+.rejilla-campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px}
+.campo-personalizar{display:flex;flex-direction:column;gap:9px;min-width:0}
+.campo-personalizar label{font-size:13px;font-weight:700;color:#634d47}
+.campo-personalizar input,.campo-personalizar select,.campo-personalizar textarea{box-sizing:border-box;width:100%;padding:13px 14px;background:#fff;border:1px solid #ddcfe7;border-radius:11px;color:#634d47;font:inherit;font-size:14px;outline:none}
+.campo-personalizar textarea{resize:vertical;min-height:110px}
+.campo-personalizar input:focus,.campo-personalizar select:focus,.campo-personalizar textarea:focus{border-color:#97c1d5;box-shadow:0 0 0 3px #97c1d53d}
+.campo-personalizar small{color:#88746c;font-size:11px;line-height:1.5}
+.campo-ancho{grid-column:1/-1}
+.aviso-cotizacion{background:#f6f0fa;border-left:4px solid #b1a0c5;padding:16px 18px;border-radius:11px;margin:25px 0;color:#634d47;font-size:13px}
+.aviso-cotizacion p{margin:6px 0 0;color:#725f59;line-height:1.65}
+.btn-whatsapp{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;border:0;border-radius:12px;background:#bd9e7d;color:#fff;font:inherit;font-size:15px;font-weight:700;padding:17px 18px;cursor:pointer;transition:background .2s,transform .2s}
+.btn-whatsapp:hover:not(:disabled){background:#a88665;transform:translateY(-2px)}
+.btn-whatsapp:disabled{cursor:not-allowed;opacity:.55}
+.nota-envio{color:#806e66;line-height:1.6;font-size:12px;text-align:center}
+.tarjeta-proceso h2{line-height:1.35;margin:12px 0 22px}
+.paso-proceso{display:flex;gap:12px;margin:0 0 22px}
+.paso-proceso>span{display:grid;place-items:center;width:35px;height:35px;flex:0 0 35px;border-radius:50%;background:#e4eaff;color:#59778b;font-weight:800;font-size:13px}
+.paso-proceso strong{font-size:13px}
+.paso-proceso p{margin:6px 0 0;font-size:12px;line-height:1.6;color:#725f59}
+.imagen-proceso{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:13px}
+.nota-privacidad{font-size:12px;line-height:1.7;color:#806e66;margin:15px 0 0}
+@media(max-width:850px){.distribucion-personalizar{grid-template-columns:1fr}.hero-personalizar{grid-template-columns:1fr 200px}}
+@media(max-width:600px){.pagina-personalizar{padding:28px 14px 55px}.hero-personalizar{grid-template-columns:1fr;padding:22px;gap:14px}.hero-imagen{max-height:190px}.rejilla-campos{grid-template-columns:1fr}.tarjeta-formulario,.tarjeta-proceso{padding:22px}.hero-texto h1{font-size:29px}}

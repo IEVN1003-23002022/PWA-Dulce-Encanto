@@ -1,0 +1,109 @@
+<main class="pagina-carrito">
+  <div class="contenedor-carrito">
+    <div class="titulo-carrito">
+      <h1>Mi carrito de compras</h1>
+      <p>Revisa tus pasteles y modifica las cantidades antes de realizar tu pedido.</p>
+    </div>
+
+    @if (carritoService.carrito().length === 0) {
+      <div class="carrito-vacio">
+        <h2>Tu carrito está vacío</h2>
+        <p>Todavía no has agregado ningún pastel.</p>
+        <a routerLink="/" class="btn-volver">Explorar pasteles</a>
+      </div>
+    } @else {
+      <div class="distribucion-carrito">
+        <div class="lista-carrito">
+          @for (item of carritoService.carrito(); track item.producto.id_producto) {
+            <article class="carrito-producto">
+              <h3>{{ item.producto.nombre }}</h3>
+              <p>Precio unitario: {{ formatoMoneda(item.producto.precio) }}</p>
+              <div class="carrito-cantidad">
+                <span>Cantidad:</span>
+                <button type="button" (click)="disminuirCantidad(item.producto.id_producto)" aria-label="Disminuir cantidad">−</button>
+                <span>{{ item.cantidad }}</span>
+                <button type="button" (click)="aumentarCantidad(item.producto.id_producto)" aria-label="Aumentar cantidad">+</button>
+              </div>
+              <p class="subtotal-producto">
+                Subtotal: {{ formatoMoneda(item.producto.precio * item.cantidad) }}
+              </p>
+              <button type="button" class="btn-eliminar" (click)="eliminarDelCarrito(item.producto.id_producto)">
+                Eliminar
+              </button>
+            </article>
+          }
+        </div>
+
+        <aside class="resumen-carrito">
+          <h2>Resumen de compra</h2>
+          <p>Pasteles: {{ carritoService.cantidad() }}</p>
+
+          <section class="bloque-promociones" aria-label="Promociones disponibles">
+            <h3>Promociones</h3>
+            @if (cargandoPromociones()) {
+              <p class="ayuda-promocion">Consultando promociones disponibles...</p>
+            } @else if (errorPromociones()) {
+              <p class="error-promocion" role="status">{{ errorPromociones() }}</p>
+            } @else if (promocionesVigentes().length === 0) {
+              <p class="ayuda-promocion">No hay promociones vigentes por el momento.</p>
+            } @else {
+              <label class="label-promocion" for="seleccionPromocion">Selecciona una promoción</label>
+              <select
+                id="seleccionPromocion"
+                class="selector-promocion"
+                [value]="idPromocion() ?? ''"
+                (change)="seleccionarPromocion($any($event.target).value)">
+                <option value="">Sin promoción</option>
+                @for (promocion of promocionesVigentes(); track promocion.id_promocion) {
+                  <option [value]="promocion.id_promocion">
+                    {{ promocion.nombre }} — {{ descripcionDescuento(promocion) }}
+                  </option>
+                }
+              </select>
+              @if (promocionSeleccionada(); as promocion) {
+                <p class="detalle-promocion">
+                  {{ promocion.descripcion || descripcionDescuento(promocion) }}
+                </p>
+              }
+            }
+          </section>
+
+          <div class="desglose-carrito">
+            <div class="fila-resumen">
+              <span>Subtotal</span>
+              <strong>{{ formatoMoneda(subtotal()) }}</strong>
+            </div>
+            @if (promocionSeleccionada()) {
+              <div class="fila-resumen fila-descuento">
+                <span>Descuento estimado</span>
+                <strong>−{{ formatoMoneda(descuento()) }}</strong>
+              </div>
+            }
+          </div>
+
+          <div class="carrito-total">
+            <h3>
+              @if (promocionSeleccionada()) {
+                Total estimado: {{ formatoMoneda(totalEstimado()) }}
+              } @else {
+                Total: {{ formatoMoneda(subtotal()) }}
+              }
+            </h3>
+          </div>
+
+          @if (promocionSeleccionada()) {
+            <p class="nota-validacion">
+              Esta es una vista previa. El descuento todavía no se aplica al pedido:
+              falta integrar la validación de promociones en el proceso de compra y en Flask.
+            </p>
+          }
+
+          <a routerLink="/pedido" class="btn-continuar-pedido">
+            Continuar con mi pedido
+          </a>
+          <a routerLink="/" class="enlace-seguir">Seguir comprando</a>
+        </aside>
+      </div>
+    }
+  </div>
+</main>

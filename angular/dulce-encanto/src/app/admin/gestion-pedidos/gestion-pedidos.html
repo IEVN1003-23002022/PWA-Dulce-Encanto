@@ -1,0 +1,170 @@
+<main class="pagina-gestion-pedidos">
+
+  @if (sesionService.cargandoSesion()) {
+    <section class="mensaje-pagina">
+      <h1>Comprobando sesión...</h1>
+      <p>Estamos verificando tus permisos.</p>
+    </section>
+  } @else if (!esAdministrador()) {
+    <section class="mensaje-pagina">
+      <h1>Acceso restringido</h1>
+      <p>Solo los administradores pueden consultar y gestionar los pedidos de Dulce Encanto.</p>
+      <a routerLink="/" class="btn-principal">Volver al inicio</a>
+    </section>
+  } @else {
+    <section class="contenedor-gestion">
+      <div class="encabezado-gestion">
+        <div>
+          <a routerLink="/admin" class="enlace-volver">← Volver al panel</a>
+          <h1>Gestión de pedidos</h1>
+          <p>Consulta pedidos confirmados automáticamente y revisa su abastecimiento.</p>
+        </div>
+        <button type="button" class="btn-actualizar"
+          [disabled]="cargando() || procesandoId() !== null"
+          (click)="cargarPedidos()">Actualizar lista</button>
+      </div>
+
+      @if (error()) {
+        <div class="aviso-error">{{ error() }}</div>
+      }
+      @if (mensaje()) {
+        <div class="aviso-informacion">{{ mensaje() }}</div>
+      }
+
+      @if (cargando()) {
+        <div class="mensaje-pagina">
+          <h2>Cargando pedidos...</h2>
+          <p>Consultando la información del sistema.</p>
+        </div>
+      } @else if (!error() && pedidos().length === 0) {
+        <div class="mensaje-pagina">
+          <h2>No hay pedidos registrados</h2>
+          <p>Las solicitudes de los clientes aparecerán aquí.</p>
+        </div>
+      } @else if (!error()) {
+        <div class="resumen-gestion">
+          <div class="tarjeta-resumen">
+            <span>Pedidos registrados</span>
+            <strong>{{ pedidos().length }}</strong>
+          </div>
+          <div class="tarjeta-resumen">
+            <span>Confirmados</span>
+            <strong>{{ cantidadConfirmados() }}</strong>
+          </div>
+          <div class="tarjeta-resumen">
+            <span>Con abastecimiento pendiente</span>
+            <strong>{{ cantidadConFaltantes() }}</strong>
+          </div>
+        </div>
+
+        <div class="lista-pedidos">
+          @for (pedido of pedidos(); track pedido.id_pedido) {
+            <article class="tarjeta-pedido">
+              <div class="cabecera-pedido">
+                <div>
+                  <span class="etiqueta">SOLICITUD</span>
+                  <h2>Pedido #{{ pedido.id_pedido }}</h2>
+                  <p>Registrado: {{ pedido.fecha_pedido }}</p>
+                </div>
+                <span class="estado"
+                  [class.estado-pendiente]="pedido.estado === 'pendiente'"
+                  [class.estado-confirmado]="pedido.estado === 'confirmado'"
+                  [class.estado-cancelado]="pedido.estado === 'cancelado'">
+                  {{ obtenerEstado(pedido.estado) }}
+                </span>
+              </div>
+
+              <div class="contenido-pedido">
+                <div class="datos-cliente">
+                  <h3>Información del cliente</h3>
+                  <p><strong>Nombre:</strong> {{ pedido.nombre_cliente }}</p>
+                  <p><strong>Correo:</strong> {{ pedido.correo_cliente }}</p>
+                  <p><strong>Recolección:</strong> {{ pedido.fecha_entrega }}</p>
+                </div>
+
+                <section class="abastecimiento-pedido" aria-label="Disponibilidad de ingredientes">
+                  <h3>Confirmación y abastecimiento</h3>
+                  @if (pedido.estado_abastecimiento === 'disponible') {
+                    <div class="aviso-abastecimiento aviso-disponible">
+                      <strong>Confirmación automática · Ingredientes disponibles</strong>
+                      <p>El sistema verificó la disponibilidad y mantuvo la fecha solicitada.</p>
+                    </div>
+                  } @else if (pedido.estado_abastecimiento === 'pendiente_abastecimiento') {
+                    <div class="aviso-abastecimiento aviso-faltantes">
+                      <strong>Confirmación automática · Abastecimiento pendiente</strong>
+                      <p>Se detectaron ingredientes insuficientes. El plazo adicional es una estimación simulada, no una garantía de reabastecimiento.</p>
+                      <div class="fila-importe"><span>Fecha solicitada</span><strong>{{ pedido.fecha_entrega }}</strong></div>
+                      <div class="fila-importe"><span>Días adicionales</span><strong>+{{ pedido.dias_adicionales }} día(s)</strong></div>
+                      <div class="fila-importe"><span>Nueva fecha estimada</span><strong>{{ pedido.fecha_entrega_estimada || 'No disponible' }}</strong></div>
+                    </div>
+                  } @else {
+                    <div class="aviso-abastecimiento aviso-anterior">
+                      <strong>Pedido anterior al sistema automático</strong>
+                      <p>No se realizó una evaluación automática de ingredientes para este pedido.</p>
+                    </div>
+                  }
+                </section>
+
+                <div class="productos">
+                  <h3>Pasteles solicitados</h3>
+                  @for (producto of pedido.productos; track producto.id_producto) {
+                    <div class="fila-producto">
+                      <div>
+                        <strong>{{ producto.nombre_producto }}</strong>
+                        <span>Cantidad: {{ producto.cantidad }}</span>
+                      </div>
+                      <strong>{{ formatoMoneda(producto.subtotal) }}</strong>
+                    </div>
+                  }
+                </div>
+
+                @if (pedido.descuento_aplicado > 0) {
+                  <div class="desglose-promocion">
+                    <h3>Promoción aplicada</h3>
+                    <div class="detalle-promocion">
+                      <strong>{{ pedido.nombre_promocion || 'Promoción aplicada' }}</strong>
+                      <span>{{ descripcionDescuento(pedido) }}</span>
+                    </div>
+                    <div class="fila-importe">
+                      <span>Subtotal original</span>
+                      <strong>{{ formatoMoneda(pedido.subtotal_original) }}</strong>
+                    </div>
+                    <div class="fila-importe importe-descuento">
+                      <span>Descuento aplicado</span>
+                      <strong>−{{ formatoMoneda(pedido.descuento_aplicado) }}</strong>
+                    </div>
+                  </div>
+                }
+
+                @if (pedido.observaciones) {
+                  <div class="observaciones">
+                    <strong>Observaciones:</strong>
+                    <p>{{ pedido.observaciones }}</p>
+                  </div>
+                }
+              </div>
+
+              <div class="pie-pedido">
+                <div class="total">
+                  <span>Total del pedido</span>
+                  <strong>{{ formatoMoneda(pedido.total) }}</strong>
+                </div>
+                @if (pedido.estado === 'pendiente' && esPedidoAnterior(pedido)) {
+                  <div class="acciones-pedido">
+                    <button type="button" class="btn-cancelar"
+                      [disabled]="procesandoId() !== null"
+                      (click)="cancelarPedidoAnterior(pedido)">
+                      {{ procesandoId() === pedido.id_pedido ? 'Procesando...' : 'Cancelar pedido antiguo' }}
+                    </button>
+                  </div>
+                } @else {
+                  <span class="nota-sin-confirmacion">Sin confirmación manual requerida</span>
+                }
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </section>
+  }
+</main>

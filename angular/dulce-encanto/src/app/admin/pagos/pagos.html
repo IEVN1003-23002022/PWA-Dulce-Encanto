@@ -1,0 +1,148 @@
+<main class="pagina-pagos">
+  @if (sesionService.cargandoSesion()) {
+    <section class="mensaje-pagina">
+      <h1>Comprobando sesión...</h1>
+      <p>Verificando tus permisos.</p>
+    </section>
+  } @else if (!esAdministrador()) {
+    <section class="mensaje-pagina">
+      <h1>Acceso restringido</h1>
+      <p>Solo los administradores pueden consultar los pagos.</p>
+      <a routerLink="/" class="btn-principal">Volver al inicio</a>
+    </section>
+  } @else {
+    <section class="contenedor-pagos">
+      <header class="encabezado-pagos">
+        <div>
+          <a routerLink="/admin" class="enlace-volver">← Volver al panel</a>
+          <h1>Gestión de pagos</h1>
+          <p>Consulta los anticipos, abonos y liquidaciones simuladas registrados por los clientes.</p>
+        </div>
+        <button type="button" class="btn-principal" (click)="cargarPagos()"
+          [disabled]="cargando()">
+          Actualizar lista
+        </button>
+      </header>
+
+      <div class="aviso-simulacion">
+      
+        <p>El cliente elige un pago inicial del 30 % al 100 % al realizar su pedido. Los pagos simulados confirmados se muestran automáticamente. No se procesan cobros reales.</p>
+      </div>
+      @if (error()) {
+        <div class="aviso-error" role="alert">{{ error() }}</div>
+      }
+
+      @if (cargando()) {
+        <section class="mensaje-pagina"><h2>Cargando pagos...</h2><p>Consultando la información en MySQL.</p></section>
+      } @else if (!error()) {
+        <div class="resumen-pagos">
+          <div class="tarjeta-indicador"><span>Pedidos con saldo pendiente</span><strong>{{ pedidosPendientesPago() }}</strong></div>
+          <div class="tarjeta-indicador"><span>Pedidos liquidados</span><strong>{{ pedidosLiquidados() }}</strong></div>
+          <div class="tarjeta-indicador"><span>Pagos confirmados (simulados)</span><strong>{{ formatoMoneda(totalConfirmado()) }}</strong></div>
+          <div class="tarjeta-indicador"><span>Saldo pendiente total</span><strong>{{ formatoMoneda(saldoGlobal()) }}</strong></div>
+        </div>
+
+        <section class="panel-pagos">
+          <div class="encabezado-panel">
+            <div><h2>Pagos por pedido</h2><p>Consulta los movimientos registrados y el saldo de cada pedido.</p></div>
+          </div>
+          <div class="filtros-pagos">
+            <div class="grupo-campo">
+              <label for="buscarPago">Buscar por pedido o cliente</label>
+              <input id="buscarPago" type="text" placeholder="Número, nombre o correo..."
+                [ngModel]="busqueda()" (ngModelChange)="actualizarBusqueda($event)">
+            </div>
+            <div class="grupo-campo">
+              <label for="filtrarSaldo">Estado del saldo</label>
+              <select id="filtrarSaldo" [ngModel]="filtroSaldo()" (ngModelChange)="actualizarFiltro($event)">
+                <option value="todos">Todos</option>
+                <option value="pendiente">Con saldo pendiente</option>
+                <option value="liquidado">Liquidados</option>
+              </select>
+            </div>
+          </div>
+
+          @if (pedidos().length === 0) {
+            <div class="mensaje-vacio"><h3>No hay pedidos registrados</h3><p>Los pedidos aparecerán aquí cuando los clientes los soliciten.</p></div>
+          } @else if (pedidosFiltrados().length === 0) {
+            <div class="mensaje-vacio"><h3>No hay coincidencias</h3><p>Cambia los filtros de búsqueda.</p></div>
+          } @else {
+            <p class="contador-resultados">{{ pedidosFiltrados().length }} pedido(s) encontrado(s)</p>
+            <div class="lista-pagos">
+              @for (pedido of pedidosPagina(); track pedido.id_pedido) {
+                <article class="tarjeta-pago">
+                  <div class="cabecera-pago">
+                    <div>
+                      <span class="etiqueta">PEDIDO #{{ pedido.id_pedido }}</span>
+                      <h3>{{ pedido.nombre_cliente }}</h3>
+                      <p>{{ pedido.correo_cliente }}</p>
+                    </div>
+                    <span class="etiqueta-estado" [class.liquidado]="saldoPendiente(pedido) === 0">
+                      {{ saldoPendiente(pedido) === 0 ? 'Liquidado' : 'Saldo pendiente' }}
+                    </span>
+                  </div>
+
+                  <div class="cuerpo-pago">
+                    <div class="datos-pedido">
+                      <div><span>Estado del pedido</span><strong>{{ pedido.estado }}</strong></div>
+                      <div><span>Recolección</span><strong>{{ pedido.fecha_entrega }}</strong></div>
+                      <div><span>Total del pedido</span><strong>{{ formatoMoneda(pedido.total) }}</strong></div>
+                    </div>
+
+                    <div class="resumen-cobro">
+                      <div><span>Anticipo mínimo requerido (30 %)</span><strong>{{ formatoMoneda(anticipoRequerido(pedido)) }}</strong></div>
+                      <div><span>Pagado y confirmado</span><strong class="texto-verde">{{ formatoMoneda(pagadoConfirmado(pedido)) }}</strong></div>
+                      <div><span>Pagos en revisión</span><strong>{{ formatoMoneda(pagosEnRevision(pedido)) }}</strong></div>
+                      <div class="saldo-destacado"><span>Saldo pendiente</span><strong>{{ formatoMoneda(saldoPendiente(pedido)) }}</strong></div>
+                    </div>
+
+                    <div class="barra-avance" role="progressbar" [attr.aria-valuenow]="porcentajePagado(pedido)"
+                      aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="'Porcentaje de pago confirmado para el pedido ' + pedido.id_pedido">
+                      <div class="avance-confirmado" [style.width.%]="porcentajePagado(pedido)"></div>
+                    </div>
+                    <p class="nota-avance">{{ porcentajePagado(pedido) }} % del pedido cubierto con pagos confirmados.</p>
+
+                    <div class="encabezado-movimientos">
+                      <h4>Historial de movimientos</h4>
+                    </div>
+
+                    @if (pedido.pagos.length === 0) {
+                      <p class="sin-movimientos">Todavía no hay pagos registrados para este pedido.</p>
+                    } @else {
+                      <div class="tabla-desplazable">
+                        <table class="tabla-pagos">
+                          <thead><tr><th>ID</th><th>Fecha</th><th>Tipo</th><th>Método</th><th>Monto</th><th>Estado</th></tr></thead>
+                          <tbody>
+                            @for (pago of pedido.pagos; track pago.id_pago) {
+                              <tr>
+                                <td>#{{ pago.id_pago }}</td>
+                                <td>{{ pago.fecha_pago || '—' }}</td>
+                                <td>{{ textoTipo(pago.tipo) }}</td>
+                                <td>{{ textoMetodo(pago.metodo) }} @if (pago.referencia) { <small class="referencia">{{ pago.referencia }}</small> }</td>
+                                <td><strong>{{ formatoMoneda(pago.monto) }}</strong></td>
+                                <td><span class="estado-pago" [class.estado-confirmado]="pago.estado === 'confirmado'"
+                                  [class.estado-rechazado]="pago.estado === 'rechazado'">{{ textoEstado(pago.estado) }}</span></td>
+                              </tr>
+                            }
+                          </tbody>
+                        </table>
+                      </div>
+                    }
+                    @if (pedido.estado === 'cancelado') {
+                      <p class="nota-cancelado">Este pedido está cancelado. Se conserva su historial de movimientos para consulta.</p>
+                    }
+                  </div>
+                </article>
+              }
+            </div>
+            <div class="paginacion">
+              <button type="button" class="btn-secundario" [disabled]="paginaActual() === 1" (click)="paginaAnterior()">Anterior</button>
+              <span>Página {{ paginaActual() }} de {{ totalPaginas() }}</span>
+              <button type="button" class="btn-secundario" [disabled]="paginaActual() >= totalPaginas()" (click)="paginaSiguiente()">Siguiente</button>
+            </div>
+          }
+        </section>
+      }
+    </section>
+  }
+</main>

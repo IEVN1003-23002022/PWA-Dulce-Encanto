@@ -1,0 +1,449 @@
+
+<main class="pagina-inventario">
+
+  @if (sesionService.cargandoSesion()) {
+
+    <section class="mensaje-inventario">
+      <h1>Comprobando sesión...</h1>
+      <p>Estamos verificando tus permisos.</p>
+    </section>
+
+  } @else if (!esAdministrador()) {
+
+    <section class="mensaje-inventario">
+
+      <h1>Acceso restringido</h1>
+
+      <p>
+        Esta sección está disponible únicamente
+        para los administradores de Dulce Encanto.
+      </p>
+
+      <a routerLink="/" class="btn-principal">
+        Volver al inicio
+      </a>
+
+    </section>
+
+  } @else {
+
+    <section class="contenedor-inventario">
+
+      <!-- ENCABEZADO -->
+
+      <div class="encabezado-inventario">
+
+        <div>
+          <a routerLink="/admin" class="enlace-volver">
+            ← Volver al panel
+          </a>
+
+          <h1>Gestión de inventario</h1>
+
+          <p>
+            Consulta ingredientes, registra entradas
+            y salidas, y revisa sus movimientos.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="btn-actualizar"
+          [disabled]="cargando() || cargandoMovimientos() || guardando()"
+          (click)="actualizarDatos()">
+          Actualizar datos
+        </button>
+
+      </div>
+
+      <!-- MENSAJES -->
+
+      @if (error()) {
+        <div class="aviso-error">
+          {{ error() }}
+        </div>
+      }
+
+      @if (mensaje()) {
+        <div class="aviso-exito">
+          {{ mensaje() }}
+        </div>
+      }
+
+      @if (cargando()) {
+
+        <div class="mensaje-inventario">
+          <h2>Cargando inventario...</h2>
+          <p>Consultando ingredientes registrados.</p>
+        </div>
+
+      } @else {
+
+        <!-- INDICADORES -->
+
+        <div class="resumen-inventario">
+
+          <div class="tarjeta-resumen">
+            <span>Ingredientes registrados</span>
+            <strong>{{ totalIngredientes() }}</strong>
+          </div>
+
+          <div class="tarjeta-resumen">
+            <span>Ingredientes agotados</span>
+            <strong>{{ ingredientesAgotados() }}</strong>
+          </div>
+
+        </div>
+
+        <!-- TABLA DE INGREDIENTES -->
+        <section class="seccion-inventario">
+          <h2>Existencias actuales</h2>
+
+          <div class="barra-filtros">
+            <div class="grupo-formulario">
+              <label for="buscarExistencia">Buscar ingrediente</label>
+              <input id="buscarExistencia" type="search" placeholder="Ej. harina, leche, huevo"
+                [ngModel]="busquedaExistencias()"
+                (ngModelChange)="cambiarBusquedaExistencias($event)"
+                [ngModelOptions]="{standalone: true}">
+            </div>
+            <div class="grupo-formulario">
+              <label for="estadoExistencia">Disponibilidad</label>
+              <select id="estadoExistencia"
+                [ngModel]="filtroExistencias()"
+                (ngModelChange)="cambiarFiltroExistencias($event)"
+                [ngModelOptions]="{standalone: true}">
+                <option value="todos">Todos</option>
+                <option value="disponibles">Disponibles</option>
+                <option value="agotados">Agotados</option>
+              </select>
+            </div>
+            <button type="button" class="btn-limpiar" (click)="limpiarFiltrosExistencias()">
+              Limpiar filtros
+            </button>
+          </div>
+
+          @if (ingredientes().length === 0) {
+            <p>No hay ingredientes para mostrar.</p>
+          } @else {
+            <div class="resumen-tabla">
+              <span>Mostrando {{ existenciasPagina().length }} de {{ existenciasFiltradas().length }} ingredientes filtrados.</span>
+              <div class="selector-filas">
+                <label for="filasExistencias">Filas por página</label>
+                <select id="filasExistencias" [ngModel]="filasExistencias()"
+                  (ngModelChange)="cambiarFilasExistencias($event)"
+                  [ngModelOptions]="{standalone: true}">
+                  <option [ngValue]="10">10</option>
+                  <option [ngValue]="25">25</option>
+                  <option [ngValue]="50">50</option>
+                </select>
+              </div>
+            </div>
+
+            @if (existenciasFiltradas().length === 0) {
+              <p class="mensaje-sin-resultados">No se encontraron ingredientes con esos filtros.</p>
+            } @else {
+              <div class="tabla-contenedor">
+                <table class="tabla-inventario">
+                  <thead>
+                    <tr>
+                      <th>ID</th><th>Ingrediente</th><th>Cantidad disponible</th><th>Unidad</th><th>Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (ingrediente of existenciasPagina(); track ingrediente.id_inventario) {
+                      <tr>
+                        <td>#{{ ingrediente.id_inventario }}</td>
+                        <td class="nombre-ingrediente">{{ ingrediente.nombre }}</td>
+                        <td>{{ formatoCantidad(ingrediente.cantidad_actual) }}</td>
+                        <td>{{ ingrediente.unidad_medida }}</td>
+                        <td>
+                          @if (ingrediente.cantidad_actual > 0) {
+                            <span class="estado-disponible">Disponible</span>
+                          } @else {
+                            <span class="estado-agotado">Agotado</span>
+                          }
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+              <nav class="controles-paginacion" aria-label="Paginación de existencias">
+                <button type="button" class="btn-pagina" (click)="moverPaginaExistencias(-1)"
+                  [disabled]="paginaExistencias() <= 1">Anterior</button>
+                <span>Página {{ paginaExistencias() }} de {{ totalPaginasExistencias() }}</span>
+                <button type="button" class="btn-pagina" (click)="moverPaginaExistencias(1)"
+                  [disabled]="paginaExistencias() >= totalPaginasExistencias()">Siguiente</button>
+              </nav>
+            }
+          }
+        </section>
+
+        <!-- FORMULARIO -->
+
+        <section class="seccion-inventario">
+
+          <h2>Registrar movimiento</h2>
+
+          <p class="descripcion-seccion">
+            Registra una entrada para aumentar las existencias
+            o una salida para descontar ingredientes.
+          </p>
+
+          <form
+            class="formulario-movimiento"
+            (ngSubmit)="registrarMovimiento()">
+
+            <div class="grupo-formulario">
+
+              <label for="ingrediente">
+                Ingrediente
+              </label>
+
+              <select
+                id="ingrediente"
+                name="ingrediente"
+                [(ngModel)]="idIngrediente"
+                (ngModelChange)="cambiarIngrediente()"
+                [disabled]="guardando()"
+                required>
+
+                <option [ngValue]="0">
+                  Selecciona un ingrediente
+                </option>
+
+                @for (
+                  ingrediente of ingredientes();
+                  track ingrediente.id_inventario
+                ) {
+
+                  <option [ngValue]="ingrediente.id_inventario">
+                    {{ ingrediente.nombre }}
+                    ({{ formatoCantidad(ingrediente.cantidad_actual) }}
+                    {{ ingrediente.unidad_medida }})
+                  </option>
+
+                }
+
+              </select>
+
+            </div>
+
+            <div class="fila-formulario">
+              <div class="grupo-formulario">
+                <label for="tipoMovimiento">Tipo de movimiento</label>
+                <select id="tipoMovimiento" name="tipoMovimiento"
+                  [(ngModel)]="tipoMovimiento" (ngModelChange)="cambiarTipo()"
+                  [disabled]="guardando()">
+                  <option value="entrada">Entrada (compra por presentación)</option>
+                  <option value="salida">Salida (unidad de inventario)</option>
+                </select>
+              </div>
+
+              @if (tipoMovimiento === 'entrada') {
+                <div class="grupo-formulario">
+                  <label for="presentacion">Presentación de compra</label>
+                  <select id="presentacion" name="presentacion"
+                    [(ngModel)]="presentacionCodigo" [disabled]="guardando() || !idIngrediente" required>
+                    <option value="">Selecciona una presentación</option>
+                    @for (presentacion of presentacionesDisponibles(); track presentacion.codigo) {
+                      <option [value]="presentacion.codigo">{{ presentacion.descripcion }}</option>
+                    }
+                  </select>
+                </div>
+              }
+            </div>
+
+            <div class="grupo-formulario">
+              <label for="cantidad">
+                @if (tipoMovimiento === 'entrada') {
+                  Número de presentaciones compradas
+                } @else {
+                  Cantidad de salida ({{ ingredienteSeleccionado()?.unidad_medida || 'unidad base' }})
+                }
+              </label>
+              <input id="cantidad" type="number" name="cantidad"
+                [min]="tipoMovimiento === 'entrada' ? 1 : 0.01"
+                [step]="tipoMovimiento === 'entrada' || ingredienteSeleccionado()?.unidad_medida === 'pzas' ? 1 : 0.01"
+                [(ngModel)]="cantidad" [disabled]="guardando()"
+                [placeholder]="tipoMovimiento === 'entrada' ? 'Ejemplo: 2 cajas' : 'Ejemplo: 150'" required>
+            </div>
+
+            @if (ingredienteSeleccionado() && cantidadConvertida() !== null &&
+                 (tipoMovimiento === 'salida' || presentacionSeleccionada())) {
+              <div class="conversion-preview">
+                <strong>Conversión para el inventario</strong>
+                @if (tipoMovimiento === 'entrada') {
+                  <span>{{ cantidad }} × {{ presentacionSeleccionada()?.descripcion }}</span>
+                  <span class="conversion-resultado">
+                    Se agregarán {{ formatoCantidad(cantidadConvertida() ?? 0) }}
+                    {{ ingredienteSeleccionado()?.unidad_medida }} de {{ ingredienteSeleccionado()?.nombre }}.
+                  </span>
+                } @else {
+                  <span class="conversion-resultado">
+                    Se retirarán {{ formatoCantidad(cantidadConvertida() ?? 0) }}
+                    {{ ingredienteSeleccionado()?.unidad_medida }}.
+                  </span>
+                }
+              </div>
+            }
+
+            <div class="grupo-formulario">
+
+              <label for="motivo">
+                Motivo del movimiento
+              </label>
+
+              <textarea
+                id="motivo"
+                name="motivo"
+                rows="3"
+                maxlength="255"
+                [(ngModel)]="motivo"
+                [disabled]="guardando()"
+                placeholder="Ejemplo: Compra de ingredientes para producción"
+                required>
+              </textarea>
+
+            </div>
+
+            <p class="aviso-formulario">
+              Las entradas se registran por caja, costal, bolsa, garrafa o envase.
+              El sistema convierte la compra automáticamente a g, ml o pzas.
+              Las salidas manuales siguen usando las unidades del inventario.
+            </p>
+
+            <button
+              type="submit"
+              class="btn-guardar"
+              [disabled]="guardando() || cargando() || ingredientes().length === 0">
+
+              @if (guardando()) {
+                Guardando movimiento...
+              } @else {
+                Registrar movimiento
+              }
+
+            </button>
+
+          </form>
+
+        </section>
+
+        <!-- HISTORIAL -->
+        <section class="seccion-inventario">
+          <h2>Historial de movimientos</h2>
+          <p class="descripcion-seccion">
+            Consulta entradas, salidas y ajustes sin desplazarte por todo el historial.
+          </p>
+
+          <div class="barra-filtros barra-filtros-historial">
+            <div class="grupo-formulario">
+              <label for="buscarMovimiento">Buscar ingrediente</label>
+              <input id="buscarMovimiento" type="search" placeholder="Ej. harina"
+                [ngModel]="busquedaMovimientos()"
+                (ngModelChange)="cambiarBusquedaMovimientos($event)"
+                [ngModelOptions]="{standalone: true}">
+            </div>
+            <div class="grupo-formulario">
+              <label for="tipoFiltro">Tipo</label>
+              <select id="tipoFiltro" [ngModel]="filtroTipoMovimiento()"
+                (ngModelChange)="cambiarTipoFiltro($event)"
+                [ngModelOptions]="{standalone: true}">
+                <option value="todos">Todos</option>
+                <option value="entrada">Entradas</option>
+                <option value="salida">Salidas</option>
+                <option value="ajuste">Ajustes</option>
+              </select>
+            </div>
+            <div class="grupo-formulario">
+              <label for="fechaFiltro">Fecha</label>
+              <input id="fechaFiltro" type="date"
+                [ngModel]="filtroFechaMovimiento()"
+                (ngModelChange)="cambiarFechaFiltro($event)"
+                [ngModelOptions]="{standalone: true}">
+            </div>
+            <button type="button" class="btn-limpiar" (click)="limpiarFiltrosMovimientos()">
+              Limpiar filtros
+            </button>
+          </div>
+
+          @if (errorMovimientos()) {
+            <div class="aviso-error">{{ errorMovimientos() }}</div>
+          }
+
+          @if (cargandoMovimientos()) {
+            <p>Cargando movimientos...</p>
+          } @else if (!errorMovimientos()) {
+            @if (movimientos().length === 0) {
+              <p>No hay movimientos registrados.</p>
+            } @else {
+              <div class="resumen-tabla">
+                <span>Mostrando {{ movimientosPagina().length }} de {{ movimientosFiltrados().length }} movimientos filtrados.</span>
+                <div class="selector-filas">
+                  <label for="filasMovimientos">Filas por página</label>
+                  <select id="filasMovimientos" [ngModel]="filasMovimientos()"
+                    (ngModelChange)="cambiarFilasMovimientos($event)"
+                    [ngModelOptions]="{standalone: true}">
+                    <option [ngValue]="10">10</option>
+                    <option [ngValue]="25">25</option>
+                    <option [ngValue]="50">50</option>
+                  </select>
+                </div>
+              </div>
+
+              @if (movimientosFiltrados().length === 0) {
+                <p class="mensaje-sin-resultados">No hay movimientos que coincidan con los filtros.</p>
+              } @else {
+                <div class="tabla-contenedor">
+                  <table class="tabla-inventario tabla-movimientos">
+                    <thead>
+                      <tr>
+                        <th>ID</th><th>Fecha</th><th>Ingrediente</th><th>Tipo</th><th>Cantidad</th><th>Motivo</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (movimiento of movimientosPagina(); track movimiento.id_movimiento) {
+                        <tr>
+                          <td>#{{ movimiento.id_movimiento }}</td>
+                          <td>{{ movimiento.fecha_movimiento }}</td>
+                          <td class="nombre-ingrediente">{{ movimiento.nombre_ingrediente }}</td>
+                          <td>
+                            <span class="tipo-movimiento"
+                              [class.tipo-entrada]="movimiento.tipo_movimiento === 'entrada'"
+                              [class.tipo-salida]="movimiento.tipo_movimiento === 'salida'">
+                              {{ movimiento.tipo_movimiento }}
+                            </span>
+                          </td>
+                          <td>{{ formatoCantidad(movimiento.cantidad) }} {{ movimiento.unidad_medida }}</td>
+                          <td>{{ movimiento.motivo || 'Sin motivo' }}</td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+                <nav class="controles-paginacion" aria-label="Paginación del historial">
+                  <button type="button" class="btn-pagina" (click)="moverPaginaMovimientos(-1)"
+                    [disabled]="paginaMovimientos() <= 1">Anterior</button>
+                  <span>Página {{ paginaMovimientos() }} de {{ totalPaginasMovimientos() }}</span>
+                  <button type="button" class="btn-pagina" (click)="moverPaginaMovimientos(1)"
+                    [disabled]="paginaMovimientos() >= totalPaginasMovimientos()">Siguiente</button>
+                </nav>
+              }
+            }
+          }
+        </section>
+
+        <p class="nota-inventario">
+          Todos los movimientos forman parte de la simulación
+          académica de Dulce Encanto.
+        </p>
+
+      }
+
+    </section>
+
+  }
+
+</main>

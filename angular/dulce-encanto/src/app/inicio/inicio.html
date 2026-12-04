@@ -1,0 +1,261 @@
+<main>
+
+  <!-- BIENVENIDA -->
+  <section class="bienvenida" id="inicio">
+
+    <div class="bienvenida-contenido">
+
+      <span class="etiqueta">
+        Pasteles para momentos especiales
+      </span>
+
+      <h1>Endulzamos tus momentos especiales</h1>
+
+      <p>
+        En Dulce Encanto elaboramos pasteles para cumpleaños,
+        reuniones y celebraciones. Elige tu favorito y
+        realiza tu pedido en línea.
+      </p>
+
+      <a href="#catalogo" class="btn-principal">
+        Explorar catálogo
+      </a>
+
+    </div>
+
+    <div class="bienvenida-imagen">
+
+      <img
+        src="/imagenes/chocolate.jpg"
+        alt="Pastel clásico de chocolate de Dulce Encanto"
+      >
+
+    </div>
+
+  </section>
+
+  <!-- CATÁLOGO -->
+  <section class="catalogo" id="catalogo">
+
+    <h2>Nuestros pasteles</h2>
+
+    <p>
+      Descubre los sabores que tenemos para tus celebraciones.
+    </p>
+
+    <div class="productos">
+
+      @for (producto of productos(); track producto.id_producto) {
+
+        <div class="producto">
+
+          @switch (producto.id_producto) {
+
+            @case (1) {
+              <img
+                src="/imagenes/chocolate.jpg"
+                alt="Pastel clásico de chocolate"
+                class="producto-imagen"
+              >
+            }
+
+            @case (2) {
+              <img
+                src="/imagenes/vainilla-fresas.jpg"
+                alt="Pastel de vainilla con fresas"
+                class="producto-imagen"
+              >
+            }
+
+            @case (3) {
+              <img
+                src="/imagenes/tres-leches.jpg"
+                alt="Pastel de tres leches"
+                class="producto-imagen"
+              >
+            }
+
+            @case (4) {
+              <img
+                src="/imagenes/red-velvet.jpg"
+                alt="Pastel red velvet"
+                class="producto-imagen"
+              >
+            }
+
+            @case (5) {
+              <img
+                src="/imagenes/zanahoria.jpg"
+                alt="Pastel de zanahoria"
+                class="producto-imagen"
+              >
+            }
+
+          }
+
+          <!-- Disponibilidad consultada desde MySQL mediante Flask. -->
+          <div class="disponibilidad-catalogo" aria-live="polite">
+            @if (tieneEntregaInmediata(producto)) {
+              <span class="etiqueta-entrega etiqueta-inmediata">✓ Entrega inmediata</span>
+              <span class="texto-entrega">{{ stockListo(producto) }} pastel(es) listo(s) · Recolección hoy o mañana*</span>
+            } @else {
+              <span class="etiqueta-entrega etiqueta-bajo-pedido">Bajo pedido</span>
+              <span class="texto-entrega">Solicítalo con al menos 7 días de anticipación.</span>
+            }
+          </div>
+
+          <h3>{{ producto.nombre }}</h3>
+
+          <p>{{ producto.descripcion }}</p>
+
+          <span>
+            ${{ producto.precio }} MXN
+          </span>
+
+          <button
+            type="button"
+            class="btn-agregar"
+            (click)="agregarAlCarrito(producto)"
+          >
+            Agregar al carrito
+          </button>
+
+        </div>
+
+      } @empty {
+
+        @if (cargando()) {
+          <p>Cargando nuestros pasteles...</p>
+        } @else if (errorProductos()) {
+          <p>No pudimos cargar el catálogo. Revisa la conexión con Flask.</p>
+        } @else {
+          <p>No hay pasteles disponibles por el momento.</p>
+        }
+
+      }
+
+    </div>
+
+    <p class="nota-disponibilidad-catalogo">
+      *La disponibilidad para entrega inmediata depende del stock y del horario de recolección. Confírmala al realizar tu pedido.
+    </p>
+
+  </section>
+
+  <!-- SOLICITUD DE PASTEL PERSONALIZADO: solo cotización externa -->
+  <section class="seccion-personalizacion-catalogo" aria-labelledby="titulo-personalizacion">
+    <div class="contenido-personalizacion-catalogo">
+      <span class="etiqueta-personalizacion-catalogo">CREACIONES ESPECIALES</span>
+      <h2 id="titulo-personalizacion">¿Quieres un pastel personalizado?</h2>
+      <p>Elige sabores, colores y detalles para una celebración única. Cuéntanos tu idea y solicita una cotización sin compromiso.</p>
+      <a routerLink="/personalizar" class="btn-personalizar-catalogo">Personalizar mi pastel <span aria-hidden="true">↗</span></a>
+      <small>La cotización se acuerda por WhatsApp. No se realiza ninguna compra desde este formulario.</small>
+    </div>
+    <img src="/imagenes/corazon.jpg" alt="Pastel de Dulce Encanto como inspiración para diseños personalizados" class="imagen-personalizacion-catalogo">
+  </section>
+
+  <!-- NOSOTROS: información institucional del prototipo -->
+  <section class="informacion nosotros-ampliado" id="nosotros" aria-labelledby="titulo-nosotros">
+    <div class="nosotros-introduccion">
+      <div>
+        <span class="nosotros-eyebrow">CONOCE DULCE ENCANTO</span>
+        <h2 id="titulo-nosotros">Un toque dulce para cada celebración</h2>
+        <p>
+          En Dulce Encanto nos inspira acompañar tus mejores momentos con pasteles
+          elaborados con dedicación y atención a los detalles. Ofrecemos sabores
+          clásicos, opciones listas para recolección y la posibilidad de solicitar
+          una cotización para un diseño personalizado.
+        </p>
+        <p>
+          Nuestro objetivo es hacer más sencillo elegir, solicitar y recoger
+          el pastel ideal para cumpleaños, reuniones y celebraciones especiales.
+        </p>
+      </div>
+      <img src="/imagenes/Tarta.png"
+           alt="Pastel de vainilla con fresas de Dulce Encanto"
+           class="nosotros-fotografia">
+    </div>
+
+    <div class="nosotros-beneficios" aria-label="Nuestros servicios">
+      <article class="nosotros-beneficio">
+        <span class="nosotros-beneficio-icono" aria-hidden="true">♡</span>
+        <h3>Preparados con dedicación</h3>
+        <p>Cuidamos el sabor y la presentación de cada pastel para acompañar tus ocasiones especiales.</p>
+      </article>
+      <article class="nosotros-beneficio">
+        <span class="nosotros-beneficio-icono" aria-hidden="true">◷</span>
+        <h3>Recoge a tu ritmo</h3>
+        <p>Pasteles de chocolate y vainilla listos cuando haya existencias; otros sabores con al menos siete días de anticipación.</p>
+      </article>
+      <article class="nosotros-beneficio">
+        <span class="nosotros-beneficio-icono" aria-hidden="true">✦</span>
+        <h3>Ideas personalizadas</h3>
+        <p>Cuéntanos cómo imaginas tu pastel y solicita una cotización individual por WhatsApp.</p>
+      </article>
+    </div>
+
+    <div class="nosotros-contacto" aria-labelledby="titulo-contacto">
+      <div class="nosotros-contacto-encabezado">
+        <span class="nosotros-eyebrow">ESTAMOS PARA AYUDARTE</span>
+        <h2 id="titulo-contacto">Horario, ubicación y contacto</h2>
+        <p>Conoce cómo comunicarte con nosotros y cuándo puedes recoger tus pedidos.</p>
+      </div>
+      <div class="nosotros-contacto-cuadricula">
+        <article class="nosotros-dato">
+          <span class="nosotros-dato-icono" aria-hidden="true">◷</span>
+          <h3>Horario de atención</h3>
+          <p>Lunes a domingo</p>
+          <strong>8:00 a. m. a 10:00 p. m.</strong>
+          <small>Recolección dentro del horario seleccionado al realizar tu pedido.</small>
+        </article>
+        <article class="nosotros-dato">
+          <span class="nosotros-dato-icono" aria-hidden="true">☎</span>
+          <h3>WhatsApp y contacto</h3>
+          <p>432 100 6851</p>
+          <a href="https://wa.me/524321006851" target="_blank"
+             rel="noopener noreferrer" class="nosotros-enlace">Escribir por WhatsApp ↗</a>
+          <small>Para dudas y solicitudes de cotización personalizada.</small>
+        </article>
+        <article class="nosotros-dato">
+          <span class="nosotros-dato-icono" aria-hidden="true">⌖</span>
+          <h3>Ubicación</h3>
+          <p>Calle Jardín de los Sueños 125</p>
+          <strong>Col. Centro · León, Guanajuato</strong>
+          <small>Dirección para punto real de recolección.</small>
+        </article>
+      </div>
+      <div class="nosotros-acciones">
+        <a routerLink="/personalizar" class="nosotros-boton-principal">Solicitar pastel personalizado</a>
+        <a href="#catalogo" class="nosotros-boton-secundario">Explorar pasteles</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- AVISO FLOTANTE: aparece al agregar un pastel al carrito -->
+@if (productoAgregado(); as nombreProducto) {
+  <aside
+    class="aviso-carrito"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+  >
+    <div class="aviso-carrito-icono" aria-hidden="true">✓</div>
+
+    <div class="aviso-carrito-contenido">
+      <strong>¡Agregado al carrito!</strong>
+      <span>{{ nombreProducto }}</span>
+      <a routerLink="/carrito" (click)="cerrarAviso()">Ver mi carrito</a>
+    </div>
+
+    <button
+      type="button"
+      class="aviso-carrito-cerrar"
+      aria-label="Cerrar notificación"
+      (click)="cerrarAviso()"
+    >
+      ×
+    </button>
+  </aside>
+}

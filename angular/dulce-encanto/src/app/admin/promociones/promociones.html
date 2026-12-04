@@ -1,0 +1,625 @@
+
+<main class="pagina-promociones">
+
+  @if (sesionService.cargandoSesion()) {
+
+    <section class="mensaje-promociones">
+      <h1>Comprobando sesión...</h1>
+      <p>Estamos verificando tus permisos.</p>
+    </section>
+
+  } @else if (!esAdministrador()) {
+
+    <section class="mensaje-promociones">
+      <h1>Acceso restringido</h1>
+
+      <p>
+        Esta sección está disponible únicamente
+        para administradores de Dulce Encanto.
+      </p>
+
+      <a routerLink="/" class="btn-principal">
+        Volver al inicio
+      </a>
+    </section>
+
+  } @else {
+
+    <div class="contenedor-promociones">
+
+      <!-- ENCABEZADO -->
+
+      <header class="encabezado-promociones">
+
+        <div>
+          <a routerLink="/admin" class="enlace-volver">
+            ← Volver al panel
+          </a>
+
+          <h1>Gestión de promociones</h1>
+
+          <p>
+            Registra descuentos, establece fechas
+            de vigencia y administra las promociones.
+          </p>
+        </div>
+
+        <div class="acciones-encabezado">
+
+          <button
+            type="button"
+            class="btn-actualizar"
+            [disabled]="cargando() || guardando()"
+            (click)="cargarPromociones()">
+            Actualizar
+          </button>
+
+          <button
+            type="button"
+            class="btn-principal"
+            [disabled]="guardando()"
+            (click)="abrirNuevaPromocion()">
+            + Nueva promoción
+          </button>
+
+        </div>
+
+      </header>
+
+      <!-- MENSAJES -->
+
+      @if (mensaje()) {
+        <div class="aviso-exito">
+          {{ mensaje() }}
+        </div>
+      }
+
+      @if (error()) {
+        <div class="aviso-error">
+          {{ error() }}
+        </div>
+      }
+
+      <!-- FORMULARIO -->
+
+      @if (formularioVisible()) {
+
+        <section class="panel-formulario">
+
+          <div class="encabezado-formulario">
+
+            <div>
+              <h2>
+                @if (promocionEditando() !== null) {
+                  Editar promoción
+                } @else {
+                  Registrar promoción
+                }
+              </h2>
+
+              <p>
+                Completa los datos y el periodo
+                de vigencia de la promoción.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              class="btn-cerrar"
+              [disabled]="guardando()"
+              (click)="cancelarFormulario()">
+              ✕
+            </button>
+
+          </div>
+
+          @if (errorFormulario()) {
+            <div class="aviso-error">
+              {{ errorFormulario() }}
+            </div>
+          }
+
+          <form
+            class="formulario-promocion"
+            #promocionForm="ngForm"
+            (ngSubmit)="guardarPromocion()">
+
+            <div class="cuadricula-formulario">
+
+              <div class="grupo-formulario campo-ancho">
+
+                <label for="nombrePromocion">
+                  Nombre de la promoción *
+                </label>
+
+                <input
+                  id="nombrePromocion"
+                  name="nombre"
+                  type="text"
+                  maxlength="150"
+                  required
+                  [(ngModel)]="formulario.nombre"
+                  [disabled]="guardando()"
+                  placeholder="Ej. Semana del pastel">
+              </div>
+
+              <div class="grupo-formulario campo-ancho">
+
+                <label for="descripcionPromocion">
+                  Descripción
+                </label>
+
+                <textarea
+                  id="descripcionPromocion"
+                  name="descripcion"
+                  rows="3"
+                  [(ngModel)]="formulario.descripcion"
+                  [disabled]="guardando()"
+                  placeholder="Describe los detalles de esta promoción">
+                </textarea>
+              </div>
+
+              <div class="grupo-formulario">
+
+                <label for="tipoDescuento">
+                  Tipo de descuento *
+                </label>
+
+                <select
+                  id="tipoDescuento"
+                  name="tipoDescuento"
+                  [(ngModel)]="formulario.tipo_descuento"
+                  [disabled]="guardando()">
+
+                  <option value="porcentaje">
+                    Porcentaje (%)
+                  </option>
+
+                  <option value="cantidad">
+                    Cantidad fija (MXN)
+                  </option>
+
+                </select>
+
+              </div>
+
+              <div class="grupo-formulario">
+
+                <label for="valorDescuento">
+                  Valor del descuento *
+                </label>
+
+                <input
+                  id="valorDescuento"
+                  name="valorDescuento"
+                  type="number"
+                  required
+                  min="0.01"
+                  step="0.01"
+                  [max]="formulario.tipo_descuento === 'porcentaje' ? 100 : 99999999.99"
+                  [(ngModel)]="formulario.valor_descuento"
+                  [disabled]="guardando()"
+                  placeholder="Ej. 10">
+              </div>
+
+              <div class="grupo-formulario">
+
+                <label for="fechaInicio">
+                  Fecha de inicio *
+                </label>
+
+                <input
+                  id="fechaInicio"
+                  name="fechaInicio"
+                  type="date"
+                  required
+                  [(ngModel)]="formulario.fecha_inicio"
+                  [disabled]="guardando()">
+              </div>
+
+              <div class="grupo-formulario">
+
+                <label for="fechaFin">
+                  Fecha de finalización *
+                </label>
+
+                <input
+                  id="fechaFin"
+                  name="fechaFin"
+                  type="date"
+                  required
+                  [min]="formulario.fecha_inicio"
+                  [(ngModel)]="formulario.fecha_fin"
+                  [disabled]="guardando()">
+              </div>
+
+              <div class="grupo-formulario">
+
+                <label for="estadoPromocion">
+                  Estado
+                </label>
+
+                <select
+                  id="estadoPromocion"
+                  name="estado"
+                  [(ngModel)]="formulario.estado"
+                  [disabled]="guardando()">
+
+                  <option value="activa">
+                    Activa
+                  </option>
+
+                  <option value="inactiva">
+                    Inactiva
+                  </option>
+
+                </select>
+              </div>
+
+            </div>
+
+            <p class="aviso-formulario">
+              Los descuentos porcentuales se expresan
+              del 1 % al 100 %. Los descuentos de cantidad
+              fija se expresan en pesos mexicanos.
+              Una promoción activa solo estará vigente
+              durante las fechas establecidas.
+            </p>
+
+            <div class="acciones-formulario">
+
+              <button
+                type="button"
+                class="btn-cancelar"
+                [disabled]="guardando()"
+                (click)="cancelarFormulario()">
+                Cancelar
+              </button>
+
+              <button
+                type="submit"
+                class="btn-principal"
+                [disabled]="guardando() || promocionForm.invalid">
+
+                @if (guardando()) {
+                  Guardando...
+                } @else if (promocionEditando() !== null) {
+                  Guardar cambios
+                } @else {
+                  Registrar promoción
+                }
+
+              </button>
+
+            </div>
+
+          </form>
+
+        </section>
+
+      }
+
+      <!-- LISTADO -->
+
+      @if (cargando()) {
+
+        <section class="mensaje-promociones">
+          <h2>Cargando promociones...</h2>
+          <p>Consultando los datos de MySQL.</p>
+        </section>
+
+      } @else if (!error()) {
+
+        <!-- INDICADORES -->
+
+        <section class="resumen-promociones">
+
+          <div class="tarjeta-resumen">
+            <span>Promociones registradas</span>
+            <strong>{{ promociones().length }}</strong>
+          </div>
+
+          <div class="tarjeta-resumen">
+            <span>Activas</span>
+            <strong>{{ totalActivas() }}</strong>
+          </div>
+
+          <div class="tarjeta-resumen">
+            <span>Vigentes</span>
+            <strong>{{ totalVigentes() }}</strong>
+          </div>
+
+          <div class="tarjeta-resumen">
+            <span>Inactivas</span>
+            <strong>{{ totalInactivas() }}</strong>
+          </div>
+
+        </section>
+
+        <section class="seccion-promociones">
+
+          <div class="titulo-seccion">
+
+            <h2>Promociones registradas</h2>
+
+            <p>
+              Consulta y administra los descuentos
+              disponibles en Dulce Encanto.
+            </p>
+
+          </div>
+
+          <!-- FILTROS -->
+
+          <div class="filtros-promociones">
+
+            <div class="grupo-filtro filtro-busqueda">
+
+              <label for="buscarPromocion">
+                Buscar promoción
+              </label>
+
+              <input
+                id="buscarPromocion"
+                type="text"
+                placeholder="Nombre o descripción..."
+                [ngModel]="busqueda()"
+                (ngModelChange)="actualizarBusqueda($event)">
+
+            </div>
+
+            <div class="grupo-filtro">
+
+              <label for="filtroEstado">
+                Estado
+              </label>
+
+              <select
+                id="filtroEstado"
+                [ngModel]="filtroEstado()"
+                (ngModelChange)="actualizarEstado($event)">
+
+                <option value="todas">Todas</option>
+                <option value="activa">Activas</option>
+                <option value="inactiva">Inactivas</option>
+
+              </select>
+
+            </div>
+
+            <div class="grupo-filtro">
+
+              <label for="filtroVigencia">
+                Vigencia
+              </label>
+
+              <select
+                id="filtroVigencia"
+                [ngModel]="filtroVigencia()"
+                (ngModelChange)="actualizarVigencia($event)">
+
+                <option value="todas">Todas</option>
+                <option value="vigente">Vigentes</option>
+                <option value="proxima">Próximas</option>
+                <option value="vencida">Vencidas</option>
+                <option value="inactiva">Inactivas</option>
+
+              </select>
+
+            </div>
+
+          </div>
+
+          <!-- CANTIDAD DE RESULTADOS -->
+
+          <div class="barra-resultados">
+
+            <span>
+              {{ promocionesFiltradas().length }}
+              promoción(es) encontrada(s)
+            </span>
+
+            <div class="selector-registros">
+
+              <label for="registrosPorPagina">
+                Mostrar
+              </label>
+
+              <select
+                id="registrosPorPagina"
+                [ngModel]="registrosPorPagina()"
+                (ngModelChange)="actualizarRegistros($event)">
+
+                <option [ngValue]="5">5</option>
+                <option [ngValue]="10">10</option>
+                <option [ngValue]="25">25</option>
+
+              </select>
+
+              <span>por página</span>
+
+            </div>
+
+          </div>
+
+          <!-- TARJETAS -->
+
+          @if (promociones().length === 0) {
+
+            <div class="mensaje-vacio">
+              <h3>Todavía no hay promociones</h3>
+
+              <p>
+                Utiliza el botón Nueva promoción
+                para registrar el primer descuento.
+              </p>
+            </div>
+
+          } @else if (promocionesFiltradas().length === 0) {
+
+            <div class="mensaje-vacio">
+              <h3>No encontramos coincidencias</h3>
+
+              <p>
+                Cambia los filtros o utiliza
+                otro término de búsqueda.
+              </p>
+            </div>
+
+          } @else {
+
+            <div class="lista-promociones">
+
+              @for (
+                promocion of promocionesPagina();
+                track promocion.id_promocion
+              ) {
+
+                <article class="tarjeta-promocion">
+
+                  <div class="cabecera-promocion">
+
+                    <div>
+                      <span class="etiqueta-promocion">
+                        PROMOCIÓN #{{ promocion.id_promocion }}
+                      </span>
+
+                      <h3>{{ promocion.nombre }}</h3>
+
+                      <p>
+                        {{ promocion.descripcion || 'Sin descripción.' }}
+                      </p>
+                    </div>
+
+                    <div class="descuento-promocion">
+                      {{ formatoDescuento(promocion) }}
+
+                      <small>Descuento</small>
+                    </div>
+
+                  </div>
+
+                  <div class="contenido-promocion">
+
+                    <div class="estados-promocion">
+
+                      <span
+                        class="estado-promocion"
+                        [class.estado-activa]="promocion.estado === 'activa'"
+                        [class.estado-inactiva]="promocion.estado === 'inactiva'">
+
+                        {{ promocion.estado === 'activa' ? 'Activa' : 'Inactiva' }}
+
+                      </span>
+
+                      <span
+                        class="vigencia-promocion"
+                        [class.vigencia-actual]="obtenerVigencia(promocion) === 'vigente'"
+                        [class.vigencia-proxima]="obtenerVigencia(promocion) === 'proxima'"
+                        [class.vigencia-vencida]="obtenerVigencia(promocion) === 'vencida'">
+
+                        {{ textoVigencia(promocion) }}
+
+                      </span>
+
+                    </div>
+
+                    <div class="datos-promocion">
+
+                      <div>
+                        <span>Tipo de descuento</span>
+                        <strong>
+                          {{ promocion.tipo_descuento === 'porcentaje' ? 'Porcentaje' : 'Cantidad fija' }}
+                        </strong>
+                      </div>
+
+                      <div>
+                        <span>Fecha de inicio</span>
+                        <strong>{{ promocion.fecha_inicio }}</strong>
+                      </div>
+
+                      <div>
+                        <span>Fecha de finalización</span>
+                        <strong>{{ promocion.fecha_fin }}</strong>
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                  <div class="acciones-promocion">
+
+                    <button
+                      type="button"
+                      class="btn-editar"
+                      [disabled]="guardando()"
+                      (click)="editarPromocion(promocion)">
+                      Editar
+                    </button>
+
+                    <button
+                      type="button"
+                      [class.btn-desactivar]="promocion.estado === 'activa'"
+                      [class.btn-activar]="promocion.estado === 'inactiva'"
+                      [disabled]="guardando()"
+                      (click)="cambiarEstado(promocion)">
+
+                      @if (promocion.estado === 'activa') {
+                        Desactivar
+                      } @else {
+                        Activar
+                      }
+
+                    </button>
+
+                  </div>
+
+                </article>
+
+              }
+
+            </div>
+
+            <!-- PAGINACIÓN -->
+
+            <div class="paginacion-promociones">
+
+              <button
+                type="button"
+                class="btn-pagina"
+                [disabled]="paginaActual() <= 1"
+                (click)="paginaAnterior()">
+                Anterior
+              </button>
+
+              <span>
+                Página {{ paginaActual() }}
+                de {{ totalPaginas() }}
+              </span>
+
+              <button
+                type="button"
+                class="btn-pagina"
+                [disabled]="paginaActual() >= totalPaginas()"
+                (click)="paginaSiguiente()">
+                Siguiente
+              </button>
+
+            </div>
+
+          }
+
+        </section>
+
+        <p class="nota-promociones">
+          Las promociones forman parte de la simulación
+          académica de Dulce Encanto.
+        </p>
+
+      }
+
+    </div>
+
+  }
+
+</main>

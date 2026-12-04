@@ -1,0 +1,225 @@
+<main class="pagina-pedido">
+  <div class="contenedor-pedido">
+    <h1>Realizar mi pedido</h1>
+    <p class="descripcion-pedido">
+      Elige la modalidad de recolección y realiza tu pago simulado.
+      Los pasteles preparados se pagan al 100 %; los pedidos anticipados permiten pagar desde el 30 %.
+    </p>
+
+    @if (carritoService.carrito().length === 0) {
+      <div class="pedido-vacio">
+        <h2>No tienes pasteles en tu carrito</h2>
+        <p>Agrega productos antes de continuar con tu pedido.</p>
+        <a routerLink="/" class="btn-volver-tienda">Volver al catálogo</a>
+      </div>
+    } @else {
+      <div class="distribucion-pedido">
+        <section class="tarjeta-pedido">
+          <h2>Modalidad de compra</h2>
+          <div class="opciones-modalidad" role="group" aria-label="Modalidad de compra">
+            <label class="opcion-modalidad" [class.opcion-elegida]="modalidadEntrega === 'inmediata'"
+              [class.opcion-desactivada]="!carritoElegibleInmediato()">
+              <input type="radio" name="modalidadEntrega" value="inmediata"
+                [ngModel]="modalidadEntrega" (ngModelChange)="cambiarModalidad($event)"
+                [disabled]="enviando() || cargandoStock() || !carritoElegibleInmediato()">
+              <span><strong>Entrega inmediata</strong>
+                <small>Recoge hoy o mañana · paga el 100 %</small></span>
+            </label>
+            <label class="opcion-modalidad" [class.opcion-elegida]="modalidadEntrega === 'bajo_pedido'">
+              <input type="radio" name="modalidadEntrega" value="bajo_pedido"
+                [ngModel]="modalidadEntrega" (ngModelChange)="cambiarModalidad($event)"
+                [disabled]="enviando()">
+              <span><strong>Elaboración bajo pedido</strong>
+                <small>Recolección en mínimo 7 días · paga del 30 % al 100 %</small></span>
+            </label>
+          </div>
+          @if (cargandoStock()) {
+            <p class="mensaje-modalidad">Comprobando pasteles preparados...</p>
+          } @else if (errorStock()) {
+            <p class="mensaje-modalidad">{{ errorStock() }}</p>
+          } @else if (!carritoElegibleInmediato()) {
+            <p class="mensaje-modalidad">Para entrega inmediata, todos los pasteles del carrito deben estar preparados y con existencias suficientes. Puedes comprarlos por separado o solicitar el carrito completo bajo pedido.</p>
+          }
+          <h2 class="subtitulo-recoleccion">Datos de recolección</h2>
+          <p>@if (modalidadEntrega === 'inmediata') {
+            Elige una hora futura de hoy o mañana. La disponibilidad final se confirma al pagar.
+          } @else {
+            Los pasteles se elaboran con al menos siete días de anticipación.
+          }</p>
+
+          <div class="campo-pedido">
+            <label for="fechaRecoleccion">Fecha de recolección</label>
+            <input type="date" id="fechaRecoleccion" name="fechaRecoleccion"
+              [min]="fechaMinima" [max]="modalidadEntrega === 'inmediata' ? fechaMaximaInmediata() : null" [ngModel]="fechaRecoleccion" (ngModelChange)="actualizarFechaRecoleccion($event)" [disabled]="enviando()" required>
+          </div>
+          <div class="campo-pedido">
+            <label for="horaRecoleccion">Hora de recolección</label>
+            <div class="selector-hora-visual" [class.selector-hora-inactivo]="!fechaRecoleccion">
+              <div class="hora-valor-seleccionado" aria-live="polite">
+                <span class="hora-icono" aria-hidden="true">◷</span>
+                <div>
+                  <strong>{{ mostrarHora12(horaRecoleccion) }}</strong>
+                  <small>{{ horaRecoleccion ? 'Horario seleccionado' : 'Selecciona primero una fecha y después la hora' }}</small>
+                </div>
+              </div>
+
+              <div class="hora-control-deslizante">
+                <button type="button" class="btn-paso-hora" aria-label="Restar 30 minutos"
+                  (click)="moverHorario(-1)"
+                  [disabled]="enviando() || !fechaRecoleccion || !horaRecoleccion || indiceHorarioSeleccionado() <= indiceMinimoHorario()">−</button>
+                <input id="horaRecoleccion" type="range" aria-label="Seleccionar hora de recolección en pasos de 30 minutos"
+                  min="0" max="28" step="1" [value]="indiceHorarioSeleccionado()"
+                  [disabled]="enviando() || !fechaRecoleccion || indiceMinimoHorario() >= horariosRecoleccion.length"
+                  (input)="seleccionarIndiceHorario($any($event.target).value)"
+                  [attr.aria-valuetext]="mostrarHora12(horaRecoleccion)" >
+                <button type="button" class="btn-paso-hora" aria-label="Sumar 30 minutos"
+                  (click)="moverHorario(1)"
+                  [disabled]="enviando() || !fechaRecoleccion || (horaRecoleccion && indiceHorarioSeleccionado() >= 28) || indiceMinimoHorario() >= horariosRecoleccion.length">+</button>
+              </div>
+
+              <div class="hora-extremos"><span>8:00 a. m.</span><span>10:00 p. m.</span></div>
+              <div class="hora-accesos-directos" aria-label="Horas frecuentes">
+                @for (hora of horasSugeridas; track hora) {
+                  <button type="button" class="hora-sugerida" [class.hora-sugerida-activa]="horaRecoleccion === hora"
+                    (click)="seleccionarIndiceHorario(horariosRecoleccion.indexOf(hora))"
+                    [disabled]="enviando() || !fechaRecoleccion || !horarioDisponible(hora)">
+                    {{ mostrarHora12(hora) }}
+                  </button>
+                }
+              </div>
+            </div>
+            @if (fechaRecoleccion && indiceMinimoHorario() >= horariosRecoleccion.length) {
+              <small class="ayuda-horario-pedido">Ya no hay horarios disponibles para hoy. Selecciona mañana.</small>
+            } @else {
+              <small class="ayuda-horario-pedido">Horario: de 8:00 a. m. a 10:00 p. m., cada 30 minutos. Puedes deslizar, usar + / − o elegir una hora rápida.</small>
+            }
+          </div>
+          <p class="aviso-pedido">
+            @if (modalidadEntrega === 'inmediata') {
+              La compra de pasteles preparados se confirma con el pago completo y reduce las existencias disponibles.
+            } @else {
+              El pedido se confirma automáticamente. Si faltan ingredientes, la fecha estimada puede aumentar entre 1 y 3 días (simulación académica).
+            }
+          </p>
+
+          <div class="separador-seccion"></div>
+          <h2>Pago con tarjeta simulada</h2>
+          <p>@if (modalidadEntrega === 'inmediata') {
+            La entrega inmediata requiere liquidar el 100 % del total.
+          } @else {
+            Elige cuánto deseas abonar hoy: del 30 % al 100 % del total.
+          }</p>
+
+          @if (modalidadEntrega === 'bajo_pedido') {
+          <div class="campo-pedido">
+            <label for="porcentajePago">Porcentaje de pago inicial</label>
+            <div class="control-porcentaje">
+              <input id="porcentajePago" name="porcentajePago" type="range"
+                min="30" max="100" step="5" [(ngModel)]="porcentajePago" [disabled]="enviando()">
+              <strong>{{ porcentajePago }} %</strong>
+            </div>
+            <div class="extremos-porcentaje"><span>30 % mínimo</span><span>100 % completo</span></div>
+          </div>
+          } @else {
+            <p class="mensaje-pago-completo">Pago completo: <strong>100 %</strong></p>
+          }
+
+          <div class="resumen-anticipo">
+            <div class="linea-resumen"><span>{{ modalidadEntrega === 'inmediata' ? 'Pago completo estimado' : 'Pago inicial estimado' }}</span><strong>{{ formatoMoneda(montoPago()) }}</strong></div>
+            <div class="linea-resumen"><span>Saldo estimado posterior</span><strong>{{ formatoMoneda(saldoEstimado()) }}</strong></div>
+          </div>
+
+          <div class="aviso-tarjeta-prueba">
+            <strong>Pago totalmente simulado</strong>
+            <p>Puedes inventar un número de 16 dígitos que no sea válido como tarjeta bancaria. Ejemplo ficticio: <code>1234 5678 9012 3456</code>. Usa un vencimiento futuro y un código de 3 dígitos inventado.</p>
+            <p>No introduzcas información bancaria real. No se cobra dinero ni se envían datos de tarjeta al servidor.</p>
+          </div>
+
+          <div class="campo-pedido">
+            <label for="titularTarjeta">Nombre del titular (ficticio)</label>
+            <input id="titularTarjeta" name="titularTarjeta" type="text" maxlength="100"
+              autocomplete="off" placeholder="Ej. Cliente de Prueba" [(ngModel)]="titularTarjeta" [disabled]="enviando()">
+          </div>
+          <div class="campo-pedido">
+            <label for="numeroTarjeta">Número de tarjeta de prueba</label>
+            <input id="numeroTarjeta" name="numeroTarjeta" type="text" inputmode="numeric"
+              maxlength="23" autocomplete="off" placeholder="1234 5678 9012 3456"
+              [(ngModel)]="numeroTarjeta" [disabled]="enviando()">
+          </div>
+          <div class="fila-campos-tarjeta">
+            <div class="campo-pedido">
+              <label for="vencimiento">Vencimiento (MM/AA)</label>
+              <input id="vencimiento" name="vencimiento" type="text" inputmode="numeric"
+                maxlength="5" autocomplete="off" placeholder="12/30"
+                [(ngModel)]="vencimiento" [disabled]="enviando()">
+            </div>
+            <div class="campo-pedido">
+              <label for="cvv">Código de prueba</label>
+              <input id="cvv" name="cvv" type="text" inputmode="numeric" maxlength="3"
+                autocomplete="off" placeholder="Ej. 321" [(ngModel)]="cvv" [disabled]="enviando()">
+            </div>
+          </div>
+
+          <button type="button" class="btn-confirmar-pedido" (click)="revisarPedido()"
+            [disabled]="!pagoIntegradoDisponible || enviando() || pedidoRegistrado() || cargandoPromociones()">
+            @if (enviando()) { Procesando pago simulado... }
+            @else if (pedidoRegistrado()) { Pedido registrado }
+            @else { Pagar y confirmar pedido }
+          </button>
+
+          @if (mensaje()) {
+            <p class="mensaje-pedido" [class.mensaje-error]="error()" role="alert">{{ mensaje() }}</p>
+          }
+          <a routerLink="/carrito" class="enlace-regresar">Volver a mi carrito</a>
+        </section>
+
+        <aside class="tarjeta-pedido resumen-final">
+          <h2>Resumen de tu pedido</h2>
+          @for (item of carritoService.carrito(); track item.producto.id_producto) {
+            <div class="producto-resumen">
+              <div><strong>{{ item.producto.nombre }}</strong><p>Cantidad: {{ item.cantidad }}</p>
+                @if (!cargandoStock()) { <p class="nota-stock-resumen">Listos disponibles: {{ stockDeProducto(item.producto.id_producto) }}</p> }
+              </div>
+              <span>{{ formatoMoneda(item.producto.precio * item.cantidad) }}</span>
+            </div>
+          }
+          <div class="desglose-pedido">
+            <div class="linea-resumen"><span>Subtotal</span><strong>{{ formatoMoneda(subtotal()) }}</strong></div>
+            @if (cargandoPromociones()) {
+              <p class="mensaje-promocion-pedido">Verificando promoción...</p>
+            } @else if (promocionSeleccionada(); as promocion) {
+              <div class="promocion-aplicada">
+                <span class="nombre-promocion">{{ promocion.nombre }}</span>
+                <span class="detalle-promocion">
+                  {{ promocion.tipo_descuento === 'porcentaje'
+                    ? promocion.valor_descuento + ' % de descuento' : 'Descuento de cantidad fija' }}
+                </span>
+              </div>
+              <div class="linea-resumen descuento-resumen">
+                <span>Descuento</span><strong>−{{ formatoMoneda(descuento()) }}</strong>
+              </div>
+            } @else if (idPromocionSeleccionada() !== null) {
+              <p class="mensaje-promocion-pedido mensaje-promocion-error">
+                {{ errorPromociones() || 'No se pudo validar la promoción.' }}
+              </p>
+            }
+          </div>
+          <div class="total-final"><span>Total estimado</span><strong>{{ formatoMoneda(totalEstimado()) }}</strong></div>
+          <div class="resumen-pago-lateral">
+            <div class="linea-resumen"><span>{{ modalidadEntrega === 'inmediata' ? 'Pago completo' : 'Pago inicial' }} ({{ porcentajePago }} %)</span><strong>{{ formatoMoneda(montoPago()) }}</strong></div>
+            <div class="linea-resumen"><span>Saldo restante</span><strong>{{ formatoMoneda(saldoEstimado()) }}</strong></div>
+          </div>
+          @if (idPromocionSeleccionada() !== null) {
+            <p class="aviso-promocion-pendiente">
+              Flask volverá a calcular el descuento y el pago mínimo antes de guardar el pedido.
+            </p>
+          }
+          <p class="aviso-pedido">
+            Los importes son estimados. El servidor verificará precios, promociones y pago simulado
+            antes de confirmar automáticamente el pedido.
+          </p>
+        </aside>
+      </div>
+    }
+  </div>
+</main>

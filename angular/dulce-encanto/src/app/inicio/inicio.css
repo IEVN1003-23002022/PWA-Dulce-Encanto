@@ -1,0 +1,320 @@
+/* Solo estilos de la notificación; el catálogo sigue usando styles.css. */
+.aviso-carrito {
+  position: fixed;
+  z-index: 1200;
+  top: 95px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: min(520px, calc(100vw - 32px));
+  padding: 22px 24px;
+  color: #634d47;
+  background: #ffffff;
+  border: 1px solid #eaddec;
+  border-left: 6px solid #85b49b;
+  border-radius: 18px;
+  box-shadow: 0 16px 40px rgba(76, 56, 75, 0.2);
+  animation: aparecer-aviso-carrito 260ms ease-out both;
+}
+
+.aviso-carrito-icono {
+  flex: 0 0 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  color: #39754b;
+  background: #e0f4e4;
+  border-radius: 50%;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.aviso-carrito-contenido {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.aviso-carrito-contenido strong {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.aviso-carrito-contenido span {
+  color: #725f59;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.aviso-carrito-contenido a {
+  align-self: flex-start;
+  margin-top: 3px;
+  color: #795c92;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.aviso-carrito-cerrar {
+  flex: 0 0 27px;
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  color: #725f59;
+  background: #f6f0f7;
+  border: 0;
+  border-radius: 50%;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.aviso-carrito-cerrar:hover {
+  background: #ebe1f6;
+}
+
+@keyframes aparecer-aviso-carrito {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .aviso-carrito {
+    top: 82px;
+    width: calc(100vw - 20px);
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aviso-carrito {
+    animation: none;
+  }
+}
+
+/* Disponibilidad de pasteles preparados; sin alterar los estilos globales. */
+.disponibilidad-catalogo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 12px 0;
+}
+.etiqueta-entrega {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.etiqueta-inmediata { background: #e0f4e4; color: #39754b; }
+.etiqueta-bajo-pedido { background: #ebe1f6; color: #735c88; }
+.texto-entrega { color: #725f59; font-size: 12px; line-height: 1.5; }
+.nota-disponibilidad-catalogo {
+  margin: 22px auto 0;
+  max-width: 850px;
+  color: #725f59;
+  font-size: 12px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* Invitación a cotizar un diseño personalizado. */
+.seccion-personalizacion-catalogo{display:flex;align-items:center;justify-content:space-between;gap:30px;max-width:1120px;margin:45px auto;padding:30px 34px;border-radius:22px;background:linear-gradient(110deg,#fff 0%,#f9e5ee 100%);box-shadow:0 9px 27px #4938531a;color:#634d47}
+.contenido-personalizacion-catalogo{max-width:640px}
+.etiqueta-personalizacion-catalogo{display:inline-block;font-size:11px;letter-spacing:1.4px;font-weight:800;color:#a27c5e;margin-bottom:8px}
+.seccion-personalizacion-catalogo h2{font-size:clamp(23px,3vw,31px);line-height:1.2;margin:4px 0 12px;color:#634d47}
+.seccion-personalizacion-catalogo p{font-size:14px;line-height:1.7;color:#725f59}
+.btn-personalizar-catalogo{display:inline-flex;align-items:center;gap:12px;margin:12px 0 10px;padding:14px 23px;border-radius:11px;background:#bd9e7d;color:#fff!important;text-decoration:none;font-size:14px;font-weight:700;transition:background .2s}
+.btn-personalizar-catalogo:hover{background:#a88665}
+.contenido-personalizacion-catalogo small{display:block;color:#806e66;font-size:11px;line-height:1.5}
+.imagen-personalizacion-catalogo{width:230px;max-width:35%;height:180px;object-fit:cover;border-radius:17px;flex-shrink:0}
+@media(max-width:650px){.seccion-personalizacion-catalogo{margin:30px 15px;padding:22px;flex-direction:column;align-items:stretch}.imagen-personalizacion-catalogo{max-width:none;width:100%;height:175px}}
+
+/* NOSOTROS AMPLIADO — estilos aislados del resto del catálogo */
+.nosotros-ampliado {
+  box-sizing: border-box;
+  padding: 65px max(24px, calc((100% - 1160px) / 2)) 75px;
+  background: linear-gradient(145deg, #fffafb 0%, #f8f2fb 53%, #f1f5ff 100%);
+  color: #634d47;
+}
+.nosotros-ampliado * { box-sizing: border-box; }
+.nosotros-introduccion {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, .9fr);
+  align-items: center;
+  gap: 48px;
+}
+.nosotros-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 800;
+  color: #a27c5e;
+  margin-bottom: 12px;
+}
+.nosotros-ampliado h2 {
+  margin: 0 0 20px;
+  font-size: clamp(27px, 3.5vw, 38px);
+  line-height: 1.22;
+  color: #634d47;
+}
+.nosotros-introduccion p {
+  margin: 0 0 15px;
+  color: #725f59;
+  font-size: 15px;
+  line-height: 1.9;
+}
+.nosotros-fotografia {
+  display: block;
+  width: 100%;
+  height: 310px;
+  object-fit: cover;
+  border-radius: 22px;
+  box-shadow: 0 16px 38px rgba(80, 60, 86, .13);
+}
+.nosotros-beneficios {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 50px 0 58px;
+}
+.nosotros-beneficio {
+  padding: 27px 25px;
+  background: #fff;
+  border: 1px solid #efe5ef;
+  border-radius: 18px;
+  box-shadow: 0 8px 22px rgba(72, 50, 72, .045);
+}
+.nosotros-beneficio-icono,
+.nosotros-dato-icono {
+  display: grid;
+  place-items: center;
+  width: 47px;
+  height: 47px;
+  margin-bottom: 17px;
+  border-radius: 14px;
+  background: #ebe1f6;
+  color: #735c88;
+  font-size: 25px;
+}
+.nosotros-beneficio h3,
+.nosotros-dato h3 {
+  margin: 0 0 11px;
+  color: #634d47;
+  font-size: 17px;
+}
+.nosotros-beneficio p,
+.nosotros-dato p {
+  margin: 0;
+  color: #725f59;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.nosotros-contacto {
+  padding: 35px;
+  background: #fff;
+  border: 1px solid #ecdfed;
+  border-radius: 24px;
+  box-shadow: 0 12px 30px rgba(80, 60, 90, .07);
+}
+.nosotros-contacto-encabezado { text-align: center; margin-bottom: 30px; }
+.nosotros-contacto-encabezado h2 { font-size: clamp(23px, 3vw, 30px); margin-bottom: 11px; }
+.nosotros-contacto-encabezado p { color: #725f59; font-size: 14px; line-height: 1.7; }
+.nosotros-contacto-cuadricula {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.nosotros-dato {
+  padding: 22px;
+  border-radius: 15px;
+  background: #fbf8fc;
+  border: 1px solid #f0e6ef;
+}
+.nosotros-dato-icono { background: #e4eaff; color: #628fa5; }
+.nosotros-dato strong {
+  display: block;
+  margin-top: 7px;
+  font-size: 14px;
+  color: #634d47;
+  line-height: 1.6;
+}
+.nosotros-dato small {
+  display: block;
+  margin-top: 12px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #846f66;
+}
+.nosotros-enlace {
+  display: inline-block;
+  margin-top: 8px;
+  color: #795c92;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.nosotros-acciones {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 31px;
+}
+.nosotros-boton-principal,
+.nosotros-boton-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 22px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color .2s ease, transform .2s ease;
+}
+.nosotros-boton-principal { background: #bd9e7d; color: #fff !important; }
+.nosotros-boton-principal:hover { background: #a88665; transform: translateY(-2px); }
+.nosotros-boton-secundario { background: #ebe1f6; color: #634d47 !important; }
+.nosotros-boton-secundario:hover { background: #dfd0f0; }
+.nosotros-nota-prototipo {
+  margin: 24px 0 0;
+  font-size: 11px;
+  line-height: 1.7;
+  text-align: center;
+  color: #8b7770;
+}
+@media (max-width: 900px) {
+  .nosotros-introduccion { grid-template-columns: 1fr; gap: 25px; }
+  .nosotros-fotografia { height: 280px; }
+  .nosotros-contacto-cuadricula { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .nosotros-ampliado { padding: 40px 16px 55px; }
+  .nosotros-beneficios { grid-template-columns: 1fr; gap: 14px; margin: 30px 0; }
+  .nosotros-contacto { padding: 24px 17px; }
+  .nosotros-fotografia { height: 230px; }
+  .nosotros-acciones { flex-direction: column; }
+  .nosotros-boton-principal, .nosotros-boton-secundario { width: 100%; }
+}

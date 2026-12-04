@@ -1,0 +1,128 @@
+<main class="pagina-confirmacion">
+  <section class="contenedor-confirmacion">
+    @if (pedido(); as datosPedido) {
+      <div class="icono-confirmacion"><span>✓</span></div>
+
+      @if (datosPedido.estado === 'confirmado') {
+        <h1>¡Tu pedido está confirmado!</h1>
+        @if (cargandoPedido()) {
+          <p class="descripcion-confirmacion">Estamos verificando la disponibilidad y la fecha de tu pedido...</p>
+        } @else if (!errorPedido() && datosPedido.estado_abastecimiento === 'pendiente_abastecimiento') {
+          <p class="descripcion-confirmacion">
+            Confirmamos tu pedido automáticamente. Detectamos que faltan algunos ingredientes,
+            por lo que agregamos una estimación de {{ datosPedido.dias_adicionales }}
+            {{ datosPedido.dias_adicionales === 1 ? 'día' : 'días' }} a la fecha solicitada.
+          </p>
+        } @else if (!errorPedido() && datosPedido.estado_abastecimiento === 'disponible') {
+          <p class="descripcion-confirmacion">
+            Confirmamos tu pedido automáticamente. Tenemos los ingredientes necesarios
+            y conservamos la fecha de recolección que elegiste.
+          </p>
+        } @else {
+          <p class="descripcion-confirmacion">Tu pedido ya está confirmado en Dulce Encanto.</p>
+        }
+      } @else {
+        <h1>¡Pedido registrado!</h1>
+        <p class="descripcion-confirmacion">Tu pedido está registrado. Puedes consultar su estado en Mis pedidos.</p>
+      }
+
+      @if (errorPedido()) {
+        <p class="aviso-consulta" role="status">{{ errorPedido() }}</p>
+      }
+
+      <div class="datos-confirmacion">
+        <h2 class="titulo-seccion-confirmacion">Información del pedido</h2>
+        <div class="fila-confirmacion">
+          <span>Número de pedido</span>
+          <strong>#{{ datosPedido.id_pedido }}</strong>
+        </div>
+        <div class="fila-confirmacion">
+          <span>Total del pedido</span>
+          <strong>{{ formatoMoneda(datosPedido.total) }}</strong>
+        </div>
+        <div class="fila-confirmacion">
+          <span>Estado</span>
+          <strong [class.estado-confirmado]="datosPedido.estado === 'confirmado'"
+                  [class.estado-pendiente]="datosPedido.estado === 'pendiente'">
+            {{ datosPedido.estado === 'confirmado' ? 'Confirmado automáticamente' : datosPedido.estado }}
+          </strong>
+        </div>
+
+        @if (!cargandoPedido() && !errorPedido()) {
+          @if (datosPedido.fecha_entrega) {
+            <div class="fila-confirmacion">
+              <span>Fecha solicitada</span>
+              <strong>{{ formatoFecha(datosPedido.fecha_entrega) }}</strong>
+            </div>
+          }
+          @if (datosPedido.estado_abastecimiento === 'pendiente_abastecimiento') {
+            <div class="aviso-abastecimiento">
+              <strong>Abastecimiento pendiente</strong>
+              <p>
+                Se estiman {{ datosPedido.dias_adicionales }}
+                {{ datosPedido.dias_adicionales === 1 ? 'día adicional' : 'días adicionales' }}
+                por falta de ingredientes. Este plazo es simulado y no garantiza el reabastecimiento.
+              </p>
+            </div>
+            <div class="fila-confirmacion fecha-destacada">
+              <span>Nueva fecha estimada</span>
+              <strong>{{ formatoFecha(datosPedido.fecha_entrega_estimada) }}</strong>
+            </div>
+          } @else if (datosPedido.estado_abastecimiento === 'disponible') {
+            <div class="aviso-disponible">Ingredientes disponibles. Sin días adicionales.</div>
+          }
+          @if ((datosPedido.descuento_aplicado ?? 0) > 0) {
+            <div class="fila-confirmacion">
+              <span>Promoción</span>
+              <strong>{{ datosPedido.nombre_promocion || 'Promoción aplicada' }}</strong>
+            </div>
+            <div class="fila-confirmacion">
+              <span>Descuento</span>
+              <strong class="importe-descuento">−{{ formatoMoneda(datosPedido.descuento_aplicado ?? 0) }}</strong>
+            </div>
+          }
+        }
+      </div>
+
+      <div class="datos-cliente">
+        <h2 class="titulo-seccion-confirmacion">Datos del cliente</h2>
+        <p class="descripcion-datos-cliente">Información de la cuenta con la que realizaste tu pedido.</p>
+        @if (cargandoCliente()) {
+          <p class="mensaje-cliente">Cargando tus datos...</p>
+        } @else if (cliente(); as datosCliente) {
+          <div class="fila-confirmacion">
+            <span>Nombre completo</span>
+            <strong>{{ datosCliente.nombre }}</strong>
+          </div>
+          <div class="fila-confirmacion">
+            <span>Correo electrónico</span>
+            <strong>{{ datosCliente.correo }}</strong>
+          </div>
+          <div class="fila-confirmacion">
+            <span>Teléfono</span>
+            <strong>{{ datosCliente.telefono || 'No registrado' }}</strong>
+          </div>
+        } @else {
+          <p class="mensaje-cliente">{{ errorCliente() || 'Datos no disponibles.' }}</p>
+        }
+      </div>
+
+      <p class="aviso-confirmacion">
+        Dulce Encanto solicita un anticipo simulado del 30 % del total del pedido.
+        El 70 % restante corresponde a la liquidación al recoger tus pasteles.
+        Consulta el estado de tus pagos en Mis pedidos.
+      </p>
+
+      <div class="acciones-confirmacion">
+        <a routerLink="/mis-pedidos" class="btn-regresar-inicio">Ver mis pedidos</a>
+        <a routerLink="/" class="enlace-inicio">Volver al catálogo</a>
+      </div>
+    } @else {
+      <h1>Información del pedido no disponible</h1>
+      <p class="descripcion-confirmacion">
+        No encontramos información del pedido para mostrar. Consulta tu historial para ver tus solicitudes.
+      </p>
+      <a routerLink="/mis-pedidos" class="btn-regresar-inicio">Ir a Mis pedidos</a>
+    }
+  </section>
+</main>

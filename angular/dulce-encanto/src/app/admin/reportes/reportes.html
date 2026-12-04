@@ -1,0 +1,279 @@
+<main class="pagina-reportes">
+  @if (sesionService.cargandoSesion()) {
+    <section class="mensaje-pagina"><h1>Comprobando sesión...</h1><p>Verificando permisos de administrador.</p></section>
+  } @else if (!esAdministrador()) {
+    <section class="mensaje-pagina">
+      <h1>Acceso restringido</h1>
+      <p>Solo los administradores pueden consultar los reportes.</p>
+      <a routerLink="/" class="btn-principal">Volver al inicio</a>
+    </section>
+  } @else {
+    <div class="contenedor-reportes">
+      <header class="encabezado-reportes">
+        <div>
+          <a routerLink="/admin" class="enlace-volver">← Volver al panel</a>
+          <h1>Reportes de Dulce Encanto</h1>
+          <p>Consulta el desempeño de los pedidos, productos y promociones.</p>
+        </div>
+        <button type="button" class="btn-secundario" [disabled]="cargando()" (click)="cargarReporte()">Actualizar</button>
+      </header>
+
+      <section class="panel-filtros" aria-label="Filtros del reporte">
+        <div class="campo-filtro">
+          <label for="reporte-inicio">Desde</label>
+          <input id="reporte-inicio" type="date" [(ngModel)]="fechaInicio" [max]="fechaFin" [disabled]="cargando()">
+        </div>
+        <div class="campo-filtro">
+          <label for="reporte-fin">Hasta</label>
+          <input id="reporte-fin" type="date" [(ngModel)]="fechaFin" [min]="fechaInicio" [disabled]="cargando()">
+        </div>
+        <button type="button" class="btn-principal" [disabled]="cargando()" (click)="cargarReporte()">
+          {{ cargando() ? 'Consultando...' : 'Aplicar filtros' }}
+        </button>
+      </section>
+
+      @if (error()) {
+        <div class="aviso-error" role="alert">{{ error() }}</div>
+      }
+
+      @if (cargando()) {
+        <section class="mensaje-pagina"><h2>Cargando reportes...</h2><p>Consultando los registros de MySQL.</p></section>
+      } @else if (reporte(); as datos) {
+        <div class="nota-alcance">Los importes corresponden a pedidos confirmados, no a ingresos efectivamente cobrados.</div>
+
+        <section class="tarjetas-indicadores" aria-label="Indicadores generales">
+          <article class="indicador"><span>Pedidos registrados</span><strong>{{ datos.resumen.pedidos_total }}</strong></article>
+          <article class="indicador"><span>Confirmados</span><strong>{{ datos.resumen.pedidos_confirmados }}</strong></article>
+          <article class="indicador"><span>Pendientes</span><strong>{{ datos.resumen.pedidos_pendientes }}</strong></article>
+          <article class="indicador"><span>Cancelados</span><strong>{{ datos.resumen.pedidos_cancelados }}</strong></article>
+          <article class="indicador indicador-destacado"><span>Valor de pedidos confirmados</span><strong>{{ moneda(datos.resumen.importe_confirmado) }}</strong></article>
+          <article class="indicador"><span>Descuentos aplicados</span><strong>{{ moneda(datos.resumen.descuentos_aplicados) }}</strong></article>
+          <article class="indicador"><span>Clientes registrados</span><strong>{{ datos.resumen.clientes_total }}</strong></article>
+          <article class="indicador"><span>Opiniones</span><strong>{{ datos.resumen.opiniones_total }}</strong>
+            <small>Calificación promedio: {{ datos.resumen.calificacion_promedio === null ? 'Sin datos' : datos.resumen.calificacion_promedio + ' / 5' }}</small>
+          </article>
+        </section>
+
+        <div class="cuadricula-reportes">
+          <section class="panel-reporte">
+            <h2>Valor de pedidos confirmados por mes</h2>
+            <p class="subtitulo-reporte">Importes correspondientes al periodo seleccionado.</p>
+            @if (ventas().length === 0) {
+              <p class="mensaje-vacio">No hay pedidos confirmados en este periodo.</p>
+            } @else {
+              <div class="lista-barras">
+                @for (venta of ventas(); track venta.periodo) {
+                  <div class="fila-barra">
+                    <div class="etiquetas-barra"><span>{{ venta.periodo }}</span><strong>{{ moneda(venta.importe) }}</strong></div>
+                    <div class="pista-barra"><div class="barra barra-venta" [style.width.%]="anchoBarra(venta.importe, escalaVentas())"></div></div>
+                    <small>{{ venta.pedidos }} pedido(s)</small>
+                  </div>
+                }
+              </div>
+            }
+          </section>
+
+          <section class="panel-reporte">
+            <h2>Pasteles más solicitados</h2>
+            <p class="subtitulo-reporte">Unidades incluidas en pedidos confirmados.</p>
+            @if (productos().length === 0) {
+              <p class="mensaje-vacio">No hay productos para mostrar en este periodo.</p>
+            } @else {
+              <div class="lista-barras">
+                @for (producto of productos(); track producto.id_producto) {
+                  <div class="fila-barra">
+                    <div class="etiquetas-barra"><span>{{ producto.nombre }}</span><strong>{{ producto.unidades }} unidades</strong></div>
+                    <div class="pista-barra"><div class="barra barra-producto" [style.width.%]="anchoBarra(producto.unidades, escalaProductos())"></div></div>
+                    <small>Valor de pedidos: {{ moneda(producto.importe) }}</small>
+                  </div>
+                }
+              </div>
+            }
+          </section>
+        </div>
+
+        <section class="panel-reporte panel-promociones">
+          <h2>Promociones utilizadas</h2>
+          <p class="subtitulo-reporte">Descuentos registrados en los pedidos del periodo seleccionado.</p>
+          @if (promociones().length === 0) {
+            <p class="mensaje-vacio">No se utilizaron promociones en este periodo.</p>
+          } @else {
+            <div class="tabla-contenedor">
+              <table>
+                <thead><tr><th>Promoción</th><th>Pedidos con promoción</th><th>Descuento total</th></tr></thead>
+                <tbody>
+                  @for (promocion of promociones(); track promocion.id_promocion) {
+                    <tr><td>{{ promocion.nombre }}</td><td>{{ promocion.usos }}</td><td>{{ moneda(promocion.descuento_total) }}</td></tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </section>
+
+        <!-- DASHBOARD: cifras basadas en las mismas consultas de Reportes -->
+        @if (dashboard(); as panel) {
+          <section class="dashboard" aria-labelledby="titulo-dashboard">
+            <div class="dashboard-encabezado">
+              <div>
+                <span class="dashboard-supra">PANEL EJECUTIVO · DULCE ENCANTO</span>
+                <h2 id="titulo-dashboard">Dashboard general</h2>
+                <p>Indicadores de pedidos, cobros simulados, productos y producción. Los datos se actualizan al aplicar los filtros superiores.</p>
+              </div>
+              <div class="dashboard-periodo"><span>Periodo consultado</span><strong>{{ fechaInicio }} — {{ fechaFin }}</strong></div>
+            </div>
+
+            <div class="dashboard-tarjetas">
+              <article class="dash-kpi dash-kpi-principal">
+                <span class="dash-kpi-etiqueta">Valor neto de pedidos confirmados</span>
+                <strong>{{ moneda(valorConfirmado()) }}</strong>
+                <small>{{ numero(datos.resumen.pedidos_confirmados) }} pedidos · según fecha de solicitud</small>
+              </article>
+              <article class="dash-kpi">
+                <span class="dash-kpi-etiqueta">Pagos confirmados (simulados)</span>
+                <strong>{{ moneda(panel.cobros_resumen.total_confirmado) }}</strong>
+                <small>{{ numero(panel.cobros_resumen.movimientos) }} movimientos · según fecha de pago</small>
+              </article>
+              <article class="dash-kpi">
+                <span class="dash-kpi-etiqueta">Ticket promedio confirmado</span>
+                <strong>{{ moneda(ticketPromedio()) }}</strong>
+                <small>Valor neto ÷ pedidos confirmados</small>
+              </article>
+              <article class="dash-kpi">
+                <span class="dash-kpi-etiqueta">Unidades en pedidos confirmados</span>
+                <strong>{{ numero(unidadesVendidas()) }}</strong>
+                <small>Pasteles solicitados en el periodo</small>
+              </article>
+            </div>
+
+            <div class="dash-grid dos-columnas">
+              <article class="dash-panel">
+                <div class="dash-panel-header"><div><h3>Evolución de pedidos confirmados</h3><p>Valor neto por mes de solicitud, después de descuentos.</p></div><span class="dash-etiqueta">MXN</span></div>
+                @if (ventas().length === 0) {
+                  <p class="dash-vacio">Sin pedidos confirmados en el periodo.</p>
+                } @else {
+                  <div class="dash-barras-verticales" role="img" aria-label="Gráfica de valor de pedidos por mes">
+                    @for (venta of ventas(); track venta.periodo) {
+                      <div class="dash-columna">
+                        <strong [title]="moneda(venta.importe)">{{ moneda(venta.importe) }}</strong>
+                        <div class="dash-columna-pista"><div class="dash-columna-relleno" [style.height.%]="anchoBarra(venta.importe, maxVenta())"></div></div>
+                        <span>{{ mesLegible(venta.periodo) }}</span><small>{{ venta.pedidos }} ped.</small>
+                      </div>
+                    }
+                  </div>
+                }
+                <div class="dash-pie">Mes de mayor valor: <strong>{{ ventaMayor() ? mesLegible(ventaMayor()!.periodo) : 'Sin datos' }}</strong></div>
+              </article>
+              <article class="dash-panel">
+                <div class="dash-panel-header"><div><h3>Pagos simulados por mes</h3><p>Solo movimientos confirmados, agrupados por fecha de pago.</p></div><span class="dash-etiqueta">MXN</span></div>
+                @if (cobrosMes().length === 0) {
+                  <p class="dash-vacio">Sin pagos confirmados en el periodo.</p>
+                } @else {
+                  <div class="dash-barras-verticales" role="img" aria-label="Gráfica de pagos confirmados por mes">
+                    @for (cobro of cobrosMes(); track cobro.periodo) {
+                      <div class="dash-columna">
+                        <strong [title]="moneda(cobro.importe)">{{ moneda(cobro.importe) }}</strong>
+                        <div class="dash-columna-pista"><div class="dash-columna-relleno dash-cobro" [style.height.%]="anchoBarra(cobro.importe, maxCobro())"></div></div>
+                        <span>{{ mesLegible(cobro.periodo) }}</span><small>{{ cobro.movimientos }} mov.</small>
+                      </div>
+                    }
+                  </div>
+                }
+                <div class="dash-pie">Pagos y pedidos usan fechas distintas; no se restan para calcular saldos.</div>
+              </article>
+            </div>
+
+            <div class="dash-grid dos-columnas">
+              <article class="dash-panel">
+                <div class="dash-panel-header"><div><h3>Estado de los pedidos</h3><p>Distribución de todos los pedidos solicitados en el periodo.</p></div></div>
+                <div class="dash-distribucion">
+                  <div class="dash-dona" role="img" [attr.aria-label]="'Total: ' + datos.resumen.pedidos_total + ' pedidos'">
+                    <svg viewBox="0 0 120 120" aria-hidden="true">
+                      <circle cx="60" cy="60" r="47" fill="none" stroke="#eee8ec" stroke-width="15" />
+                      @for (estado of estadoDistribucion(); track estado.nombre) {
+                        <circle cx="60" cy="60" r="47" fill="none" [attr.stroke]="estado.color" stroke-width="15"
+                          [attr.stroke-dasharray]="(estado.porcentaje * 295.3097 / 100) + ' ' + 295.3097"
+                          [attr.stroke-dashoffset]="-(estado.inicio * 295.3097 / 100)" transform="rotate(-90 60 60)" />
+                      }
+                    </svg>
+                    <div class="dash-dona-centro"><strong>{{ datos.resumen.pedidos_total }}</strong><span>pedidos</span></div>
+                  </div>
+                  <div class="dash-leyenda">
+                    @for (estado of estadoDistribucion(); track estado.nombre) {
+                      <div><span class="dash-punto" [style.background-color]="estado.color"></span><span>{{ estado.nombre }}</span><strong>{{ estado.cantidad }} · {{ porcentaje(estado.porcentaje) }}</strong></div>
+                    }
+                    <div class="dash-tasa"><span>Tasa de confirmación</span><strong>{{ porcentaje(porcentajeConfirmados()) }}</strong></div>
+                  </div>
+                </div>
+              </article>
+              <article class="dash-panel">
+                <div class="dash-panel-header"><div><h3>Estado de producción</h3><p>Producciones de pedidos confirmados solicitados en el periodo; estado actual.</p></div></div>
+                @if (totalProducciones() === 0) {
+                  <p class="dash-vacio">Sin producciones registradas para estos pedidos.</p>
+                } @else {
+                  <div class="dash-produccion-resumen"><strong>{{ totalProducciones() }}</strong><span>producciones registradas</span><strong>{{ totalPastelesProduccion() }}</strong><span>pasteles asociados</span></div>
+                  <div class="dash-lista-barras">
+                    @for (estado of estadosProduccion(); track estado.estado) {
+                      <div class="dash-fila-barra">
+                        <div class="dash-linea"><span>{{ produccionLegible(estado.estado) }}</span><strong>{{ estado.producciones }} · {{ estado.pasteles }} pastel(es)</strong></div>
+                        <div class="dash-pista"><div class="dash-relleno dash-produccion-relleno" [style.width.%]="anchoBarra(estado.producciones, maxProduccion())"></div></div>
+                      </div>
+                    }
+                  </div>
+                }
+              </article>
+            </div>
+
+            <div class="dash-grid dos-columnas">
+              <article class="dash-panel">
+                <div class="dash-panel-header"><div><h3>Productos con mayor valor bruto</h3><p>Importe de líneas antes del descuento global; no es dinero cobrado.</p></div></div>
+                @if (productos().length === 0) {
+                  <p class="dash-vacio">Sin productos en pedidos confirmados.</p>
+                } @else {
+                  <div class="dash-lista-barras">
+                    @for (producto of productos(); track producto.id_producto) {
+                      <div class="dash-fila-barra">
+                        <div class="dash-linea"><span>{{ producto.nombre }}</span><strong>{{ moneda(producto.importe) }}</strong></div>
+                        <div class="dash-pista"><div class="dash-relleno dash-producto-relleno" [style.width.%]="anchoBarra(producto.importe, maxProductoValor())"></div></div>
+                      </div>
+                    }
+                  </div>
+                }
+              </article>
+              <article class="dash-panel">
+                <div class="dash-panel-header"><div><h3>Métodos de pago</h3><p>Distribución de importes simulados confirmados según fecha de pago.</p></div></div>
+                @if (cobrosMetodo().length === 0) {
+                  <p class="dash-vacio">Todavía no hay pagos confirmados en este periodo.</p>
+                } @else {
+                  <div class="dash-lista-barras">
+                    @for (metodo of cobrosMetodo(); track metodo.metodo) {
+                      <div class="dash-fila-barra">
+                        <div class="dash-linea"><span>{{ metodoLegible(metodo.metodo) }} · {{ metodo.movimientos }} mov.</span><strong>{{ moneda(metodo.importe) }}</strong></div>
+                        <div class="dash-pista"><div class="dash-relleno dash-metodo-relleno" [style.width.%]="anchoBarra(metodo.importe, maxMetodo())"></div></div>
+                      </div>
+                    }
+                  </div>
+                }
+              </article>
+            </div>
+
+            <article class="dash-panel dash-conciliacion">
+              <div class="dash-panel-header"><div><h3>Conciliación del valor de los pedidos</h3><p>Comprobación del importe de pedidos confirmados, después de promociones.</p></div>
+                <span class="dash-estado-cuadre" [class.dash-desajuste]="!conciliacionCorrecta()">{{ conciliacionCorrecta() ? 'Importes conciliados' : 'Revisar diferencia' }}</span>
+              </div>
+              <div class="dash-conciliacion-filas">
+                <div><span>Subtotal bruto de los pasteles</span><strong>{{ moneda(valorBrutoProductos()) }}</strong></div>
+                <div><span>Menos: descuentos aplicados</span><strong>− {{ moneda(descuentosTotal()) }}</strong></div>
+                <div class="dash-resultado"><span>Valor neto calculado</span><strong>{{ moneda(valorBrutoProductos() - descuentosTotal()) }}</strong></div>
+                <div class="dash-resultado"><span>Valor neto registrado en pedidos</span><strong>{{ moneda(valorConfirmado()) }}</strong></div>
+                @if (!conciliacionCorrecta()) {
+                  <p class="dash-advertencia">Diferencia: {{ moneda((valorBrutoProductos() - descuentosTotal()) - valorConfirmado()) }}. Revisa líneas, precios históricos o descuentos de pedidos confirmados.</p>
+                }
+              </div>
+            </article>
+          </section>
+        }
+      }
+    </div>
+  }
+</main>

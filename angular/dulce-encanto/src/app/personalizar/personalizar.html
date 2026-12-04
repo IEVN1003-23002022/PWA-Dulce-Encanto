@@ -1,0 +1,111 @@
+<main class="pagina-personalizar">
+  <div class="contenedor-personalizar">
+    <a routerLink="/" fragment="catalogo" class="volver-catalogo">← Volver al catálogo</a>
+
+    <section class="hero-personalizar">
+      <div class="hero-texto">
+        <span class="etiqueta-personalizar">COTIZACIÓN PERSONALIZADA</span>
+        <h1>Tu idea, nuestro próximo pastel</h1>
+        <p>Cuéntanos cómo imaginas tu pastel para una ocasión especial. Prepararemos tu mensaje para solicitar una cotización por WhatsApp.</p>
+        <div class="pildoras-personalizar">
+          <span>Diseños especiales</span><span>Atención personalizada</span><span>Sin compromiso</span>
+        </div>
+      </div>
+      <img src="/imagenes/pasteles.jpg" alt="Pastel de Dulce Encanto como inspiración para tu diseño" class="hero-imagen">
+    </section>
+
+    <div class="distribucion-personalizar">
+      <section class="tarjeta-formulario">
+        <div class="titulo-formulario">
+          <span class="numero-paso">01</span>
+          <div><h2>Cuéntanos tu idea</h2><p>Completa los datos para preparar tu solicitud.</p></div>
+        </div>
+
+        <form #solicitud="ngForm" (ngSubmit)="enviarCotizacion()">
+          <div class="rejilla-campos">
+            <div class="campo-personalizar">
+              <label for="nombrePersonalizado">Tu nombre *</label>
+              <input id="nombrePersonalizado" name="nombre" [(ngModel)]="nombre" required maxlength="80" placeholder="¿Cómo te llamas?">
+            </div>
+            <div class="campo-personalizar">
+              <label for="ocasionPersonalizada">Ocasión *</label>
+              <select id="ocasionPersonalizada" name="ocasion" [(ngModel)]="ocasion" required>
+                <option value="" disabled>Selecciona una ocasión</option>
+                <option value="Cumpleaños">Cumpleaños</option>
+                <option value="Aniversario">Aniversario</option>
+                <option value="Boda">Boda</option>
+                <option value="Graduación">Graduación</option>
+                <option value="Otra celebración">Otra celebración</option>
+              </select>
+            </div>
+            <div class="campo-personalizar">
+              <label for="saborPersonalizado">Sabor deseado *</label>
+              <select id="saborPersonalizado" name="sabor" [(ngModel)]="sabor" required>
+                <option value="" disabled>Elige un sabor</option>
+                <option value="Chocolate">Chocolate</option>
+                <option value="Vainilla con fresas">Vainilla con fresas</option>
+                <option value="Tres leches">Tres leches</option>
+                <option value="Red velvet">Red velvet</option>
+                <option value="Zanahoria">Zanahoria</option>
+                <option value="Otro">Otro sabor (consultar)</option>
+              </select>
+            </div>
+            @if (sabor === 'Otro') {
+              <div class="campo-personalizar">
+                <label for="otroSaborPersonalizado">¿Qué sabor imaginas? *</label>
+                <input id="otroSaborPersonalizado" name="otroSabor" [(ngModel)]="otroSabor" required maxlength="80" placeholder="Describe el sabor">
+              </div>
+            }
+            <div class="campo-personalizar">
+              <label for="porcionesPersonalizadas">Porciones aproximadas *</label>
+              <select id="porcionesPersonalizadas" name="porciones" [(ngModel)]="porciones" required>
+                <option value="" disabled>Selecciona una cantidad</option>
+                <option value="10 a 15">10 a 15 personas</option>
+                <option value="16 a 25">16 a 25 personas</option>
+                <option value="26 a 40">26 a 40 personas</option>
+                <option value="Más de 40">Más de 40 personas</option>
+              </select>
+            </div>
+            <div class="campo-personalizar">
+              <label for="fechaPersonalizada">Fecha deseada *</label>
+              <input id="fechaPersonalizada" name="fecha" type="date" [min]="fechaMinima" [(ngModel)]="fechaDeseada" required>
+              <small>Solicita tu diseño con al menos 7 días de anticipación.</small>
+            </div>
+            <div class="campo-personalizar campo-ancho">
+              <label for="coloresPersonalizados">Colores que te gustaría incluir *</label>
+              <input id="coloresPersonalizados" name="colores" [(ngModel)]="colores" required maxlength="120" placeholder="Ej. Rosa pastel, blanco y dorado">
+            </div>
+            <div class="campo-personalizar campo-ancho">
+              <label for="decoracionPersonalizada">Describe la decoración y el diseño *</label>
+              <textarea id="decoracionPersonalizada" name="decoracion" [(ngModel)]="decoracion" required maxlength="750" rows="5" placeholder="Ej. Un pastel de dos pisos, con flores de crema, estrellas y acabado elegante..."></textarea>
+            </div>
+            <div class="campo-personalizar campo-ancho">
+              <label for="dedicatoriaPersonalizada">Dedicatoria (opcional)</label>
+              <input id="dedicatoriaPersonalizada" name="dedicatoria" [(ngModel)]="dedicatoria" maxlength="100" placeholder="Ej. Feliz cumpleaños, Ana">
+            </div>
+          </div>
+
+          <div class="aviso-cotizacion">
+            <strong>Esta es una solicitud, no una compra.</strong>
+            <p>El precio, los ingredientes, la disponibilidad y la elaboración se acordarán directamente con Dulce Encanto. No se realiza ningún pago ni se genera un pedido en la plataforma.</p>
+          </div>
+
+          <button class="btn-whatsapp" type="submit" [disabled]="solicitud.invalid || (sabor === 'Otro' && !otroSabor.trim()) || !nombre.trim() || !colores.trim() || !decoracion.trim() || fechaDeseada < fechaMinima">
+            Preparar solicitud en WhatsApp <span aria-hidden="true">↗</span>
+          </button>
+          <p class="nota-envio">Se abrirá WhatsApp con tu mensaje listo. Revísalo y presiona <strong>Enviar</strong> para hacérnoslo llegar.</p>
+        </form>
+      </section>
+
+      <aside class="tarjeta-proceso">
+        <span class="etiqueta-personalizar">¿CÓMO FUNCIONA?</span>
+        <h2>Una idea especial merece atención especial</h2>
+        <div class="paso-proceso"><span>1</span><div><strong>Describe tu pastel</strong><p>Elige los detalles que más te gusten.</p></div></div>
+        <div class="paso-proceso"><span>2</span><div><strong>Envía tu solicitud</strong><p>WhatsApp abrirá tu mensaje preparado.</p></div></div>
+        <div class="paso-proceso"><span>3</span><div><strong>Recibe una cotización</strong><p>El equipo revisará tu idea y acordará contigo el precio y la fecha.</p></div></div>
+        <img src="/imagenes/chispas.jpg" alt="Pastel de Dulce Encanto como inspiración" class="imagen-proceso">
+        <p class="nota-privacidad">Este formulario no almacena tus datos en Dulce Encanto. El mensaje únicamente se comparte cuando lo envías por WhatsApp.</p>
+      </aside>
+    </div>
+  </div>
+</main>

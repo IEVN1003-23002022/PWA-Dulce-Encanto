@@ -1,0 +1,368 @@
+<main class="pagina-mis-pedidos">
+  <section class="contenedor-mis-pedidos">
+    <div class="encabezado-pedidos">
+      <h1>Mis pedidos</h1>
+      <p>Consulta tus pedidos realizados en Dulce Encanto y conoce el estado de cada uno.</p>
+    </div>
+
+    @if (mensaje()) {
+      <div class="aviso-exito" role="status">{{ mensaje() }}</div>
+    }
+
+    @if (cargando()) {
+      <div class="mensaje-pedidos">
+        <div class="icono-mensaje">⏳</div>
+        <h2>Cargando tus pedidos...</h2>
+        <p>Estamos consultando tu historial.</p>
+      </div>
+    } @else if (error()) {
+      <div class="mensaje-pedidos">
+        <div class="icono-mensaje">!</div>
+        <h2>No pudimos mostrar tus pedidos</h2>
+        <p>{{ error() }}</p>
+        <button type="button" class="btn-secundario" (click)="cargarPedidos()">Intentar nuevamente</button>
+        <a routerLink="/login" class="enlace-pedidos">Ir a iniciar sesión</a>
+      </div>
+    } @else if (pedidos().length === 0) {
+      <div class="mensaje-pedidos">
+        <div class="icono-mensaje">♡</div>
+        <h2>Aún no tienes pedidos</h2>
+        <p>Cuando solicites tu primer pastel, podrás consultar aquí todos sus detalles.</p>
+        <a routerLink="/" class="btn-principal">Explorar catálogo</a>
+      </div>
+    } @else {
+      <div class="resumen-historial">
+        <span>Tienes {{ pedidos().length }} pedido(s) registrado(s).</span>
+      </div>
+
+      <div class="lista-pedidos">
+        @for (pedido of pedidos(); track pedido.id_pedido) {
+          <article class="tarjeta-pedido">
+            <div class="cabecera-tarjeta">
+              <div>
+                <span class="etiqueta-pedido">Número de pedido</span>
+                <h2>Pedido #{{ pedido.id_pedido }}</h2>
+                <p class="fecha-registro">Solicitado: {{ pedido.fecha_pedido }}</p>
+              </div>
+              <span class="estado-pedido"
+                [class.estado-confirmado]="pedido.estado === 'confirmado'"
+                [class.estado-pendiente]="pedido.estado === 'pendiente'"
+                [class.estado-cancelado]="pedido.estado === 'cancelado'">
+                @if (pedido.estado === 'pendiente') {
+                  Pendiente
+                } @else if (pedido.estado === 'confirmado') {
+                  Confirmado
+                } @else if (pedido.estado === 'en_preparacion') {
+                  En preparación
+                } @else if (pedido.estado === 'listo') {
+                  Listo
+                } @else if (pedido.estado === 'entregado') {
+                  Entregado
+                } @else if (pedido.estado === 'cancelado') {
+                  Cancelado
+                } @else {
+                  {{ pedido.estado }}
+                }
+              </span>
+            </div>
+
+            <div class="contenido-tarjeta">
+              <section class="seccion-datos-cliente" aria-label="Información del cliente">
+                <h3>Datos del cliente</h3>
+                <div class="cuadricula-datos-cliente">
+                  <div class="dato-cliente">
+                    <span>Nombre</span>
+                    <strong>{{ pedido.nombre_cliente || 'No disponible' }}</strong>
+                  </div>
+                  <div class="dato-cliente">
+                    <span>Correo electrónico</span>
+                    <strong>{{ pedido.correo_cliente || 'No disponible' }}</strong>
+                  </div>
+                  <div class="dato-cliente">
+                    <span>Teléfono</span>
+                    <strong>{{ pedido.telefono_cliente || 'No registrado' }}</strong>
+                  </div>
+                </div>
+              </section>
+
+              <h3>Pasteles solicitados</h3>
+              <div class="productos-pedido">
+                @for (producto of pedido.productos; track producto.id_producto) {
+                  <div class="fila-producto">
+                    <div class="info-producto">
+                      <span class="nombre-producto">{{ producto.nombre_producto }}</span>
+                      <span class="cantidad-producto">Cantidad: {{ producto.cantidad }}</span>
+                    </div>
+                    <strong>{{ formatoMoneda(producto.subtotal) }}</strong>
+                  </div>
+                }
+              </div>
+
+              <div class="informacion-entrega">
+                <span>Fecha de recolección</span>
+                <strong>{{ pedido.fecha_entrega }}</strong>
+              </div>
+
+              <!-- RESULTADO DE LA VALIDACIÓN AUTOMÁTICA -->
+              @if (pedido.estado_abastecimiento === 'disponible' && pedido.estado === 'confirmado') {
+                <section class="abastecimiento-pedido abastecimiento-disponible"
+                  aria-label="Disponibilidad al registrar el pedido">
+                  <h3>Pedido confirmado automáticamente</h3>
+                  <p>Al registrar tu pedido, el sistema comprobó que había ingredientes
+                    suficientes para la preparación.</p>
+                  <div class="fila-abastecimiento">
+                    <span>Fecha de recolección confirmada</span>
+                    <strong>{{ pedido.fecha_entrega_estimada || pedido.fecha_entrega }}</strong>
+                  </div>
+                </section>
+              } @else if (pedido.estado_abastecimiento === 'pendiente_abastecimiento' && pedido.estado === 'confirmado') {
+                <section class="abastecimiento-pedido abastecimiento-faltantes"
+                  aria-label="Estimación de abastecimiento">
+                  <h3>Pedido confirmado con abastecimiento pendiente</h3>
+                  <p>Al registrar tu pedido, detectamos ingredientes insuficientes.
+                    Se agregó un plazo estimado de reabastecimiento simulado.</p>
+                  <div class="fila-abastecimiento">
+                    <span>Fecha solicitada originalmente</span>
+                    <strong>{{ pedido.fecha_entrega }}</strong>
+                  </div>
+                  <div class="fila-abastecimiento">
+                    <span>Tiempo adicional estimado</span>
+                    <strong>{{ pedido.dias_adicionales }} {{ pedido.dias_adicionales === 1 ? 'día' : 'días' }}</strong>
+                  </div>
+                  <div class="fila-abastecimiento fecha-estimada">
+                    <span>Nueva fecha estimada de recolección</span>
+                    <strong>{{ pedido.fecha_entrega_estimada || 'Por definir' }}</strong>
+                  </div>
+                  <p class="nota-abastecimiento">La estimación es simulada; no confirma que
+                    los ingredientes ya hayan sido reabastecidos.</p>
+                </section>
+              }
+
+              @if (pedido.observaciones) {
+                <div class="observaciones-pedido">
+                  <strong>Observaciones:</strong>
+                  <p>{{ pedido.observaciones }}</p>
+                </div>
+              }
+            </div>
+
+            <div class="resumen-compra-pedido">
+              <h3>Resumen de compra</h3>
+              @if (pedido.id_promocion !== null && pedido.descuento_aplicado > 0) {
+                <div class="promocion-aplicada">
+                  <span>Promoción aplicada</span>
+                  <strong>{{ pedido.nombre_promocion || 'Promoción registrada' }}</strong>
+                  <small>{{ textoDescuento(pedido) }}</small>
+                </div>
+                <div class="fila-importe">
+                  <span>Subtotal original</span>
+                  <strong>{{ formatoMoneda(pedido.subtotal_original) }}</strong>
+                </div>
+                <div class="fila-importe fila-descuento">
+                  <span>Descuento aplicado</span>
+                  <strong>−{{ formatoMoneda(pedido.descuento_aplicado) }}</strong>
+                </div>
+              }
+              <div class="pie-tarjeta">
+                <span>Total del pedido</span>
+                <strong>{{ formatoMoneda(pedido.total) }}</strong>
+              </div>
+            </div>
+
+            <!-- HISTORIAL DE PAGOS SIMULADOS -->
+            <section class="seccion-pagos-pedido" aria-label="Estado de pagos simulados">
+              <div class="cabecera-pagos-pedido">
+                <h3>Estado de pagos</h3>
+                <span class="etiqueta-pago"
+                  [class.pago-liquidado]="pedido.estado_pago === 'liquidado'"
+                  [class.pago-parcial]="pedido.estado_pago === 'parcial'">
+                  @if (pedido.estado_pago === 'liquidado') {
+                    Liquidado
+                  } @else if (pedido.estado_pago === 'parcial') {
+                    Pago parcial
+                  } @else {
+                    Sin pagos confirmados
+                  }
+                </span>
+              </div>
+              <p class="leyenda-pagos">Todos los pagos de Dulce Encanto son simulados.</p>
+
+              <div class="datos-pagos-pedido">
+                <div><span>Total del pedido</span><strong>{{ formatoMoneda(pedido.total) }}</strong></div>
+                <div><span>Anticipo mínimo requerido (30 %)</span><strong>{{ formatoMoneda(pedido.anticipo_requerido) }}</strong></div>
+                <div><span>Total confirmado</span><strong>{{ formatoMoneda(pedido.total_pagado) }}</strong></div>
+                <div><span>Saldo pendiente</span><strong>{{ formatoMoneda(pedido.saldo_pendiente) }}</strong></div>
+              </div>
+
+              <div class="barra-pagos" role="progressbar" [attr.aria-valuenow]="porcentajePagado(pedido)"
+                aria-valuemin="0" aria-valuemax="100" aria-label="Porcentaje pagado">
+                <div class="progreso-pagos" [style.width.%]="porcentajePagado(pedido)"></div>
+              </div>
+              <p class="leyenda-pagos">{{ porcentajePagado(pedido) }} % del pedido confirmado</p>
+
+              <!-- LIQUIDACIÓN DEL SALDO POR EL CLIENTE -->
+              @if (puedeLiquidar(pedido)) {
+                <div class="panel-liquidacion">
+                  @if (pedidoLiquidando() !== pedido.id_pedido) {
+                    <div class="encabezado-liquidacion">
+                      <div>
+                        <h4>¿Quieres liquidar tu pedido?</h4>
+                        <p>Paga el saldo restante con una tarjeta ficticia, sin intervención del administrador.</p>
+                        <strong>Saldo a liquidar: {{ formatoMoneda(pedido.saldo_pendiente) }}</strong>
+                      </div>
+                      <button type="button" class="btn-principal"
+                        [disabled]="procesandoLiquidacion()"
+                        (click)="abrirLiquidacion(pedido)">Pagar saldo pendiente</button>
+                    </div>
+                  } @else {
+                    <form class="formulario-liquidacion" (ngSubmit)="liquidarSaldo(pedido)"
+                      autocomplete="off">
+                      <h4>Liquidación simulada · Pedido #{{ pedido.id_pedido }}</h4>
+                      <p>Se registrará el saldo completo de
+                        <strong>{{ formatoMoneda(pedido.saldo_pendiente) }}</strong>
+                        como pago confirmado.</p>
+                      <p class="aviso-tarjeta-prueba">
+                        Inventa un número de 16 dígitos que no sea válido como tarjeta bancaria,
+                        por ejemplo <strong>1234 5678 9012 3456</strong>. Usa vencimiento futuro y código
+                        ficticio de tres dígitos. Nunca introduzcas datos bancarios reales.
+                      </p>
+                      <div class="campos-liquidacion">
+                        <div class="campo-liquidacion campo-ancho">
+                          <label [for]="'titularLiquidacion-' + pedido.id_pedido">Titular ficticio</label>
+                          <input [id]="'titularLiquidacion-' + pedido.id_pedido" name="titularLiquidacion"
+                            type="text" maxlength="80" placeholder="Cliente de Prueba" required
+                            [(ngModel)]="titularPrueba" [disabled]="procesandoLiquidacion()"
+                            autocomplete="off">
+                        </div>
+                        <div class="campo-liquidacion campo-ancho">
+                          <label [for]="'numeroLiquidacion-' + pedido.id_pedido">Número de tarjeta de prueba</label>
+                          <input [id]="'numeroLiquidacion-' + pedido.id_pedido" name="numeroLiquidacion"
+                            type="text" inputmode="numeric" maxlength="23" placeholder="1234 5678 9012 3456" required
+                            [(ngModel)]="numeroPrueba" [disabled]="procesandoLiquidacion()"
+                            autocomplete="off">
+                        </div>
+                        <div class="campo-liquidacion">
+                          <label [for]="'vencimientoLiquidacion-' + pedido.id_pedido">Vencimiento (MM/AA)</label>
+                          <input [id]="'vencimientoLiquidacion-' + pedido.id_pedido" name="vencimientoLiquidacion"
+                            type="text" inputmode="numeric" maxlength="5" placeholder="12/30" required
+                            [(ngModel)]="vencimientoPrueba" [disabled]="procesandoLiquidacion()"
+                            autocomplete="off">
+                        </div>
+                        <div class="campo-liquidacion">
+                          <label [for]="'cvvLiquidacion-' + pedido.id_pedido">Código ficticio</label>
+                          <input [id]="'cvvLiquidacion-' + pedido.id_pedido" name="cvvLiquidacion"
+                            type="password" inputmode="numeric" maxlength="3" placeholder="Ej. 321" required
+                            [(ngModel)]="cvvPrueba" [disabled]="procesandoLiquidacion()"
+                            autocomplete="off">
+                        </div>
+                      </div>
+                      @if (errorLiquidacion()) {
+                        <div class="aviso-error" role="alert">{{ errorLiquidacion() }}</div>
+                      }
+                      <div class="acciones-liquidacion">
+                        <button type="button" class="btn-secundario" [disabled]="procesandoLiquidacion()"
+                          (click)="cerrarLiquidacion()">Cancelar</button>
+                        <button type="submit" class="btn-principal" [disabled]="procesandoLiquidacion()">
+                          {{ procesandoLiquidacion() ? 'Registrando liquidación...' : 'Pagar ' + formatoMoneda(pedido.saldo_pendiente) }}
+                        </button>
+                      </div>
+                    </form>
+                  }
+                </div>
+              } @else if (pedido.estado === 'confirmado' && pedido.saldo_pendiente > 0 &&
+                pedido.pagos.some(pago => pago.estado === 'pendiente')) {
+                <p class="nota-liquidacion-pendiente">Hay un pago anterior en revisión. La liquidación estará disponible cuando se resuelva.</p>
+              } @else if (pedido.estado_pago === 'liquidado') {
+                <p class="nota-liquidacion-completa">Este pedido ya está completamente pagado.</p>
+              }
+
+              <h4>Historial de movimientos</h4>
+              @if (pedido.pagos.length === 0) {
+                <p class="sin-movimientos">Aún no se han registrado movimientos de pago.</p>
+              } @else {
+                <div class="lista-movimientos-pago">
+                  @for (pago of pedido.pagos; track pago.id_pago) {
+                    <div class="movimiento-pago">
+                      <div class="detalle-movimiento">
+                        <strong>{{ tipoPago(pago.tipo) }} · {{ metodoPago(pago.metodo) }}</strong>
+                        <span>{{ pago.fecha_pago || 'Fecha no disponible' }}</span>
+                        @if (pago.referencia) {
+                          <span>Referencia: {{ pago.referencia }}</span>
+                        }
+                      </div>
+                      <div class="importe-movimiento">
+                        <strong>{{ formatoMoneda(pago.monto) }}</strong>
+                        <span class="estado-movimiento" [class.mov-confirmado]="pago.estado === 'confirmado'"
+                          [class.mov-rechazado]="pago.estado === 'rechazado'">
+                          {{ estadoPago(pago.estado) }}
+                        </span>
+                      </div>
+                    </div>
+                  }
+                </div>
+              }
+            </section>
+
+            <!-- OPINIÓN DEL CLIENTE -->
+            @if (pedido.opinion; as opinion) {
+              <div class="seccion-opinion-pedido">
+                <h3>Tu opinión sobre este pedido</h3>
+                <div class="calificacion-publicada" aria-label="Calificación de {{ opinion.calificacion }} de 5 estrellas">
+                  <span>{{ estrellas(opinion.calificacion) }}</span>
+                  <strong>{{ opinion.calificacion }}/5</strong>
+                </div>
+                <p class="texto-opinion">{{ opinion.comentario || 'Sin comentario.' }}</p>
+                <p class="nota-opinion">Opinión registrada{{ opinion.fecha_opinion ? ' el ' + opinion.fecha_opinion : '' }}.</p>
+              </div>
+            } @else if (pedido.puede_opinar) {
+              <div class="seccion-opinion-pedido">
+                @if (pedidoCalificando() !== pedido.id_pedido) {
+                  <h3>¿Qué te pareció tu pedido?</h3>
+                  <p>Tu pastel ya terminó su producción. Cuéntanos qué te pareció.</p>
+                  <button type="button" class="btn-principal" (click)="abrirOpinion(pedido)">
+                    Calificar pedido
+                  </button>
+                } @else {
+                  <h3>Calificar pedido #{{ pedido.id_pedido }}</h3>
+                  <form class="formulario-opinion" (ngSubmit)="guardarOpinion(pedido)">
+                    <label>Tu calificación *</label>
+                    <div class="selector-estrellas" role="group" aria-label="Selecciona de 1 a 5 estrellas">
+                      @for (estrella of [1, 2, 3, 4, 5]; track estrella) {
+                        <button type="button" class="btn-estrella"
+                          [class.seleccionada]="estrella <= calificacion"
+                          [attr.aria-label]="estrella + (estrella === 1 ? ' estrella' : ' estrellas')"
+                          [attr.aria-pressed]="estrella === calificacion"
+                          [disabled]="guardandoOpinion()"
+                          (click)="seleccionarCalificacion(estrella)">★</button>
+                      }
+                    </div>
+                    <label for="comentario-{{ pedido.id_pedido }}">Tu comentario *</label>
+                    <textarea id="comentario-{{ pedido.id_pedido }}" name="comentario"
+                      rows="4" maxlength="1000" required
+                      placeholder="Cuéntanos cómo fue tu experiencia..."
+                      [(ngModel)]="comentario" [disabled]="guardandoOpinion()"></textarea>
+                    <small>{{ comentario.length }}/1000 caracteres</small>
+                    @if (errorOpinion()) {
+                      <div class="aviso-error" role="alert">{{ errorOpinion() }}</div>
+                    }
+                    <div class="acciones-opinion">
+                      <button type="button" class="btn-secundario" [disabled]="guardandoOpinion()"
+                        (click)="cancelarOpinion()">Cancelar</button>
+                      <button type="submit" class="btn-principal" [disabled]="guardandoOpinion()">
+                        {{ guardandoOpinion() ? 'Enviando...' : 'Publicar opinión' }}
+                      </button>
+                    </div>
+                  </form>
+                }
+              </div>
+            }
+          </article>
+        }
+      </div>
+
+      <div class="acciones-pedidos">
+        <a routerLink="/" class="btn-principal">Volver al catálogo</a>
+      </div>
+    }
+  </section>
+</main>

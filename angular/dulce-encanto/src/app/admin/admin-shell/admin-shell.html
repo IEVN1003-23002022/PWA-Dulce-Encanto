@@ -1,0 +1,65 @@
+<div class="estructura-administrativa" [class.menu-contraido]="menuContraido()">
+  @if (esAdministrador()) {
+    <div class="control-menu-movil">
+      <button type="button" class="boton-menu-movil" (click)="alternarMenuMovil()"
+        [attr.aria-expanded]="menuMovilAbierto()" aria-controls="menu-administrativo">
+        <span class="simbolo-menu" aria-hidden="true">☰</span>
+        Menú administrativo
+      </button>
+    </div>
+
+    @if (menuMovilAbierto()) {
+      <button class="fondo-menu-movil" type="button" aria-label="Cerrar menú lateral"
+        (click)="cerrarMenuMovil()"></button>
+    }
+
+    <aside id="menu-administrativo" class="barra-lateral-administrativa"
+      [class.abierta-en-movil]="menuMovilAbierto()" aria-label="Menú de administración">
+      <div class="cabecera-lateral">
+        <div class="identidad-lateral">
+          <div class="icono-lateral" aria-hidden="true">DE</div>
+          @if (!menuContraido()) {
+            <div class="identidad-texto">
+              <strong>Dulce Encanto</strong>
+              <span>Administración</span>
+            </div>
+          }
+        </div>
+        <button type="button" class="boton-contraer" (click)="alternarMenuContraido()"
+          [attr.aria-label]="menuContraido() ? 'Expandir menú lateral' : 'Contraer menú lateral'"
+          [title]="menuContraido() ? 'Expandir menú' : 'Contraer menú'">
+          {{ menuContraido() ? '»' : '«' }}
+        </button>
+        <button type="button" class="boton-cerrar-movil" aria-label="Cerrar menú"
+          (click)="cerrarMenuMovil()">×</button>
+      </div>
+
+      @if (!menuContraido()) {
+        <p class="etiqueta-navegacion">NAVEGACIÓN</p>
+      }
+      <nav class="lista-enlaces-administrativos" aria-label="Módulos administrativos">
+        @for (enlace of enlaces; track enlace.ruta) {
+          <a class="enlace-administrativo" [routerLink]="enlace.ruta"
+            routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }"
+            [attr.title]="enlace.descripcion" (click)="cerrarMenuMovil()">
+            <span class="icono-enlace" aria-hidden="true">{{ enlace.icono }}</span>
+            @if (!menuContraido()) {
+              <span class="nombre-enlace">{{ enlace.nombre }}</span>
+            }
+          </a>
+        }
+      </nav>
+
+      @if (!menuContraido()) {
+        <div class="pie-lateral">
+          <span class="punto-estado" aria-hidden="true"></span>
+          Panel administrativo
+        </div>
+      }
+    </aside>
+  }
+
+  <section class="contenido-principal-administrativo" aria-label="Contenido del módulo">
+    <router-outlet></router-outlet>
+  </section>
+</div>

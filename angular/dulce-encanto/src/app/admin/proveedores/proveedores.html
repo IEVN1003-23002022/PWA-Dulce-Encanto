@@ -1,0 +1,446 @@
+
+<main class="pagina-proveedores">
+
+  @if (sesionService.cargandoSesion()) {
+
+    <section class="mensaje-proveedores">
+      <h1>Comprobando sesión...</h1>
+      <p>Estamos verificando tus permisos.</p>
+    </section>
+
+  } @else if (!esAdministrador()) {
+
+    <section class="mensaje-proveedores">
+
+      <h1>Acceso restringido</h1>
+
+      <p>
+        Esta sección está disponible únicamente
+        para administradores de Dulce Encanto.
+      </p>
+
+      <a routerLink="/" class="btn-principal">
+        Volver al inicio
+      </a>
+
+    </section>
+
+  } @else {
+
+    <section class="contenedor-proveedores">
+
+      <!-- ENCABEZADO -->
+
+      <div class="encabezado-proveedores">
+
+        <div>
+
+          <a routerLink="/admin" class="enlace-volver">
+            ← Volver al panel
+          </a>
+
+          <h1>Gestión de proveedores</h1>
+
+          <p>
+            Administra los proveedores y consulta
+            los ingredientes que suministran.
+          </p>
+
+        </div>
+
+        <div class="acciones-encabezado">
+
+          <button
+            type="button"
+            class="btn-actualizar"
+            [disabled]="cargando()"
+            (click)="cargarProveedores()">
+            Actualizar lista
+          </button>
+
+          <button
+            type="button"
+            class="btn-principal"
+            (click)="abrirNuevoProveedor()">
+            + Nuevo proveedor
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- MENSAJES -->
+
+      @if (mensajeExito()) {
+        <div class="aviso-exito">
+          {{ mensajeExito() }}
+        </div>
+      }
+
+      @if (error()) {
+        <div class="aviso-error">
+          {{ error() }}
+        </div>
+      }
+
+      <!-- FORMULARIO -->
+
+      @if (formularioVisible()) {
+
+        <section class="panel-formulario">
+
+          <div class="encabezado-formulario">
+
+            <div>
+              <h2>
+                @if (proveedorEditando() !== null) {
+                  Editar proveedor
+                } @else {
+                  Registrar proveedor
+                }
+              </h2>
+
+              <p>
+                Completa los datos del proveedor.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              class="btn-cerrar"
+              [disabled]="guardando()"
+              (click)="cancelarFormulario()">
+              ✕
+            </button>
+
+          </div>
+
+          @if (errorFormulario()) {
+            <div class="aviso-error">
+              {{ errorFormulario() }}
+            </div>
+          }
+
+          <form
+            class="formulario-proveedor"
+            (ngSubmit)="guardarProveedor()"
+            #proveedorForm="ngForm">
+
+            <div class="cuadricula-formulario">
+
+              <div class="campo-formulario">
+                <label for="nombre">
+                  Nombre del proveedor *
+                </label>
+
+                <input
+                  id="nombre"
+                  name="nombre"
+                  type="text"
+                  maxlength="150"
+                  required
+                  [(ngModel)]="formulario.nombre"
+                  placeholder="Nombre del proveedor">
+              </div>
+
+              <div class="campo-formulario">
+                <label for="tipo_suministro">
+                  Tipo de suministro
+                </label>
+
+                <input
+                  id="tipo_suministro"
+                  name="tipo_suministro"
+                  type="text"
+                  maxlength="150"
+                  [(ngModel)]="formulario.tipo_suministro"
+                  placeholder="Ej. Productos lácteos">
+              </div>
+
+              <div class="campo-formulario">
+                <label for="contacto">
+                  Persona de contacto
+                </label>
+
+                <input
+                  id="contacto"
+                  name="contacto"
+                  type="text"
+                  maxlength="100"
+                  [(ngModel)]="formulario.contacto"
+                  placeholder="Nombre del contacto">
+              </div>
+
+              <div class="campo-formulario">
+                <label for="telefono">
+                  Teléfono
+                </label>
+
+                <input
+                  id="telefono"
+                  name="telefono"
+                  type="tel"
+                  maxlength="20"
+                  [(ngModel)]="formulario.telefono"
+                  placeholder="4770000101">
+              </div>
+
+              <div class="campo-formulario">
+                <label for="correo">
+                  Correo electrónico
+                </label>
+
+                <input
+                  id="correo"
+                  name="correo"
+                  type="email"
+                  maxlength="150"
+                  [(ngModel)]="formulario.correo"
+                  placeholder="contacto@ejemplo.com">
+              </div>
+
+              <div class="campo-formulario">
+                <label for="estado">
+                  Estado
+                </label>
+
+                <select
+                  id="estado"
+                  name="estado"
+                  [(ngModel)]="formulario.estado">
+
+                  <option value="activo">
+                    Activo
+                  </option>
+
+                  <option value="inactivo">
+                    Inactivo
+                  </option>
+
+                </select>
+              </div>
+
+              <div class="campo-formulario campo-ancho">
+                <label for="direccion">
+                  Dirección
+                </label>
+
+                <input
+                  id="direccion"
+                  name="direccion"
+                  type="text"
+                  maxlength="255"
+                  [(ngModel)]="formulario.direccion"
+                  placeholder="Calle, número, colonia, ciudad">
+              </div>
+
+            </div>
+
+            <div class="acciones-formulario">
+
+              <button
+                type="button"
+                class="btn-cancelar"
+                [disabled]="guardando()"
+                (click)="cancelarFormulario()">
+                Cancelar
+              </button>
+
+              <button
+                type="submit"
+                class="btn-principal"
+                [disabled]="guardando() || proveedorForm.invalid">
+
+                @if (guardando()) {
+                  Guardando...
+                } @else if (proveedorEditando() !== null) {
+                  Guardar cambios
+                } @else {
+                  Registrar proveedor
+                }
+
+              </button>
+
+            </div>
+
+          </form>
+
+        </section>
+
+      }
+
+      <!-- LISTADO -->
+
+      @if (cargando()) {
+
+        <div class="mensaje-proveedores">
+          <h2>Cargando proveedores...</h2>
+          <p>Consultando la información de MySQL.</p>
+        </div>
+
+      } @else if (!error()) {
+
+        <div class="resumen-proveedores">
+
+          <div class="tarjeta-resumen">
+            <span>Proveedores registrados</span>
+            <strong>{{ proveedores().length }}</strong>
+          </div>
+
+          <div class="tarjeta-resumen">
+            <span>Proveedores activos</span>
+            <strong>{{ proveedoresActivos() }}</strong>
+          </div>
+
+          <div class="tarjeta-resumen">
+            <span>Ingredientes asignados</span>
+            <strong>{{ totalIngredientesAsignados() }}</strong>
+          </div>
+
+        </div>
+
+        @if (proveedores().length === 0) {
+
+          <div class="mensaje-proveedores">
+            <h2>No hay proveedores registrados</h2>
+            <p>
+              Utiliza el botón Nuevo proveedor
+              para registrar el primero.
+            </p>
+          </div>
+
+        } @else {
+
+          <div class="lista-proveedores">
+
+            @for (
+              proveedor of proveedores();
+              track proveedor.id_proveedor
+            ) {
+
+              <article class="tarjeta-proveedor">
+
+                <div class="cabecera-proveedor">
+
+                  <div>
+
+                    <span class="etiqueta-proveedor">
+                      PROVEEDOR #{{ proveedor.id_proveedor }}
+                    </span>
+
+                    <h2>{{ proveedor.nombre }}</h2>
+
+                    <p>
+                      {{
+                        proveedor.tipo_suministro ||
+                        'Sin tipo de suministro'
+                      }}
+                    </p>
+
+                  </div>
+
+                  <div class="acciones-proveedor">
+
+                    <span
+                      class="estado-proveedor"
+                      [class.estado-activo]="proveedor.estado === 'activo'"
+                      [class.estado-inactivo]="proveedor.estado === 'inactivo'">
+                      {{ proveedor.estado }}
+                    </span>
+
+                    <button
+                      type="button"
+                      class="btn-editar"
+                      (click)="editarProveedor(proveedor)">
+                      Editar proveedor
+                    </button>
+
+                  </div>
+
+                </div>
+
+                <div class="contenido-proveedor">
+
+                  <div class="datos-proveedor">
+
+                    <h3>Información de contacto</h3>
+
+                    <p>
+                      <strong>Contacto:</strong>
+                      {{ proveedor.contacto || 'No registrado' }}
+                    </p>
+
+                    <p>
+                      <strong>Teléfono:</strong>
+                      {{ proveedor.telefono || 'No registrado' }}
+                    </p>
+
+                    <p>
+                      <strong>Correo:</strong>
+                      {{ proveedor.correo || 'No registrado' }}
+                    </p>
+
+                    <p>
+                      <strong>Dirección:</strong>
+                      {{ proveedor.direccion || 'No registrada' }}
+                    </p>
+
+                  </div>
+
+                  <div class="ingredientes-proveedor">
+
+                    <h3>
+                      Ingredientes suministrados
+                      ({{ proveedor.ingredientes.length }})
+                    </h3>
+
+                    @if (proveedor.ingredientes.length === 0) {
+
+                      <p class="sin-ingredientes">
+                        Este proveedor todavía no tiene
+                        ingredientes asignados.
+                      </p>
+
+                    } @else {
+
+                      <div class="lista-ingredientes">
+
+                        @for (
+                          ingrediente of proveedor.ingredientes;
+                          track ingrediente.id_inventario
+                        ) {
+
+                          <span class="etiqueta-ingrediente">
+                            {{ ingrediente.nombre }}
+                          </span>
+
+                        }
+
+                      </div>
+
+                    }
+
+                  </div>
+
+                </div>
+
+              </article>
+
+            }
+
+          </div>
+
+        }
+
+        <p class="nota-proveedores">
+          Información utilizada para la simulación
+          académica de Dulce Encanto.
+        </p>
+
+      }
+
+    </section>
+
+  }
+
+</main>
